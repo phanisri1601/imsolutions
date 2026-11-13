@@ -42,7 +42,7 @@ const organizationSchema = {
 
 export default function Home() {
   return (
-    <main style={{ backgroundColor: "#F8F4F0", paddingBottom: "3rem" }}>
+    <main className="site-flow" style={{ backgroundColor: "#F8F4F0", paddingBottom: "3rem" }}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -58,7 +58,7 @@ export default function Home() {
       <EditorialBlogGallery posts={featuredPosts} contained />
       <CareerSection />
       <PartnersSection />
-      <FAQ variant="plain" includeSchema />
+      <FAQ variant="plain" includeSchema twoColumn />
     </main>
   );
 }

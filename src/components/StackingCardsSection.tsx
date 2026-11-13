@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { FiArrowUpRight, FiCheck } from 'react-icons/fi';
 import { useEffect, useRef } from 'react';
 import styles from './StackingCardsSection.module.css';
 import gsap from 'gsap';
@@ -16,6 +17,7 @@ export type StackCard = {
   tag: string;
   number: number;
   image: string;
+  highlights?: string[];
 };
 
 type Props = {
@@ -118,26 +120,27 @@ export default function StackingCardsSection({ cards }: Props) {
                 >
                   <div className={styles.cardInner}>
                     <div className={styles.textContent}>
-                      <div className={styles.cardHeader}>
-                        <div className={styles.animatedIndex} aria-label={`Step ${c.number}`}>
-                          <span className={styles.animatedIndexStroke}>
-                            {String(c.number).padStart(2, '0')}
-                          </span>
-                          <span className={styles.animatedIndexFill} aria-hidden>
-                            {String(c.number).padStart(2, '0')}
-                          </span>
-                        </div>
-                      </div>
-                      <div className={styles.divider} />
-                      <div className={styles.textContentInner}>
-                        <h3 className={styles.cardTitle}>{c.title}</h3>
-                        <Link href={`/services/${c.slug}`} className={styles.animatedCta}>
-                          <span className={styles.animatedCtaText}>Get Started</span>
-                        </Link>
-                      </div>
+                      <span className={styles.tag}>{c.tag}</span>
+                      <h3 className={styles.cardTitle}>{c.title}</h3>
+                      <p className={styles.cardDesc}>{c.description}</p>
+                      {c.highlights && c.highlights.length > 0 && (
+                        <ul className={styles.highlights}>
+                          {c.highlights.map((h) => (
+                            <li key={h}>
+                              <span className={styles.check} aria-hidden>
+                                <FiCheck />
+                              </span>
+                              {h}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                      <Link href={`/services/${c.slug}`} className={styles.cta}>
+                        Get Started <FiArrowUpRight aria-hidden />
+                      </Link>
                     </div>
                     <div className={styles.media} aria-hidden>
-                      <img src={c.image} alt={c.title} className={styles.mediaImage} loading="lazy" decoding="async" />
+                      <img src={c.image} alt="" className={styles.mediaImage} loading="lazy" decoding="async" />
                     </div>
                   </div>
                 </div>

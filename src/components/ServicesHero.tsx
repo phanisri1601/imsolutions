@@ -268,7 +268,7 @@ function ServicesHeroContent({
   }, [activeCube, closeActive]);
 
   return (
-    <section className={styles.hero}>
+    <section className={styles.hero} data-bleed>
       {/* ── LEFT panel  swaps to the active cube's content while its video plays ── */}
       <div className={styles.left}>
         <AnimatePresence mode="wait">

@@ -317,7 +317,7 @@ export default async function PostPage({ params }: Props) {
   };
 
   return (
-    <main className={styles.page}>
+    <main className={`${styles.page} site-flow`}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

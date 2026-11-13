@@ -1,392 +1,336 @@
-/* ================================================================
-   Hero  Editorial split-panel design
-   Layout: [Left Philosophy] | [Right Cube]  matches the Services
-   page hero split (1fr 1.1fr, left text / right image).
-   Bottom: Process bar
-   ================================================================ */
+/* About hero — centred headline framed by two composed photo clusters.
+   Three-column grid guarantees the photos never overlap the text. */
 
 .hero {
+  position: relative;
   min-height: 100vh;
   display: flex;
-  flex-direction: column;
-  background-color: #E8E4DC;
-  padding-top: var(--header-height, 80px);
-  overflow: hidden;
-  position: relative;
-}
-
-/* ── 2-column grid, matching ServicesHero's split ── */
-.heroGrid {
-  display: grid;
-  grid-template-columns: 0.9fr 1.35fr;
   align-items: center;
-  flex: 1;
-  min-height: 0;
+  padding: calc(var(--header-height, 80px) + 2.5rem) 0 5.5rem;
+  background: #F8F4F0;
+  overflow: hidden;
 }
 
-/* ================================================================
-   LEFT PANEL  Philosophy
-   ================================================================ */
-.leftPanel {
-  padding: 4rem 3.5rem 5rem 5rem;
+.glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(186, 50, 50, 0.09), transparent 38%),
+    radial-gradient(circle at 12% 85%, rgba(196, 154, 108, 0.14), transparent 30%),
+    radial-gradient(circle at 88% 15%, rgba(196, 154, 108, 0.14), transparent 30%);
+}
+
+.grid {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1520px;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 3vw, 3rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 720px) minmax(0, 1fr);
+  gap: clamp(1.5rem, 3vw, 3.5rem);
+  align-items: center;
+}
+
+/* ── Centre column ── */
+.center {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  position: relative;
-  background-color: #E8E4DC;
+  align-items: center;
+  text-align: center;
 }
 
 .eyebrow {
-  font-size: 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-size: 0.8rem;
   font-weight: 700;
-  letter-spacing: 0.18em;
-  color: #BA3232;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
-  margin-bottom: 2rem;
+  color: var(--color-accent-primary, #BA3232);
+  margin-bottom: 1.75rem;
+}
+
+.eyebrow::before,
+.eyebrow::after {
+  content: "";
+  width: 34px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+.title {
+  font-family: var(--font-primary);
+  font-size: clamp(2.3rem, 4vw, 3.9rem);
+  font-weight: 600;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  color: #141414;
+  margin: 0 0 1.75rem;
+  text-wrap: balance;
+}
+
+.titleLine {
   display: block;
 }
 
-.heroTitle {
-  font-family: var(--font-primary);
-  font-size: clamp(1.8rem, 2.5vw, 2.5rem);
-  font-weight: 400;
-  line-height: 1.12;
-  color: #1a1a1a;
-  margin-bottom: 2rem;
-  letter-spacing: -0.01em;
+.titleAccent {
+  color: var(--color-accent-primary, #BA3232);
 }
 
-.redLine {
-  color: #BA3232;
-  font-style: italic;
-}
-
-.heroDesc {
-  font-size: 0.95rem;
+.desc {
+  max-width: 560px;
+  font-size: clamp(1rem, 1.2vw, 1.12rem);
   line-height: 1.75;
   color: #5a5550;
+  margin: 0 0 2.25rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
   margin-bottom: 2.5rem;
-  max-width: 340px;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }
 
-.imWatermark {
-  font-family: var(--font-primary);
-  font-size: 3.5rem;
-  font-weight: 700;
-  color: rgba(26, 26, 26, 0.06);
-  letter-spacing: 0.05em;
-  margin-bottom: 1.5rem;
-  line-height: 1;
-  user-select: none;
-}
-
-.exploreLink {
+.btnPrimary,
+.btnGhost {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
+  padding: 0.95rem 1.8rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #1a1a1a;
   text-decoration: none;
-  border-bottom: 1px solid #1a1a1a;
-  padding-bottom: 2px;
-  width: fit-content;
-  transition: color 0.25s, border-color 0.25s, gap 0.25s;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, gap 0.25s ease;
 }
 
-.exploreLink:hover {
-  color: #BA3232;
-  border-color: #BA3232;
-  gap: 0.9rem;
+.btnPrimary {
+  background: var(--color-accent-primary, #BA3232);
+  color: #fff;
+  border: 1.5px solid var(--color-accent-primary, #BA3232);
+  box-shadow: 0 10px 24px rgba(186, 50, 50, 0.22);
 }
 
-.arrowIcon {
-  font-size: 0.85rem;
-  transition: transform 0.25s;
+.btnPrimary:hover,
+.btnPrimary:focus-visible {
+  background: #9d2626;
+  border-color: #9d2626;
+  gap: 0.85rem;
 }
 
-.exploreLink:hover .arrowIcon {
-  transform: translateX(4px);
+.btnGhost {
+  border: 1.5px solid rgba(20, 20, 20, 0.2);
+  color: #141414;
+  background: rgba(255, 255, 255, 0.5);
 }
 
-/* ================================================================
-   RIGHT PANEL  Cube image
-   ================================================================ */
-.centerPanel {
-  position: relative;
+.btnGhost:hover,
+.btnGhost:focus-visible {
+  border-color: #141414;
+  background: #141414;
+  color: #fff;
+}
+
+.metaRow {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  overflow: hidden;
-}
-
-.cubeWrapper {
-  position: relative;
-  width: min(960px, 100%);
-  aspect-ratio: 16 / 9;
-  flex-shrink: 0;
-}
-
-.cubeImage {
-  object-fit: contain;
-  object-position: center;
-  transition: transform 0.6s ease;
-}
-
-.centerPanel:hover .cubeImage {
-  transform: scale(1.02) translateY(-4px);
-}
-
-/* ================================================================
-   BOTTOM  Process Bar
-   ================================================================ */
-.processBar {
-  display: grid;
-  grid-template-columns: 220px 1fr 180px;
-  align-items: center;
-  background-color: #D1CCC0;
-  border-top: 1px solid rgba(26, 26, 26, 0.1);
-  padding: 1.2rem 4rem;
-  gap: 2rem;
-  flex-shrink: 0;
-}
-
-.processLeft {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-}
-
-.processTagline {
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: #4a4540;
-  text-transform: uppercase;
-  line-height: 1.4;
-}
-
-.processSub {
-  font-size: 0.6rem;
-  letter-spacing: 0.08em;
-  color: #7a7268;
-  text-transform: uppercase;
-  line-height: 1.4;
-}
-
-.processSteps {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0;
   flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  color: #6b655f;
 }
 
-.processStep {
+.metaRow strong {
+  color: #141414;
+  font-weight: 700;
+  margin-right: 0.25rem;
+}
+
+.metaDot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--color-accent-primary, #BA3232);
+}
+
+/* ── Photo clusters ── */
+.cluster {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  aspect-ratio: 0.82;
+}
+
+.clusterLeft {
+  justify-self: start;
+}
+
+.clusterRight {
+  justify-self: end;
+}
+
+.photo {
+  position: absolute;
+}
+
+.photoInner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 5px solid #fff;
+  box-shadow: 0 22px 45px rgba(52, 37, 29, 0.18);
+}
+
+.photoImg {
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.photo:hover .photoImg {
+  transform: scale(1.06);
+}
+
+/* Left cluster layout */
+.clusterLeft .large { top: 8%; left: 0; width: 72%; aspect-ratio: 0.8; z-index: 1; }
+.clusterLeft .small { bottom: 2%; right: 0; width: 50%; aspect-ratio: 1; z-index: 2; }
+.clusterLeft .tiny  { top: 0; right: 4%; width: 30%; aspect-ratio: 1; z-index: 2; }
+
+/* Right cluster: mirrored */
+.clusterRight .large { bottom: 6%; right: 0; width: 72%; aspect-ratio: 0.8; z-index: 1; }
+.clusterRight .small { top: 0; left: 0; width: 50%; aspect-ratio: 1; z-index: 2; }
+.clusterRight .tiny  { bottom: 0; left: 6%; width: 30%; aspect-ratio: 1; z-index: 2; }
+
+/* ── Scroll cue ── */
+.scrollCue {
+  position: absolute;
+  bottom: 1.75rem;
+  left: 50%;
+  margin-left: -22px;
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: transparent;
+  color: #141414;
+  font-size: 1.9rem;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
 }
 
-.processStepIcon {
-  font-size: 0.95rem;
-  color: #6a6258;
+.scrollCue:hover {
+  color: var(--color-accent-primary, #BA3232);
 }
 
-.processStepLabel {
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #4a4540;
-  white-space: nowrap;
-}
-
-.processDivider {
-  color: #b0a898;
-  margin: 0 0.8rem;
-  font-size: 0.75rem;
-}
-
-.processRight {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 1.2rem;
-}
-
-.processEnd {
-  font-size: 0.6rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: #4a4540;
-  text-transform: uppercase;
-  line-height: 1.4;
-  text-align: right;
-}
-
-.processIM {
-  font-family: var(--font-primary);
-  font-size: 2.2rem;
-  font-weight: 700;
-  color: rgba(26, 26, 26, 0.12);
-  line-height: 1;
-  user-select: none;
-}
-
-/* ================================================================
-   RESPONSIVE
-   ================================================================ */
-@media (max-width: 1280px) {
-  .heroGrid {
-    grid-template-columns: 0.85fr 1.15fr;
+/* ── Tablet: text on top, both clusters side by side below ── */
+@media (max-width: 1100px) {
+  .hero {
+    min-height: auto;
+    padding-bottom: 5rem;
   }
 
-  .leftPanel {
-    padding: 2.5rem 2rem 2.5rem 3rem;
+  .grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2.5rem 1.5rem;
   }
 
-  .heroTitle {
-    font-size: clamp(1.9rem, 3vw, 2.8rem);
-  }
-}
-
-@media (max-width: 1024px) {
-  .heroGrid {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto auto;
-    min-height: unset;
-  }
-
-  .leftPanel {
-    padding: 3rem 2.5rem 2rem;
-    order: 2;
-    align-items: center;
-    text-align: center;
-  }
-
-  .centerPanel {
-    order: 1;
-    min-height: 420px;
-    width: 100%;
-  }
-
-  .processBar {
-    grid-template-columns: 1fr 1fr;
-    padding: 1rem 2rem;
-  }
-
-  .processLeft {
-    grid-column: 1;
-  }
-
-  .processSteps {
+  .center {
     grid-column: 1 / -1;
-    order: 3;
+    grid-row: 1;
   }
 
-  .processRight {
-    grid-column: 2;
-    justify-content: flex-end;
+  .cluster {
+    max-width: 320px;
+    justify-self: center;
   }
 }
 
-@media (max-width: 768px) {
-  .heroGrid {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto;
+/* ── Mobile ── */
+@media (max-width: 640px) {
+  .hero {
+    padding: calc(var(--header-height, 72px) + 1.75rem) 0 4.5rem;
   }
 
-  .leftPanel {
-    padding: 2rem 1.5rem 1.5rem;
+  .grid {
+    gap: 2rem 0.75rem;
   }
 
-  .centerPanel {
-    min-height: 300px;
+  .eyebrow {
+    margin-bottom: 1.25rem;
   }
 
-  .processBar {
-    grid-template-columns: 1fr;
-    justify-items: center;
-    text-align: center;
-    padding: 2.25rem 1.5rem;
-    gap: 1.5rem;
+  .eyebrow::before,
+  .eyebrow::after {
+    width: 22px;
   }
 
-  .processLeft,
-  .processRight,
-  .processSteps {
-    grid-column: 1;
+  .title {
+    font-size: clamp(2rem, 9vw, 2.6rem);
   }
 
-  .processLeft {
-    align-items: center;
-    gap: 0.5rem;
-    order: 1;
+  .desc {
+    margin-bottom: 1.75rem;
   }
 
-  .processSteps {
-    order: 2;
+  .actions {
+    margin-bottom: 1.75rem;
   }
 
-  .processRight {
-    order: 3;
+  .actions {
+    flex-wrap: nowrap;
+    gap: 0.6rem;
   }
 
-  .processTagline {
-    font-size: 0.8rem;
-    letter-spacing: 0.14em;
-  }
-
-  .processSub {
+  .btnPrimary,
+  .btnGhost {
+    padding: 0.8rem 1.1rem;
     font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
   }
 
-  .processSteps {
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 0.65rem 1.1rem;
-    max-width: 320px;
+  .metaRow {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    gap: 0 1.25rem;
+    font-size: 0.78rem;
   }
 
-  .processStepLabel {
-    font-size: 0.66rem;
-  }
-
-  .processDivider {
-    display: none;
-  }
-
-  .processRight {
+  .metaRow > span:not(.metaDot) {
+    display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
   }
 
-  .processEnd {
-    text-align: center;
-    font-size: 0.66rem;
+  .metaRow strong {
+    margin: 0 0 0.15rem;
+    font-size: 1rem;
   }
 
-  .processIM {
+  .metaDot {
     display: none;
   }
-}
 
-@media (max-width: 480px) {
-  .heroTitle {
-    font-size: 1.8rem;
+  .photoInner {
+    border-width: 3px;
+    border-radius: 10px;
   }
 
-  .heroDesc {
-    font-size: 0.9rem;
+  .scrollCue {
+    display: none;
   }
 }

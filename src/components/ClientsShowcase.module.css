@@ -119,6 +119,41 @@
   align-items: center;
   justify-content: center;
   font-size: 1rem;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.navCircle:hover {
+  background-color: var(--color-accent-primary, #ba3232);
+  border-color: var(--color-accent-primary, #ba3232);
+  color: #ffffff;
+}
+
+.featuredViewport {
+  overflow: hidden;
+}
+
+.featuredDots {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.featuredDot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.featuredDotActive {
+  width: 24px;
+  background: var(--color-accent-primary, #ba3232);
 }
 
 .featuredBody {
@@ -246,8 +281,14 @@
   min-width: 140px;
 }
 
-.statValue {
+.statValue,
+.statValue :where(div, span) {
   font-family: var(--font-primary);
+  font-variant-numeric: lining-nums;
+  font-feature-settings: "lnum" 1;
+}
+
+.statValue {
   font-size: clamp(2.2rem, 4vw, 3.4rem);
   font-weight: 400;
   color: #1a1a1a;

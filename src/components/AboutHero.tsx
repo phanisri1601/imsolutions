@@ -1,109 +1,140 @@
 'use client';
 
 import Image from 'next/image';
-import { motion } from 'framer-motion';
-import { FiArrowRight } from 'react-icons/fi';
-import { FiSearch, FiTarget, FiBox, FiSend, FiZap } from 'react-icons/fi';
+import Link from 'next/link';
+import { useRef } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { FiArrowRight, FiChevronDown } from 'react-icons/fi';
 import styles from './AboutHero.module.css';
 
-const processSteps = [
-  { label: 'DISCOVER', icon: <FiSearch /> },
-  { label: 'STRATEGIZE', icon: <FiTarget /> },
-  { label: 'CREATE', icon: <FiBox /> },
-  { label: 'LAUNCH', icon: <FiSend /> },
-  { label: 'LEAVE IMPACT', icon: <FiZap /> },
+const img = (n: string) => `/image%20snew/${n}`;
+
+type Photo = { src: string; cls: string };
+
+const leftPhotos: Photo[] = [
+  { src: img('6.jpeg'), cls: 'large' },
+  { src: img('3.jpeg'), cls: 'small' },
+  { src: img('10.jpeg'), cls: 'tiny' },
 ];
 
-const fadeUp = (delay = 0) => ({
-  hidden: { opacity: 0, y: 36 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.75, delay, ease: [0.22, 1, 0.36, 1] } },
-} as const);
+const rightPhotos: Photo[] = [
+  { src: img('5.jpeg'), cls: 'large' },
+  { src: img('4.jpeg'), cls: 'small' },
+  { src: img('11.jpeg'), cls: 'tiny' },
+];
 
-const fadeIn = (delay = 0) => ({
-  hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { duration: 0.6, delay, ease: 'easeOut' } },
-} as const);
+const ease = [0.22, 1, 0.36, 1] as const;
 
-export default function AboutHero() {
+function Cluster({
+  photos,
+  side,
+  reduceMotion,
+}: {
+  photos: Photo[];
+  side: 'left' | 'right';
+  reduceMotion: boolean | null;
+}) {
   return (
-    <section className={styles.hero}>
-      {/* ── Main 2-column grid ── */}
-      <div className={styles.heroGrid}>
-
-        {/* LEFT  Philosophy */}
+    <motion.div
+      className={`${styles.cluster} ${side === 'left' ? styles.clusterLeft : styles.clusterRight}`}
+      aria-hidden="true"
+    >
+      {photos.map((p, i) => (
         <motion.div
-          className={styles.leftPanel}
-          initial="hidden"
-          animate="visible"
-          variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.12, delayChildren: 0.2 } } }}
+          key={p.src}
+          className={`${styles.photo} ${styles[p.cls]}`}
+          initial={reduceMotion ? false : { opacity: 0, x: side === 'left' ? '-120vw' : '120vw' }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{
+            x: { duration: 1.4, delay: 0.2 + i * 0.18, ease },
+            opacity: { duration: 0.9, delay: 0.2 + i * 0.18, ease: 'easeOut' },
+          }}
         >
-          <motion.span className={styles.eyebrow} variants={fadeIn(0)}>OUR PHILOSOPHY</motion.span>
-
-          <motion.h1 className={styles.heroTitle} variants={fadeUp(0.1)}>
-            Every brand<br />follows a journey.<br />
-            <span className={styles.redLine}>We design it.</span>
-          </motion.h1>
-
-          <motion.p className={styles.heroDesc} variants={fadeUp(0.25)}>
-            At IM Solutions, we combine strategy, creativity, and technology to build brands
-            <br />
-            that grow, influence, and leave a lasting legacy.
-          </motion.p>
-
-          <motion.div className={styles.imWatermark} variants={fadeIn(0.4)}>IM</motion.div>
-
-          <motion.a href="/services" className={styles.exploreLink} variants={fadeUp(0.45)}>
-            EXPLORE OUR SYSTEM <FiArrowRight className={styles.arrowIcon} />
-          </motion.a>
-        </motion.div>
-
-        {/* CENTER  Cube */}
-        <motion.div
-          className={styles.centerPanel}
-          initial={{ opacity: 0, scale: 0.93 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.1, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <div className={styles.cubeWrapper}>
-            <Image
-              src="/Cube.jpeg"
-              alt="Brand journey cubes – Clarity, Growth, Precision, Legacy"
-              fill
-              className={styles.cubeImage}
-              priority
-            />
+          <div className={styles.photoInner}>
+            <Image src={p.src} alt="" fill sizes="(max-width: 1100px) 40vw, 320px" className={styles.photoImg} priority />
           </div>
         </motion.div>
+      ))}
+    </motion.div>
+  );
+}
 
+export default function AboutHero() {
+  const ref = useRef<HTMLElement | null>(null);
+  const reduceMotion = useReducedMotion();
+
+  const scrollNext = () => {
+    const el = ref.current;
+    if (!el) return;
+    window.scrollTo({ top: el.offsetTop + el.offsetHeight - 70, behavior: 'smooth' });
+  };
+
+  const fade = (delay: number, y = 28) =>
+    reduceMotion
+      ? {}
+      : {
+          initial: { opacity: 0, y },
+          animate: { opacity: 1, y: 0 },
+          transition: { duration: 0.85, delay, ease },
+        };
+
+  return (
+    <section ref={ref} className={styles.hero} data-bleed>
+      <div className={styles.glow} aria-hidden="true" />
+
+      <div className={styles.grid}>
+        <Cluster photos={leftPhotos} side="left" reduceMotion={reduceMotion} />
+
+        <div className={styles.center}>
+          <motion.span className={styles.eyebrow} {...fade(0.05, 12)}>
+            About Us
+          </motion.span>
+
+          <h1 className={styles.title}>
+            <motion.span className={styles.titleLine} {...fade(0.15, 40)}>
+              Every Brand Follows
+            </motion.span>
+            <motion.span className={styles.titleLine} {...fade(0.28, 40)}>
+              A Journey. <span className={styles.titleAccent}>We Design It.</span>
+            </motion.span>
+          </h1>
+
+          <motion.p className={styles.desc} {...fade(0.45, 20)}>
+            From strategy and branding to digital and on-ground campaigns, we combine creativity
+            and technology to build brands that grow, influence and leave a lasting legacy.
+          </motion.p>
+
+          <motion.div className={styles.actions} {...fade(0.6, 16)}>
+            <Link href="/services/online" className={styles.btnPrimary}>
+              Explore Our Services <FiArrowRight aria-hidden="true" />
+            </Link>
+            <Link href="/contact" className={styles.btnGhost}>
+              Let&apos;s Talk
+            </Link>
+          </motion.div>
+
+          <motion.div className={styles.metaRow} {...fade(0.75, 12)}>
+            <span><strong>Since 2013</strong> Bangalore</span>
+            <span className={styles.metaDot} aria-hidden="true" />
+            <span><strong>100+</strong> Projects</span>
+            <span className={styles.metaDot} aria-hidden="true" />
+            <span><strong>40+</strong> Brands</span>
+          </motion.div>
+        </div>
+
+        <Cluster photos={rightPhotos} side="right" reduceMotion={reduceMotion} />
       </div>
 
-      {/* ── Bottom Process Bar ── */}
-      <motion.div
-        className={styles.processBar}
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, delay: 1.1 }}
+      <motion.button
+        type="button"
+        className={styles.scrollCue}
+        onClick={scrollNext}
+        aria-label="Scroll to next section"
+        animate={reduceMotion ? undefined : { y: [0, 8, 0] }}
+        transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
       >
-        <div className={styles.processLeft}>
-          <span className={styles.processTagline}>STRATEGY<br />TO LEGACY.</span>
-          <span className={styles.processSub}>WE BUILD WHAT<br />MATTERS.</span>
-        </div>
-
-        <div className={styles.processSteps}>
-          {processSteps.map((step, i) => (
-            <div key={step.label} className={styles.processStep}>
-              <span className={styles.processStepIcon}>{step.icon}</span>
-              <span className={styles.processStepLabel}>{step.label}</span>
-              {i < processSteps.length - 1 && <span className={styles.processDivider}></span>}
-            </div>
-          ))}
-        </div>
-
-        <div className={styles.processRight}>
-          <span className={styles.processEnd}>ONE SYSTEM.<br />ENDLESS IMPACT.</span>
-          <span className={styles.processIM}>IM</span>
-        </div>
-      </motion.div>
+        <FiChevronDown />
+      </motion.button>
     </section>
   );
 }

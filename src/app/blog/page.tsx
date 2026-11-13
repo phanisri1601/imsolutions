@@ -98,7 +98,7 @@ export default async function BlogPage({ searchParams }: Props) {
     : postsForPage;
 
   return (
-    <main className={styles.page}>
+    <main className={`${styles.page} site-flow`}>
       <BlogHomeSection />
 
       <section className={styles.portfolioSection}>

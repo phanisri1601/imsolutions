@@ -1,84 +1,61 @@
 "use client";
 
-import { motion } from "framer-motion";
+import Link from "next/link";
 import ScrollReveal from "./ScrollReveal";
+import CountUp from "./CountUp";
 import styles from "./MissionVision.module.css";
 
-const missionContent = {
-    title: "Our Mission",
-    description: "To awaken the extraordinary within every brand.",
-    additionalText: "Turning vision into influence, and ambition into enduring value."
-};
+const blocks = [
+    {
+        title: "Our Mission",
+        text: "To awaken the extraordinary within every brand — turning vision into influence, and ambition into enduring value through strategy, creativity and technology.",
+    },
+    {
+        title: "Our Vision",
+        text: "To create a world inspired by brands with purpose, and to shape ideas that transcend time, industries and generations.",
+    },
+];
 
-const visionContent = {
-    title: "Our Vision",
-    description: "To create a world inspired by brands with purpose.",
-    additionalText: "To shape ideas that transcend time, industries, and generations."
-};
+const stats = [
+    { value: 13, suffix: "+", unit: "Years", text: "Started in 2013 and growing stronger every year" },
+    { value: 100, suffix: "+", unit: "", text: "Projects delivered across industries and sectors" },
+    { value: 40, suffix: "+", unit: "", text: "Brands that trust us with their growth" },
+];
 
 export default function MissionVision() {
     return (
         <section className={styles.missionVisionSection}>
             <div className={styles.container}>
-                {/* Mission Section - Text left, Image right */}
-                <div className={styles.section}>
-                    <div className={styles.contentWrapper}>
-                        <ScrollReveal direction="right" delay={0.2}>
-                            <div className={styles.textContent}>
-                                <h2 className={styles.title}>{missionContent.title}</h2>
-                                <p className={styles.description}>{missionContent.description}</p>
-                                <p className={styles.additionalText}>{missionContent.additionalText}</p>
+                <div className={styles.left}>
+                    {blocks.map((block, i) => (
+                        <ScrollReveal key={block.title} direction="right" delay={0.1 + i * 0.15}>
+                            <div className={styles.block}>
+                                <h2 className={styles.title}>{block.title}</h2>
+                                <p className={styles.text}>{block.text}</p>
                             </div>
                         </ScrollReveal>
-
-                        <ScrollReveal direction="left" delay={0.3}>
-                            <motion.div
-                                className={styles.imageWrapper}
-                                initial={{ opacity: 0, scale: 0.95 }}
-                                whileInView={{ opacity: 1, scale: 1 }}
-                                viewport={{ once: false, amount: 0.3 }}
-                                transition={{ duration: 0.6 }}
-                            >
-                                <img
-                                    src="/image%20snew/6.jpeg"
-                                    alt="Mission"
-                                    className={styles.image}
-                                />
-                            </motion.div>
-                        </ScrollReveal>
-                    </div>
+                    ))}
+                    <ScrollReveal direction="up" delay={0.4}>
+                        <Link href="/clients" className={styles.ctaBtn}>
+                            Discover Our Work
+                        </Link>
+                    </ScrollReveal>
                 </div>
 
-                {/* Vision Section - Image left, Text right */}
-                <div className={styles.section}>
-                    <div className={styles.contentWrapper}>
-                        <ScrollReveal direction="right" delay={0.4}>
-                            <motion.div
-                                className={styles.imageWrapper}
-                                initial={{ opacity: 0, scale: 0.95 }}
-                                whileInView={{ opacity: 1, scale: 1 }}
-                                viewport={{ once: false, amount: 0.3 }}
-                                transition={{ duration: 0.6 }}
-                            >
-                                <img
-                                    src="/image%20snew/9.jpeg"
-                                    alt="Vision"
-                                    className={styles.image}
-                                />
-                            </motion.div>
-                        </ScrollReveal>
-
-                        <ScrollReveal direction="left" delay={0.5}>
-                            <div className={styles.textContent}>
-                                <h2 className={styles.title}>{visionContent.title}</h2>
-                                <p className={styles.description}>{visionContent.description}</p>
-                                <p className={styles.additionalText}>{visionContent.additionalText}</p>
+                <div className={styles.right}>
+                    {stats.map((stat, i) => (
+                        <ScrollReveal key={stat.text} direction="left" delay={0.15 + i * 0.15}>
+                            <div className={styles.stat}>
+                                <div className={styles.statValue}>
+                                    <CountUp end={stat.value} suffix={stat.suffix} />
+                                    {stat.unit && <span className={styles.statUnit}>{stat.unit}</span>}
+                                </div>
+                                <p className={styles.statText}>{stat.text}</p>
                             </div>
                         </ScrollReveal>
-                    </div>
+                    ))}
                 </div>
             </div>
         </section>
     );
 }
-

@@ -54,7 +54,7 @@ const VideoSection = () => {
     }, [isInView]);
 
     return (
-        <section ref={containerRef} className={styles.videoSection}>
+        <section ref={containerRef} className={styles.videoSection} data-bleed>
             <div className={styles.videoWrapper}>
                 <motion.div
                     className={styles.videoContainer}

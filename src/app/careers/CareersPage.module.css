@@ -278,88 +278,6 @@
 }
 
 /* =========================================
-   3. STATS SECTION
-   ========================================= */
-.statsSection {
-  display: flex;
-  align-items: center;
-  min-height: 300px;
-  background-image: url('/S3.png');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-}
-
-.statsContentWrapper {
-  display: flex;
-  width: 100%;
-}
-
-.statsLeft {
-  color: #fefbfb;
-  /* Make text red instead of the background */
-  padding: 4rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  flex: 1;
-}
-
-.statsTitle {
-  font-size: 1rem;
-  font-weight: 600;
-  letter-spacing: 0.15em;
-  line-height: 1.6;
-  text-transform: uppercase;
-  margin-bottom: 2rem;
-}
-
-.statsArrow {
-  font-size: 1.2rem;
-  margin-top: auto;
-}
-
-.statsRight {
-  padding: 4rem;
-  display: flex;
-  align-items: center;
-  flex: 2.5;
-}
-
-.statsGrid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  width: 100%;
-  border-left: 1px solid rgba(0, 0, 0, 0.05);
-}
-
-.statItem {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  border-right: 1px solid rgba(0, 0, 0, 0.05);
-  padding: 0 2rem;
-}
-
-.statNumber {
-  font-size: clamp(2.5rem, 4vw, 3.5rem);
-  font-family: var(--font-primary);
-  font-weight: 400;
-  color: #111;
-  margin-bottom: 0.5rem;
-}
-
-.statLabel {
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #333;
-}
-
-/* =========================================
    SHARED  section eyebrow pill
    ========================================= */
 .sectionEyebrow {
@@ -446,7 +364,7 @@
 }
 
 .opportunitiesContainer {
-  max-width: 900px;
+  max-width: 1200px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -531,13 +449,49 @@
   max-width: 560px;
 }
 
+/* Opportunities (left) + Apply form (right) */
+.opportunitiesSplit {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+  text-align: left;
+}
+
+.opportunitiesLeft {
+  min-width: 0;
+}
+
+.opportunitiesRight {
+  min-width: 0;
+  margin-top: 3rem;
+}
+
+.opportunitiesSplit .rolesGrid {
+  grid-template-columns: 1fr;
+}
+
 /* Apply form */
 .applyForm {
   width: 100%;
-  max-width: 720px;
-  margin-top: 2.5rem;
-  padding-top: 2.5rem;
-  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  padding: 2.5rem;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+}
+
+@media (max-width: 900px) {
+  .opportunitiesSplit {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .opportunitiesRight {
+    margin-top: 0;
+  }
+  .applyForm {
+    padding: 1.5rem;
+  }
 }
 
 .applyFormTitle {
@@ -860,10 +814,6 @@
     grid-template-columns: 1fr;
   }
 
-  .statsSection {
-    grid-template-columns: 1fr;
-  }
-
   .processGrid {
     grid-template-columns: repeat(3, 1fr);
     row-gap: 2.5rem;
@@ -1001,61 +951,6 @@
     font-size: 0.75rem;
   }
 
-  .statsSection {
-    min-height: auto;
-    align-items: stretch;
-  }
-
-  .statsContentWrapper {
-    flex-direction: column;
-  }
-
-  .statsLeft {
-    flex: none;
-    width: 100%;
-    padding: 2.5rem 1.5rem 1.25rem;
-    color: #111;
-  }
-
-  .statsTitle {
-    font-size: clamp(0.82rem, 3.4vw, 0.95rem);
-    letter-spacing: 0.12em;
-    line-height: 1.55;
-    margin-bottom: 1rem;
-    max-width: 100%;
-    word-break: normal;
-    overflow-wrap: normal;
-    color: #111;
-  }
-
-  .statsArrow {
-    margin-top: 0;
-    color: #111;
-  }
-
-  .statsRight {
-    flex: none;
-    width: 100%;
-    padding: 0 1.5rem 2.5rem;
-  }
-
-  .statsGrid {
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 1fr 1fr;
-    border-left: none;
-  }
-
-  .statItem:nth-child(2) {
-    border-right: none;
-  }
-
-  .statItem:nth-child(1),
-  .statItem:nth-child(2) {
-    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-    padding-bottom: 2rem;
-    margin-bottom: 2rem;
-  }
-
   .introSection,
   .opportunitiesSection,
   .benefitsSection,
@@ -1112,25 +1007,6 @@
     top: 50%;
   }
 
-  .statsLeft {
-    padding: 2rem 1.25rem 1rem;
-  }
-
-  .statsRight {
-    padding: 0 1.25rem 2rem;
-  }
-
-  .statsGrid {
-    grid-template-columns: 1fr;
-    font-size: clamp(1.7rem, 8.8vw, 2rem);
-  }
-
-  .statItem {
-    border-right: none;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-    padding: 2rem 0;
-  }
-
   .processGrid {
     grid-template-columns: 1fr;
   }
@@ -1138,5 +1014,46 @@
   .finalCtaActions {
     flex-direction: column;
     gap: 1.5rem;
+  }
+}
+/* "Meaningful Brands" — heading left, text right, spanning the site margins */
+.introSplit {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.introSplit .introContainer {
+  max-width: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "eyebrow eyebrow"
+    "title desc";
+  column-gap: clamp(2rem, 6vw, 6rem);
+  align-items: end;
+  text-align: left;
+}
+
+.introSplit .introContainer > :nth-child(1) { grid-area: eyebrow; }
+.introSplit .introContainer > :nth-child(2) { grid-area: title; }
+.introSplit .introContainer > :nth-child(3) { grid-area: desc; }
+
+.introSplit .introTitle {
+  margin-bottom: 0;
+}
+
+.introSplit .introDesc {
+  margin: 0;
+  max-width: 620px;
+}
+
+@media (max-width: 768px) {
+  .introSplit .introContainer {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "eyebrow"
+      "title"
+      "desc";
+    row-gap: 1.25rem;
   }
 }

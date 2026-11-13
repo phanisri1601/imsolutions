@@ -2,7 +2,7 @@ import styles from './PrivacyPage.module.css';
 
 export default function PrivacyPage() {
   return (
-    <div className={styles.container}>
+    <div className={`${styles.container} site-flow`}>
       <div className={styles.content}>
         <h1 className={styles.title}>Privacy Policy</h1>
         

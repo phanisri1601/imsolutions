@@ -19,6 +19,14 @@ type FAQProps = {
     /** Skip scroll-reveal stagger (faster on blog posts) */
     animated?: boolean;
     includeSchema?: boolean;
+    /** Split questions into two side-by-side columns (4 left, 4 right) */
+    twoColumn?: boolean;
+    /** Heading block on the left, questions on the right */
+    split?: {
+        eyebrow: string;
+        heading: string;
+        headingAccent?: string;
+    };
 };
 
 export default function FAQ({
@@ -27,11 +35,13 @@ export default function FAQ({
     variant = 'default',
     animated = true,
     includeSchema = false,
+    twoColumn = false,
+    split,
 }: FAQProps) {
-    const [openIndex, setOpenIndex] = useState<number | null>(0);
+    const [openIndex, setOpenIndex] = useState<number | null>(split ? null : 0);
     const idPrefix = useId();
 
-    const faqs: FAQItem[] = items ?? [
+    const allFaqs: FAQItem[] = items ?? [
         {
             question: 'What services does IM Solutions offer as a full-service marketing agency in Bangalore?',
             answer: 'IM Solutions is a full-service marketing and digital advertising agency in Bengaluru, offering brand strategy, performance marketing, SEO, AI advertising, and out-of-home media. Its online and offline capabilities can be brought together to support campaigns from planning through activation, depending on each business’s goals and requirements.',
@@ -122,6 +132,8 @@ export default function FAQ({
             ],
         },
     ];
+    const faqs = twoColumn ? allFaqs.slice(0, 8) : allFaqs;
+    const half = Math.ceil(faqs.length / 2);
     const faqSchema = includeSchema
         ? {
               '@context': 'https://schema.org',
@@ -188,6 +200,46 @@ export default function FAQ({
         <h2 className="section-title">{title}</h2>
     );
 
+    if (split) {
+        return (
+            <section className={`${styles.faqSplitSection}`}>
+                {faqSchema ? (
+                    <script
+                        type="application/ld+json"
+                        dangerouslySetInnerHTML={{
+                            __html: JSON.stringify(faqSchema).replace(/</g, '\\u003c'),
+                        }}
+                    />
+                ) : null}
+                <div className={styles.faqSplit}>
+                    <ScrollReveal direction="right" delay={0.1} className={styles.faqSplitLeft}>
+                        <span className={styles.faqSplitEyebrow}>{split.eyebrow}</span>
+                        <h2 className={styles.faqSplitHeading}>
+                            {split.heading}
+                            {split.headingAccent ? (
+                                <>
+                                    {' '}
+                                    <span className={styles.faqSplitAccent}>{split.headingAccent}</span>
+                                </>
+                            ) : null}
+                        </h2>
+                    </ScrollReveal>
+                    <div className={styles.faqSplitList}>
+                        {faqs.map((faq, index) =>
+                            animated ? (
+                                <ScrollReveal key={index} direction="left" delay={0.05 + index * 0.06}>
+                                    {faqItem(faq, index)}
+                                </ScrollReveal>
+                            ) : (
+                                faqItem(faq, index)
+                            )
+                        )}
+                    </div>
+                </div>
+            </section>
+        );
+    }
+
     return (
         <section className={sectionClass}>
             {faqSchema ? (
@@ -201,17 +253,40 @@ export default function FAQ({
             <div className="container">
                 {titleBlock}
 
-                <div className={styles.faqContainer}>
-                    {faqs.map((faq, index) =>
-                        animated ? (
-                            <ScrollReveal key={index} delay={0.05 + index * 0.04}>
-                                {faqItem(faq, index)}
-                            </ScrollReveal>
-                        ) : (
-                            faqItem(faq, index)
-                        )
-                    )}
-                </div>
+                {twoColumn ? (
+                    <div className={`${styles.faqContainer} ${styles.faqTwoCol}`}>
+                        {[faqs.slice(0, half), faqs.slice(half)].map((column, col) => (
+                            <div key={col} className={styles.faqColumn}>
+                                {column.map((faq, i) => {
+                                    const index = col * half + i;
+                                    return animated ? (
+                                        <ScrollReveal
+                                            key={index}
+                                            direction={col === 0 ? 'right' : 'left'}
+                                            delay={0.05 + i * 0.08 + col * 0.04}
+                                        >
+                                            {faqItem(faq, index)}
+                                        </ScrollReveal>
+                                    ) : (
+                                        faqItem(faq, index)
+                                    );
+                                })}
+                            </div>
+                        ))}
+                    </div>
+                ) : (
+                    <div className={styles.faqContainer}>
+                        {faqs.map((faq, index) =>
+                            animated ? (
+                                <ScrollReveal key={index} delay={0.05 + index * 0.04}>
+                                    {faqItem(faq, index)}
+                                </ScrollReveal>
+                            ) : (
+                                faqItem(faq, index)
+                            )
+                        )}
+                    </div>
+                )}
             </div>
         </section>
     );

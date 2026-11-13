@@ -122,15 +122,17 @@ const onlineStackingCards = [
     tag: 'Digital',
     number: 1,
     image: '/new-online-services/Digital Marketing Service.png',
+    highlights: ['Social media & content marketing', 'Lead generation campaigns', 'Analytics & conversion tracking'],
   },
   {
     title: 'Search Engine Optimization',
     slug: 'seo',
     description:
-      'Improve organic visibility with data-led SEO technical fixes, content strategy, and rankings that bring qualified traffic.',
+      'Improve organic visibility with data-led SEO, technical fixes, content strategy, and rankings that bring qualified traffic.',
     tag: 'SEO',
     number: 2,
     image: '/new-online-services/Search Engine Optimization.jpeg',
+    highlights: ['Technical & on-page SEO audits', 'Keyword & content strategy', 'Local SEO & Google Business Profile'],
   },
   {
     title: 'Search Engine Marketing',
@@ -140,6 +142,7 @@ const onlineStackingCards = [
     tag: 'Paid Search',
     number: 3,
     image: '/new-online-services/Search Engine Marketing.png',
+    highlights: ['Google Ads & search campaigns', 'Landing page optimisation', 'Bid management & ROI reporting'],
   },
   {
     title: 'Online Reputation Management',
@@ -149,6 +152,7 @@ const onlineStackingCards = [
     tag: 'ORM',
     number: 4,
     image: '/new-online-services/Online Reputation Management.png',
+    highlights: ['Review monitoring & response', 'Brand sentiment tracking', 'Crisis & reputation recovery'],
   },
 ];
 
@@ -311,7 +315,7 @@ export default function OnlineServicesPage() {
   };
 
   return (
-    <div className={styles.container}>
+    <div className={`${styles.container} site-flow`}>
       <ServicesHero
         eyebrow="CREATIVE SOLUTIONS"
         headingBlack="Every brand needs
@@ -337,20 +341,31 @@ a digital edge."
             <h2 className={styles.faqTitle}>ONLINE SERVICES FAQ&apos;S</h2>
           </ScrollReveal>
           <div className={styles.faqContainer}>
-            {faqs.slice(0, 7).map((faq, index) => (
-              <ScrollReveal key={index} delay={0.3 + index * 0.15}>
-                <div className={`${styles.faqItem} ${openFaqIndex === index ? styles.open : ''}`}>
-                  <button className={styles.faqQuestion} onClick={() => toggleFaq(index)}>
-                    <span>{faq.question}</span>
-                    <span className={styles.faqIcon}>
-                      {openFaqIndex === index ? <FaMinus /> : <FaPlus />}
-                    </span>
-                  </button>
-                  <div className={styles.faqAnswer}>
-                    <p>{faq.answer}</p>
-                  </div>
-                </div>
-              </ScrollReveal>
+            {[faqs.slice(0, 4), faqs.slice(4, 8)].map((column, col) => (
+              <div key={col} className={styles.faqColumn}>
+                {column.map((faq, i) => {
+                  const index = col * 4 + i;
+                  return (
+                    <ScrollReveal key={index} direction={col === 0 ? 'right' : 'left'} delay={0.1 + i * 0.1}>
+                      <div className={`${styles.faqItem} ${openFaqIndex === index ? styles.open : ''}`}>
+                        <button
+                          className={styles.faqQuestion}
+                          onClick={() => toggleFaq(index)}
+                          aria-expanded={openFaqIndex === index}
+                        >
+                          <span>{faq.question}</span>
+                          <span className={styles.faqIcon}>
+                            {openFaqIndex === index ? <FaMinus /> : <FaPlus />}
+                          </span>
+                        </button>
+                        <div className={styles.faqAnswer}>
+                          <p>{faq.answer}</p>
+                        </div>
+                      </div>
+                    </ScrollReveal>
+                  );
+                })}
+              </div>
             ))}
           </div>
         </div>

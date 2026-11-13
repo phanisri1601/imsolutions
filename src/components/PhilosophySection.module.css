@@ -79,9 +79,11 @@
 }
 
 .number {
+    font-family: var(--font-primary);
     color: var(--color-accent-primary);
     font-size: 0.8rem;
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: lining-nums tabular-nums;
+    font-feature-settings: "lnum" 1, "tnum" 1;
     letter-spacing: 0.05em;
 }
 
@@ -155,4 +157,12 @@
         text-justify: inter-word;
         hyphens: manual;
     }
+}
+
+/* Span the full width between the site margins */
+.container,
+.staticSection .container {
+    max-width: none;
+    padding-left: 0;
+    padding-right: 0;
 }

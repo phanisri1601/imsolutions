@@ -658,9 +658,10 @@
 .ctaBand {
   margin-top: 3.5rem;
   padding: clamp(2.5rem, 5vw, 3.5rem);
+  border: 1px solid #ebebeb;
   border-radius: 20px;
-  background: #0b0b0f;
-  color: #ffffff;
+  background: #ffffff;
+  color: #0b0b0f;
   text-align: center;
 }
 
@@ -670,12 +671,13 @@
   font-size: clamp(1.8rem, 3vw, 2.5rem);
   font-weight: 400;
   letter-spacing: -0.02em;
+  color: var(--color-accent-primary);
 }
 
 .ctaText {
   max-width: 36rem;
   margin: 0 auto 1.75rem;
-  color: rgba(255, 255, 255, 0.72);
+  color: #3a3a3a;
   font-size: 1rem;
   line-height: 1.7;
 }
@@ -687,9 +689,9 @@
   gap: 0.5rem;
   min-height: 48px;
   padding: 0.85rem 1.5rem;
-  border: 1px solid #ffffff;
+  border: 1px solid var(--color-accent-primary);
   border-radius: 999px;
-  color: #ffffff;
+  color: var(--color-accent-primary);
   font-size: 0.82rem;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -700,8 +702,8 @@
 
 .ctaButton:hover,
 .ctaButton:focus-visible {
-  background: var(--color-bg-primary);
-  color: #0b0b0f;
+  background: var(--color-accent-primary);
+  color: #ffffff;
   transform: translateY(-2px);
 }
 

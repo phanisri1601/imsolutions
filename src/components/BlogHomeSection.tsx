@@ -22,7 +22,7 @@ export default function BlogHomeSection() {
     const viewport = { once: true, amount: 0.3 as const };
 
     return (
-        <section className={styles.section}>
+        <section className={styles.section} data-bleed>
             <picture className={styles.imageWrap}>
                 <source media="(max-width: 768px)" srcSet="/Blog%20home%20banner%20mobile.png" />
                 <img src="/Blog-Home.png" alt="IM Solutions blog data and insights" className={styles.image} />

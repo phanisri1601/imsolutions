@@ -234,3 +234,135 @@
 .faqPlain .faqItem {
     animation: none;
 }
+/* Two-column layout (home page): 4 questions left, 4 right.
+   Columns are independent so opening an answer never stretches the other side. */
+.faqContainer.faqTwoCol {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 2rem;
+    max-width: 1200px;
+    align-items: start;
+}
+
+.faqColumn {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.faqTwoCol .faqItem {
+    margin-bottom: 1rem;
+}
+
+.faqTwoCol .faqQuestion {
+    font-size: 1.02rem;
+    padding: 1.35rem 1.5rem;
+}
+
+.faqTwoCol .faqItem.open .faqAnswerInner {
+    padding: 0 1.75rem 1.35rem;
+}
+
+.faqPlain .faqTwoCol .faqItem {
+    border-color: transparent;
+    border-bottom: 1px solid var(--color-border);
+}
+
+@media (max-width: 900px) {
+    .faqContainer.faqTwoCol {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* ── Split layout (About page): heading left, questions right ── */
+.faqSplitSection {
+    padding: clamp(4rem, 8vw, 7rem) 0;
+    background: linear-gradient(180deg, transparent 70%, rgba(186, 50, 50, 0.06));
+}
+
+.faqSplit {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 clamp(1.25rem, 4vw, 3.5rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: start;
+}
+
+.faqSplitLeft {
+    position: sticky;
+    top: calc(var(--header-height, 80px) + 2rem);
+}
+
+.faqSplitEyebrow {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #111;
+    margin-bottom: 1.5rem;
+}
+
+.faqSplitHeading {
+    font-family: var(--font-primary);
+    font-size: clamp(2rem, 3.8vw, 3.4rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: #111;
+    margin: 0;
+}
+
+.faqSplitAccent {
+    color: var(--color-accent-primary, #BA3232);
+}
+
+.faqSplitList .faqItem {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--color-border, rgba(0, 0, 0, 0.12));
+    margin-bottom: 0;
+    animation: none;
+}
+
+.faqSplitList .faqQuestion {
+    padding: 1.9rem 0;
+    font-size: clamp(1.05rem, 1.4vw, 1.3rem);
+    font-weight: 500;
+}
+
+.faqSplitList .icon {
+    background: none;
+    color: var(--color-accent-primary, #BA3232);
+    font-size: 1.1rem;
+    width: 28px;
+    height: 28px;
+}
+
+.faqSplitList .faqItem.open .icon {
+    transform: rotate(180deg);
+}
+
+.faqSplitList .faqItem.open .faqAnswerInner {
+    padding: 0 3rem 1.75rem 0;
+}
+
+@media (max-width: 900px) {
+    .faqSplit {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .faqSplitLeft {
+        position: static;
+    }
+
+    .faqSplitList .faqQuestion {
+        padding: 1.4rem 0;
+    }
+
+    .faqSplitList .faqItem.open .faqAnswerInner {
+        padding: 0 0 1.25rem;
+    }
+}

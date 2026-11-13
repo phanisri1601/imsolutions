@@ -16,7 +16,7 @@ export const metadata = {
 
 export default function ContactPage() {
   return (
-    <main className={styles.page}>
+    <main className={`${styles.page} site-flow`}>
       {/* Hero Section  animated */}
       <ContactHero />
 

@@ -36,7 +36,7 @@ export default function ContactHero() {
   const animate = isInView ? 'visible' : 'hidden';
 
   return (
-    <section className={styles.heroSection}>
+    <section className={styles.heroSection} data-bleed>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/contact%20page%20banner%20mobile.png"

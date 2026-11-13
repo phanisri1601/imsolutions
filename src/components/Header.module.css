@@ -548,6 +548,35 @@
     color: var(--color-accent-primary);
 }
 
+@media (min-width: 969px) {
+    /* Logo and menu line up with the site-wide left/right margin */
+    .headerContent {
+        padding-left: var(--site-gutter);
+        padding-right: var(--site-gutter);
+    }
+
+    .nav {
+        margin-left: auto;
+    }
+
+    /* Only holds the (hidden) mobile menu button on desktop */
+    .headerActions {
+        display: none;
+    }
+}
+
+/* Smaller laptops: tighten the menu so links stay on one line */
+@media (min-width: 969px) and (max-width: 1240px) {
+    .nav {
+        gap: clamp(0.9rem, 1.6vw, 1.5rem);
+    }
+
+    .navLink {
+        white-space: nowrap;
+        font-size: clamp(0.8rem, 1.15vw, 0.9rem);
+    }
+}
+
 @media (max-width: 968px) {
     .headerContent {
         padding: 0.75rem 0;

@@ -173,3 +173,9 @@
         font-size: 0.72rem;
     }
 }
+
+/* Align the banner text with the site-wide left margin */
+.content,
+.section .content {
+    margin-left: var(--site-gutter);
+}

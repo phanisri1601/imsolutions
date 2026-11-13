@@ -5,14 +5,8 @@ import styles from './ServiceDetail.module.css';
 import type { ServiceRecord } from '@/data/servicesData';
 import { blogPosts } from '@/data/blogPosts';
 import { serviceUrlMap } from '@/data/services';
-import {
-  FaCompass,
-  FaLightbulb,
-  FaPencilAlt,
-  FaBullhorn,
-  FaChartBar,
-} from 'react-icons/fa';
-import { FaCar, FaShoppingCart, FaShoppingBag, FaBuilding, FaLandmark, FaHeartbeat, FaCheckCircle } from 'react-icons/fa';
+import ProcessTimeline from './ProcessTimeline';
+import { FaCar, FaShoppingCart, FaShoppingBag, FaBuilding, FaLandmark, FaHeartbeat } from 'react-icons/fa';
 import FAQ from '@/components/FAQ';
 
 /* ---- image map for service tiles ---- */
@@ -1845,10 +1839,13 @@ export default function ServiceDetailClient({
 
   const category = service.category || (onlineServiceImages[slug] ? 'online' : 'offline');
   const relatedServices = getRelatedServices(slug, category, 4);
+  const faqSplit = {
+    eyebrow: 'Frequently Asked Questions',
+    heading: 'Get Answers To Your Vision Or',
+    headingAccent: 'Our Services',
+  };
   const relevantBlogs = getRelevantBlogs(service.title || '', 3);
 
-  const briefData = getBriefData(slug, service.title, service.description);
-  const secondBriefData = getSecondBriefData(slug, service.title);
   const serviceContent = getServiceContent(slug);
 
   const servicesGridData = [
@@ -1873,7 +1870,7 @@ export default function ServiceDetailClient({
   };
 
   return (
-    <main className={styles.pageContainer}>
+    <main className={`${styles.pageContainer} site-flow`}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -1881,7 +1878,7 @@ export default function ServiceDetailClient({
         }}
       />
       {/* 1. Hero Section */}
-      <section className={styles.heroSection}>
+      <section className={styles.heroSection} data-bleed>
         <img
           src="/aervice/service banner image.png"
           alt="Service Banner"
@@ -1933,59 +1930,6 @@ export default function ServiceDetailClient({
         </section>
       )}
 
-      {/* 1.6. Wide Full-Width Brief Section (service breif section.jpeg) */}
-      <section className={styles.wideBriefSection}>
-        <div className={styles.wideBriefContent}>
-          {briefData.tagline && (
-            <>
-              <span className={styles.wideBriefTagline}>{briefData.tagline}</span>
-              <div className={styles.wideBriefLine}></div>
-            </>
-          )}
-          <h2 className={styles.wideBriefTitle}>
-            {briefData.title1}
-            <span className={styles.wideBriefTitleRed}>{briefData.title2}</span>
-          </h2>
-          {!briefData.tagline && <div className={styles.wideBriefLine}></div>}
-          <p className={styles.wideBriefDescription}>{briefData.desc}</p>
-        </div>
-      </section>
-
-      {/* 1.6 + 1.7. Dual Brief Sections — side by side */}
-
-      <div className={styles.briefDualRow}>
-        {/* Left: Second Brief (Dark blue stairs) */}
-        <section className={styles.secondBriefSection}>
-          <div className={styles.secondBriefContent}>
-            <span className={styles.secondBriefTagline}>{secondBriefData.tagline}</span>
-            <div className={styles.secondBriefLine}></div>
-            <h2 className={styles.secondBriefTitle}>
-              {secondBriefData.title1}
-              <span className={styles.secondBriefTitleRed}>{secondBriefData.title2}</span>
-            </h2>
-            <p className={styles.secondBriefDescription}>{secondBriefData.desc}</p>
-          </div>
-        </section>
-
-        {/* Right: First Brief (Cream/plant) */}
-        <section className={styles.briefSection}>
-          <div className={styles.briefContent}>
-            {briefData.tagline && (
-              <>
-                <span className={styles.briefTagline}>{briefData.tagline}</span>
-                <div className={styles.briefLine}></div>
-              </>
-            )}
-            <h2 className={styles.briefTitle}>
-              {briefData.title1}
-              <span className={styles.briefTitleRed}>{briefData.title2}</span>
-            </h2>
-            {!briefData.tagline && <div className={styles.briefLine}></div>}
-            <p className={styles.briefDescription}>{briefData.desc}</p>
-          </div>
-        </section>
-      </div>
-
       {/* 2. Services Grid */}
       <section className={styles.servicesGridSection}>
         <div className={styles.servicesGrid}>
@@ -2004,39 +1948,8 @@ export default function ServiceDetailClient({
         </div>
       </section>
 
-      {/* 4. Process Timeline */}
-      <section className={styles.processSection}>
-        <div className={styles.processContainer}>
-          <div className={styles.processLine}></div>
-          <div className={styles.processSteps}>
-            <div className={styles.processStep}>
-              <div className={styles.stepCircle}>1</div>
-              <div className={styles.stepIcon}><FaCompass /></div>
-              <p className={styles.stepText}>Understand</p>
-            </div>
-            <div className={styles.processStep}>
-              <div className={styles.stepCircle}>2</div>
-              <div className={styles.stepIcon}><FaLightbulb /></div>
-              <p className={styles.stepText}>Strategize</p>
-            </div>
-            <div className={styles.processStep}>
-              <div className={styles.stepCircle}>3</div>
-              <div className={styles.stepIcon}><FaPencilAlt /></div>
-              <p className={styles.stepText}>Create</p>
-            </div>
-            <div className={styles.processStep}>
-              <div className={styles.stepCircle}>4</div>
-              <div className={styles.stepIcon}><FaBullhorn /></div>
-              <p className={styles.stepText}>Amplify</p>
-            </div>
-            <div className={styles.processStep}>
-              <div className={styles.stepCircle}>5</div>
-              <div className={styles.stepIcon}><FaChartBar /></div>
-              <p className={styles.stepText}>Measure &<br />Optimize</p>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* 4. Process Timeline — alternating scroll reveal */}
+      <ProcessTimeline />
 
       {/* 5. Industries Section */}
       <section className={styles.industriesSection}>
@@ -2072,15 +1985,6 @@ export default function ServiceDetailClient({
           <h2 className={styles.whyChooseTitle}>Why Brands Choose<br />IM Solutions</h2>
           <div className={styles.whyChooseUnderline}></div>
           <div className={styles.whyChooseLogoBackground}>IM</div>
-        </div>
-        <div className={styles.whyChooseList}>
-          <ul>
-            <li><FaCheckCircle className={styles.checkIcon} /> Integrated thinking across every touch point.</li>
-            <li><FaCheckCircle className={styles.checkIcon} /> One team. Seamless execution.</li>
-            <li><FaCheckCircle className={styles.checkIcon} /> Data-informed. Insight-led. Outcome-focused.</li>
-            <li><FaCheckCircle className={styles.checkIcon} /> Agile, transparent and accountable.</li>
-            <li><FaCheckCircle className={styles.checkIcon} /> Built for today. Ready for what&apos;s next.</li>
-          </ul>
         </div>
         <div className={styles.whyChooseImageWrapper}>
           <img src="/aervice/abdefc39-7b76-4b3a-85f0-503540871f50.png" alt="Why Choose IM Solutions" className={styles.whyChooseImage} />
@@ -2165,9 +2069,9 @@ export default function ServiceDetailClient({
 
       {/* 12. FAQs — above footer */}
       {service.faqs && service.faqs.length > 0 ? (
-        <FAQ title={`${service.title} FAQ's`} items={service.faqs.map((faq) => ({ question: faq.q, answer: faq.a }))} />
+        <FAQ items={service.faqs.map((faq) => ({ question: faq.q, answer: faq.a }))} split={faqSplit} />
       ) : (
-        <FAQ />
+        <FAQ split={faqSplit} />
       )}
 
       {/* 13. Footer CTA Section */}

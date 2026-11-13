@@ -2,6 +2,7 @@ import AboutHero from "@/components/AboutHero";
 import AboutSection from "@/components/AboutSection";
 import FeaturesCards from "@/components/FeaturesCards";
 import MissionVision from "@/components/MissionVision";
+import AboutCtaCards from "@/components/AboutCtaCards";
 import FAQ from "@/components/FAQ";
 import { aboutImage } from "@/lib/aboutImages";
 
@@ -49,7 +50,7 @@ const aboutFaqs = [
 
 export default function AboutPage() {
   return (
-    <main>
+    <main className="site-flow">
       <AboutHero />
       <AboutSection
         eyebrow="ABOUT"
@@ -66,7 +67,15 @@ export default function AboutPage() {
       />
       <FeaturesCards />
       <MissionVision />
-      <FAQ title="ABOUT IM SOLUTIONS — FAQ's" items={aboutFaqs} variant="plain" />
+      <AboutCtaCards />
+      <FAQ
+        items={aboutFaqs}
+        split={{
+          eyebrow: "Frequently Asked Questions",
+          heading: "Get Answers To Your Vision Or",
+          headingAccent: "Our Services",
+        }}
+      />
     </main>
   );
 }

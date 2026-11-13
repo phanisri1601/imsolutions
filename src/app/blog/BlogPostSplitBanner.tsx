@@ -92,7 +92,7 @@ export default function BlogPostSplitBanner({ src, alt }: Props) {
     : undefined;
 
   return (
-    <section className={styles.splitBanner} aria-label="Article cover">
+    <section className={styles.splitBanner} aria-label="Article cover" data-bleed>
       <img src={src} alt={alt} className={styles.splitBannerAlt} />
       <div className={styles.splitBannerFrame}>
         <div ref={stageRef} className={styles.splitBannerStage}>

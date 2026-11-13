@@ -20,12 +20,7 @@ export default function AboutSection({ eyebrow, title, subtitle, description, im
         <GSAPScrollReveal className={styles.aboutSection}>
             <div className={styles.container}>
                 <div className={styles.contentWrapper}>
-                    {/* Left Content - Image */}
-                    <div className={styles.imageWrapper}>
-                        <TiltImage imageSrc={imageSrc} />
-                    </div>
-
-                    {/* Right Content - Text */}
+                    {/* Left Content - Text */}
                     <div className={styles.textContent}>
                         <TextReveal as="span" animateType="heading" className={styles.eyebrow}>
                             {eyebrow}
@@ -46,6 +41,11 @@ export default function AboutSection({ eyebrow, title, subtitle, description, im
                                 </TextReveal>
                             ))}
                         </div>
+                    </div>
+
+                    {/* Right Content - Image */}
+                    <div className={styles.imageWrapper}>
+                        <TiltImage imageSrc={imageSrc} />
                     </div>
                 </div>
             </div>

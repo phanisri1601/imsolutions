@@ -81,6 +81,7 @@ const offlineStackingCards = [
     tag: 'Outdoor',
     number: 1,
     image: offlineImage('Bus Branding.png'),
+    highlights: ['Full & partial bus wraps', 'Route planning for target areas', 'Design, printing & installation'],
   },
   {
     title: 'RWA Activation',
@@ -90,15 +91,17 @@ const offlineStackingCards = [
     tag: 'Activation',
     number: 2,
     image: offlineImage('rwa activation service.png'),
+    highlights: ['Gated community stalls & events', 'Society notice boards & lift branding', 'Lead capture on-ground'],
   },
   {
     title: 'BTL Advertising',
     slug: 'btl-advertising',
     description:
-      'Drive direct response with targeted below-the-line campaignssampling, kiosks, and hyperlocal promotions.',
+      'Drive direct response with targeted below-the-line campaigns: sampling, kiosks, and hyperlocal promotions.',
     tag: 'BTL',
     number: 3,
     image: offlineImage('btl advertising service.png'),
+    highlights: ['Product sampling & kiosks', 'Hyperlocal promotions', 'Event & retail activations'],
   },
   {
     title: 'Advertising Activities In Malls & Multiplex',
@@ -108,6 +111,7 @@ const offlineStackingCards = [
     tag: 'Experiential',
     number: 4,
     image: offlineImage('Advertising Activities In Malls & Multiplex service.png'),
+    highlights: ['Mall atrium & kiosk branding', 'Cinema screen & lobby ads', 'Experiential brand zones'],
   },
 ];
 
@@ -274,7 +278,7 @@ export default function OfflineServicesPage() {
   };
 
   return (
-    <div className={styles.container}>
+    <div className={`${styles.container} site-flow`}>
       <ServicesHero
         eyebrow="CREATIVE SOLUTIONS"
         headingBlack="Every brand deserves
@@ -306,20 +310,31 @@ a real-world presence."
             <h2 className={styles.faqTitle}>OFFLINE SERVICES FAQ&apos;S</h2>
           </ScrollReveal>
           <div className={styles.faqContainer}>
-            {faqs.slice(0, 7).map((faq, index) => (
-              <ScrollReveal key={index} delay={0.3 + index * 0.15}>
-                <div className={`${styles.faqItem} ${openFaqIndex === index ? styles.open : ''}`}>
-                  <button className={styles.faqQuestion} onClick={() => toggleFaq(index)}>
-                    <span>{faq.question}</span>
-                    <span className={styles.faqIcon}>
-                      {openFaqIndex === index ? <FaMinus /> : <FaPlus />}
-                    </span>
-                  </button>
-                  <div className={styles.faqAnswer}>
-                    <p>{faq.answer}</p>
-                  </div>
-                </div>
-              </ScrollReveal>
+            {[faqs.slice(0, 4), faqs.slice(4, 8)].map((column, col) => (
+              <div key={col} className={styles.faqColumn}>
+                {column.map((faq, i) => {
+                  const index = col * 4 + i;
+                  return (
+                    <ScrollReveal key={index} direction={col === 0 ? 'right' : 'left'} delay={0.1 + i * 0.1}>
+                      <div className={`${styles.faqItem} ${openFaqIndex === index ? styles.open : ''}`}>
+                        <button
+                          className={styles.faqQuestion}
+                          onClick={() => toggleFaq(index)}
+                          aria-expanded={openFaqIndex === index}
+                        >
+                          <span>{faq.question}</span>
+                          <span className={styles.faqIcon}>
+                            {openFaqIndex === index ? <FaMinus /> : <FaPlus />}
+                          </span>
+                        </button>
+                        <div className={styles.faqAnswer}>
+                          <p>{faq.answer}</p>
+                        </div>
+                      </div>
+                    </ScrollReveal>
+                  );
+                })}
+              </div>
             ))}
           </div>
         </div>

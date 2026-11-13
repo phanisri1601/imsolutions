@@ -65,6 +65,8 @@
   padding: 0;
   box-sizing: border-box;
   font-family: var(--font-primary) !important;
+  font-variant-numeric: lining-nums;
+  font-feature-settings: "lnum" 1;
 }
 
 body {
@@ -606,3 +608,28 @@ textarea {
 .mt-lg {
   margin-top: var(--spacing-lg);
 }
+
+
+/* ================================================================
+   Site-wide left/right margin
+   Every section inside a `.site-flow` wrapper sits inside the same
+   gutter as the header and footer. Hero banners and the home video
+   opt out with `data-bleed` and stay full width.
+   ================================================================ */
+:root {
+  --site-gutter: clamp(1rem, 5vw, 4.5rem);
+}
+
+/* The wrapper itself adds no side padding: the gutter is the only margin */
+.site-flow {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.site-flow > :not([data-bleed]):not(script):not(style) {
+  width: calc(100% - 2 * var(--site-gutter)) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  box-sizing: border-box;
+}
+

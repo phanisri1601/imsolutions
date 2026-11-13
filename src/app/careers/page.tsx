@@ -97,9 +97,9 @@ export default function CareersPage() {
   };
 
   return (
-    <main className={styles.container}>
+    <main className={`${styles.container} site-flow`}>
       {/* 1. HERO SECTION */}
-      <section className={styles.heroSection}>
+      <section className={styles.heroSection} data-bleed>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/carrer%20page%20banner%20mobile%20view.png"
@@ -226,47 +226,8 @@ export default function CareersPage() {
         </div>
       </section>
 
-      {/* 3. STATS SECTION */}
-      <section className={styles.statsSection}>
-        <div className={styles.statsContentWrapper}>
-          <div className={styles.statsLeft}>
-            <ScrollReveal delay={0.2} direction="up">
-              <h2 className={styles.statsTitle}>
-                TOGETHER,<br />
-                WE CREATE IMPACT<br />
-                THAT LASTS.
-              </h2>
-              <div className={styles.statsArrow}>
-                <FaArrowRight />
-              </div>
-            </ScrollReveal>
-          </div>
-          
-          <div className={styles.statsRight}>
-            <div className={styles.statsGrid}>
-              <ScrollReveal delay={0.1} direction="up" className={styles.statItem}>
-                <div className={styles.statNumber}>250+</div>
-                <div className={styles.statLabel}>PROJECTS DELIVERED</div>
-              </ScrollReveal>
-              <ScrollReveal delay={0.2} direction="up" className={styles.statItem}>
-                <div className={styles.statNumber}>25+</div>
-                <div className={styles.statLabel}>NATIONALITIES</div>
-              </ScrollReveal>
-              <ScrollReveal delay={0.3} direction="up" className={styles.statItem}>
-                <div className={styles.statNumber}>15+</div>
-                <div className={styles.statLabel}>YEARS OF IMPACT</div>
-              </ScrollReveal>
-              <ScrollReveal delay={0.4} direction="up" className={styles.statItem}>
-                <div className={styles.statNumber}>Endless</div>
-                <div className={styles.statLabel}>POSSIBILITIES</div>
-              </ScrollReveal>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* 4. WHAT YOU'LL WORK ON */}
-      <section className={styles.introSection}>
+      <section className={`${styles.introSection} ${styles.introSplit}`}>
         <div className={styles.introContainer}>
           <ScrollReveal delay={0.1} direction="up">
             <div className={styles.sectionEyebrow}>WHAT YOU&apos;LL WORK ON</div>
@@ -305,6 +266,8 @@ export default function CareersPage() {
             </p>
           </ScrollReveal>
 
+          <div className={styles.opportunitiesSplit}>
+          <div className={styles.opportunitiesLeft}>
           <ScrollReveal delay={0.4} direction="up">
             <h3 className={styles.rolesHeading}>Current Opportunities</h3>
           </ScrollReveal>
@@ -327,13 +290,14 @@ export default function CareersPage() {
             <div className={styles.noRoleBlock}>
               <h4 className={styles.noRoleTitle}>Don&apos;t see a suitable role?</h4>
               <p className={styles.noRoleDesc}>
-                Great talent is always welcome. Share your portfolio or résumé with us below, and
+                Great talent is always welcome. Share your portfolio or résumé with us using the form, and
                 we&apos;ll reach out when the right opportunity arises.
               </p>
             </div>
           </ScrollReveal>
+          </div>
 
-          <ScrollReveal delay={0.2} direction="up">
+          <ScrollReveal delay={0.2} direction="up" className={styles.opportunitiesRight}>
             <form
               id="careers-apply-form"
               className={styles.applyForm}
@@ -412,6 +376,7 @@ export default function CareersPage() {
               )}
             </form>
           </ScrollReveal>
+          </div>
         </div>
       </section>
 

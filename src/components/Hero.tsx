@@ -45,6 +45,7 @@ export default function Hero() {
 
   return (
     <section 
+      data-bleed
       className={styles.hero} 
       style={{ 
         '--hero-bg': `url("${heroBanner}")`,

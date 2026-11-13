@@ -1,0 +1,197 @@
+.section {
+  background-color: #5d1013;
+  color: #fff;
+  padding: 5.5rem 5%;
+  overflow: hidden;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #c9a567;
+  margin-bottom: 0.75rem;
+}
+
+.title {
+  font-family: var(--font-primary);
+  font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+  font-weight: 400;
+  color: #fff;
+  margin: 0;
+}
+
+.timeline {
+  position: relative;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.rail {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  background: rgba(201, 165, 103, 0.22);
+}
+
+.railFill {
+  position: absolute;
+  inset: 0;
+  background: #c9a567;
+  transform-origin: top;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  min-height: 140px;
+}
+
+.dot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid #c9a567;
+  background: #5d1013;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: 300;
+  z-index: 2;
+  box-shadow: 0 0 0 6px #5d1013;
+}
+
+.card {
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+  padding: 1.75rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(201, 165, 103, 0.25);
+  backdrop-filter: blur(2px);
+}
+
+.rowLeft .card {
+  grid-column: 1;
+  margin-right: 3.5rem;
+}
+
+.rowRight .card {
+  grid-column: 2;
+  margin-left: 3.5rem;
+}
+
+.cardIcon {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  color: #5d1013;
+  background: #c9a567;
+}
+
+.stepLabel {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #c9a567;
+  margin-bottom: 0.35rem;
+}
+
+.cardTitle {
+  font-family: var(--font-primary);
+  font-size: 1.45rem;
+  font-weight: 400;
+  color: #fff;
+  margin: 0 0 0.5rem;
+}
+
+.cardDesc {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: #e6dfd1;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 4rem 1.25rem;
+  }
+
+  .rail {
+    left: 26px;
+    transform: none;
+  }
+
+  .list {
+    gap: 2rem;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    padding-left: 72px;
+  }
+
+  .dot {
+    left: 27px;
+    top: 1.75rem;
+    translate: -50% 0;
+  }
+
+  .rowLeft .card,
+  .rowRight .card {
+    grid-column: 1;
+    margin: 0;
+  }
+
+  .card {
+    padding: 1.25rem;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .cardIcon {
+    width: 40px;
+    height: 40px;
+    font-size: 1.1rem;
+  }
+
+  .cardTitle {
+    font-size: 1.25rem;
+  }
+}

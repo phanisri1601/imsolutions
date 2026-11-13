@@ -1,6 +1,6 @@
 import Link from "next/link";
-import Image from "next/image";
-import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
+import FeaturedWork from "./FeaturedWork";
+import PartnersSection from "./PartnersSection";
 import CountUp from "./CountUp";
 import styles from "./ClientsShowcase.module.css";
 
@@ -42,24 +42,11 @@ const stats = [
   { value: 8, suffix: "", label: "Industries Served" },
 ];
 
-const partnerLogos = [
-  "adithya.png",
-  "brigade.png",
-  "caratlane.png",
-  "DTDS.png",
-  "evershine.png",
-  "gcorp.png",
-  "homelane.png",
-  "indinmony.png",
-  "gap.png",
-  "kotak.png"
-];
-
 export default function ClientsShowcase() {
   return (
-    <div className={styles.showcase}>
+    <div className={`${styles.showcase} site-flow`}>
       {/* 1. Hero — The Showcase */}
-      <section className={styles.hero} style={{ backgroundImage: `url(${bg("hero.png")})` }}>
+      <section data-bleed className={styles.hero} style={{ backgroundImage: `url(${bg("hero.png")})` }}>
         <div className={styles.heroInner}>
           <span className={styles.eyebrow}>Our Clients</span>
           <h1 className={styles.heroTitle}>The Showcase</h1>
@@ -88,33 +75,7 @@ export default function ClientsShowcase() {
       {/* 3. Featured Work */}
       <section className={styles.section}>
         <div className={styles.sectionInner}>
-          <div className={styles.featuredHead}>
-            <span className={styles.eyebrow}>Featured Work</span>
-            <div className={styles.featuredNav} aria-hidden="true">
-              <span className={styles.navCircle}>
-                <FiArrowLeft />
-              </span>
-              <span className={styles.navCircle}>
-                <FiArrowRight />
-              </span>
-            </div>
-          </div>
-          <div className={styles.featuredBody}>
-            <div
-              className={styles.featuredImage}
-              style={{ backgroundImage: `url(${bg("featured-jewellery.png")})` }}
-            />
-            <div className={styles.featuredContent}>
-              <h3 className={styles.featuredTitle}>Jewellery &amp; Luxury Retail</h3>
-              <p className={styles.featuredDesc}>
-                Crafting refined identities and digital campaigns for fine jewellery and luxury
-                retail brands — from product storytelling to performance-driven visibility.
-              </p>
-              <Link href="/services" className={styles.featuredLink}>
-                Explore Our Services <span aria-hidden="true">&rarr;</span>
-              </Link>
-            </div>
-          </div>
+          <FeaturedWork />
         </div>
       </section>
 
@@ -140,6 +101,9 @@ export default function ClientsShowcase() {
         </div>
       </section>
 
+      {/* 5b. Our Clients — logo marquee kept within the page width */}
+      <PartnersSection contained />
+
       {/* 6. Let's Build Together — Final CTA */}
       <section className={styles.ctaSection} style={{ backgroundImage: `url(${bg("cta-bg.png")})` }}>
         <div className={styles.sectionInner}>
@@ -149,23 +113,6 @@ export default function ClientsShowcase() {
               <Link href="/contact" className={styles.ctaLink}>
                 Let&apos;s Talk <span aria-hidden="true">&rarr;</span>
               </Link>
-            </div>
-            <div>
-              <span className={styles.ctaLabel}>Brands We&apos;ve Partnered With</span>
-              <div className={styles.ctaLogos}>
-                {partnerLogos.map((logo) => (
-                  <div key={logo} className={styles.ctaLogoChip}>
-                    <Image
-                      src={`/clients/${logo}`}
-                      alt={`${logo.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ")} logo`}
-                      width={160}
-                      height={44}
-                      sizes="(max-width: 640px) 28vw, 160px"
-                      className={styles.ctaLogo}
-                    />
-                  </div>
-                ))}
-              </div>
             </div>
           </div>
         </div>

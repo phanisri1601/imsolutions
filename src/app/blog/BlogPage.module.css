@@ -21,7 +21,7 @@
 .categoryFilterLabel {
   margin: 0 0 0.85rem;
   font-size: 0.78rem;
-  font-weight: 700;
+  font-weight: 400;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: #6b6b6b;
@@ -188,7 +188,7 @@
   flex: 1;
   min-width: 0;
   font-size: clamp(1.05rem, 1.6vw, 1.35rem);
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.25;
   min-height: calc(1.25em * 2);
   color: #0b0b0f;
