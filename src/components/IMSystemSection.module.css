@@ -222,3 +222,29 @@
         font-size: clamp(1.3rem, 5vw, 1.6rem);
     }
 }
+
+/* Shared site text sizes (see globals.css) */
+.paragraph {
+  font-size: var(--text-body) !important;
+  line-height: var(--leading-body) !important;
+}
+
+.stageParagraph {
+  font-size: var(--text-body) !important;
+  line-height: var(--leading-body) !important;
+}
+
+.header .quote {
+  font-size: var(--text-lead) !important;
+  line-height: var(--leading-lead) !important;
+}
+
+
+/* Shared section heading + label styles (see globals.css) */
+.heading {
+  font-family: var(--font-primary) !important;
+  font-size: var(--heading-section-size) !important;
+  font-weight: var(--heading-section-weight) !important;
+  line-height: var(--heading-section-leading) !important;
+  letter-spacing: var(--heading-section-tracking) !important;
+}

@@ -29,7 +29,7 @@
 }
 
 .heroTitle {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-primary);
   font-size: 4.5rem;
   line-height: 1.1;
   font-weight: 400;
@@ -151,7 +151,7 @@
 }
 
 .serviceCardTitle {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-primary);
   font-size: clamp(1.35rem, 1.9vw, 2rem);
   overflow-wrap: normal;
   word-break: normal;
@@ -273,7 +273,7 @@
 }
 
 .impactTitle {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-primary);
   font-size: 3rem;
   color: #222;
   font-weight: 500;
@@ -359,7 +359,7 @@
 }
 
 .whyChooseTitle {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-primary);
   font-size: 3.5rem;
   color: #222;
   font-weight: 500;
@@ -468,7 +468,7 @@
 }
 
 .footerCtaTitle {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-primary);
   font-size: 3.5rem;
   color: #fff;
   font-weight: 500;
@@ -786,7 +786,7 @@
 }
 
 .relatedSectionTitle {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-primary);
   font-size: 2.2rem;
   font-weight: 400;
   color: #111;
@@ -900,7 +900,7 @@
 }
 
 .relatedBlogTitle {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-primary);
   font-size: 1.1rem;
   font-weight: 500;
   line-height: 1.4;
@@ -990,7 +990,7 @@
 }
 
 .serviceCapabilitiesTitle {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-primary);
   font-size: clamp(1rem, 1.4vw, 1.35rem);
   font-weight: 600;
   color: #12223c;
@@ -1032,7 +1032,7 @@
 }
 
 .serviceBodyBlock h3 {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-primary);
   font-size: clamp(1rem, 1.3vw, 1.25rem);
   font-weight: 600;
   color: #12223c;
@@ -1087,7 +1087,7 @@
 }
 
 .serviceCtaLine {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-primary);
   font-size: clamp(0.88rem, 1vw, 0.98rem);
   font-style: italic;
   color: #b0a898;
@@ -1166,7 +1166,7 @@
 }
 
 .wideBriefTitle {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-primary);
   font-size: clamp(1.4rem, 2.8vw, 3rem);
   font-weight: 400;
   line-height: 1.15;
@@ -1267,7 +1267,7 @@
 }
 
 .briefTitle {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-primary);
   font-size: clamp(1.4rem, 2.8vw, 3rem);
   font-weight: 400;
   line-height: 1.15;
@@ -1362,7 +1362,7 @@
 }
 
 .secondBriefTitle {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-primary);
   font-size: clamp(1.4rem, 2.8vw, 3rem);
   font-weight: 400;
   line-height: 1.15;
@@ -1416,4 +1416,276 @@
 
 .relatedServicesGrid {
     max-width: none;
+}
+
+/* Ideas That Became Impact: images span the site margins */
+.impactSection {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.impactCollage {
+  gap: 0.75rem;
+}
+
+.impactImg {
+  height: clamp(260px, 30vw, 440px);
+  border-radius: 10px;
+}
+
+@media (max-width: 768px) {
+  .impactImg {
+    height: 220px;
+  }
+}
+
+/* ── Relevant Services (redesign) ── */
+.rsSection {
+  padding: clamp(3.5rem, 6vw, 5.5rem) 0;
+  background: #f7f5f0;
+}
+
+.rsHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.rsEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #BA3232;
+  margin-bottom: 0.75rem;
+}
+
+.rsEyebrow::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+}
+
+.rsTitle {
+  font-family: var(--font-primary);
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  font-weight: 500;
+  line-height: 1.1;
+  color: #141414;
+  margin: 0;
+}
+
+.rsViewAll {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+  padding: 0.8rem 1.4rem;
+  border: 1.5px solid rgba(20, 20, 20, 0.2);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #141414;
+  text-decoration: none;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, gap 0.25s ease;
+}
+
+.rsViewAll:hover,
+.rsViewAll:focus-visible {
+  background: #141414;
+  border-color: #141414;
+  color: #fff;
+  gap: 0.75rem;
+}
+
+.rsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1rem, 1.6vw, 1.5rem);
+}
+
+.rsCard {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: 0 2px 6px rgba(52, 37, 29, 0.05), 0 14px 32px rgba(52, 37, 29, 0.07);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+}
+
+.rsCard:hover,
+.rsCard:focus-visible {
+  transform: translateY(-6px);
+  box-shadow: 0 4px 10px rgba(52, 37, 29, 0.06), 0 24px 48px rgba(52, 37, 29, 0.14);
+}
+
+.rsMedia {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #efe8df;
+}
+
+.rsImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rsCard:hover .rsImage {
+  transform: scale(1.06);
+}
+
+.rsBody {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 1.25rem 1.3rem;
+  flex: 1;
+}
+
+.rsKind {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #a39a90;
+  margin-bottom: 0.35rem;
+}
+
+.rsName {
+  font-family: var(--font-primary);
+  font-size: clamp(1.05rem, 1.3vw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.3;
+  color: #141414;
+  margin: 0;
+}
+
+.rsArrow {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid rgba(20, 20, 20, 0.15);
+  color: #141414;
+  font-size: 1rem;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+
+.rsCard:hover .rsArrow,
+.rsCard:focus-visible .rsArrow {
+  background: #BA3232;
+  border-color: #BA3232;
+  color: #fff;
+  transform: translateX(3px);
+}
+
+@media (max-width: 1024px) {
+  .rsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .rsHeader {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .rsGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rsCard,
+  .rsImage,
+  .rsArrow {
+    transition: none;
+  }
+}
+
+/* Shared site text sizes (see globals.css) */
+.serviceContentIntro {
+  font-size: var(--text-lead) !important;
+  line-height: var(--leading-lead) !important;
+}
+
+.serviceBodyBlock p {
+  font-size: var(--text-body) !important;
+  line-height: var(--leading-body) !important;
+}
+
+.serviceWhyText {
+  font-size: var(--text-body) !important;
+  line-height: var(--leading-body) !important;
+}
+
+.serviceCtaLine {
+  font-size: var(--text-body) !important;
+  line-height: var(--leading-body) !important;
+}
+
+.introText {
+  font-size: var(--text-body) !important;
+  line-height: var(--leading-body) !important;
+}
+
+.serviceCapabilitiesList li {
+  font-size: var(--text-small) !important;
+  line-height: var(--leading-small) !important;
+}
+
+.relatedBlogExcerpt {
+  font-size: var(--text-small) !important;
+  line-height: var(--leading-small) !important;
+}
+
+
+
+/* Shared section heading + label styles (see globals.css) */
+.whyChooseTitle,
+.impactTitle,
+.rsTitle,
+.relatedSectionTitle,
+.footerCtaTitle {
+  font-family: var(--font-primary) !important;
+  font-size: var(--heading-section-size) !important;
+  font-weight: var(--heading-section-weight) !important;
+  line-height: var(--heading-section-leading) !important;
+  letter-spacing: var(--heading-section-tracking) !important;
+}
+.serviceWhyLabel,
+.rsEyebrow,
+.relatedEyebrow {
+  font-size: var(--label-size) !important;
+  font-weight: var(--label-weight) !important;
+  letter-spacing: var(--label-tracking) !important;
+  text-transform: uppercase !important;
+  background: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+}
+.footerCtaTitle .highlightRed {
+  font-size: inherit !important;
 }

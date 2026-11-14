@@ -598,3 +598,135 @@
         grid-template-columns: 1fr;
     }
 }
+/* ── Ask AI + Follow Us row ── */
+.footerConnect {
+    max-width: 1200px;
+    margin: 0 auto 2.5rem;
+    padding: 2.25rem 1rem 0;
+    border-top: 1px solid #e0e0e0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.connectTitle {
+    margin: 0 0 0.85rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #ba3232;
+    letter-spacing: 0;
+}
+
+.aiList,
+.socialList {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.aiList {
+    gap: 0.7rem;
+}
+
+.aiTile {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    border: 1px solid transparent;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.aiTile:hover,
+.aiTile:focus-visible {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.14);
+}
+
+.aiLight {
+    background: #fff;
+    color: #111;
+    border-color: #e4e4e4;
+}
+
+.aiClaude {
+    background: #d97757;
+    color: #fff;
+}
+
+.aiBlack {
+    background: #000;
+    color: #fff;
+}
+
+.aiDark {
+    background: #1f1f1f;
+    color: #fff;
+}
+
+.followUs {
+    text-align: right;
+}
+
+.socialList {
+    gap: 0.55rem;
+    justify-content: flex-end;
+}
+
+.socialIcon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    color: #333;
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.socialIcon:hover,
+.socialIcon:focus-visible {
+    background: #ba3232;
+    border-color: #ba3232;
+    color: #fff;
+    transform: translateY(-3px);
+}
+
+@media (max-width: 640px) {
+    .footerConnect {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .followUs {
+        text-align: center;
+    }
+
+    .aiList,
+    .socialList {
+        justify-content: center;
+    }
+
+    .aiList {
+        gap: 0.6rem;
+        flex-wrap: nowrap;
+    }
+
+    .aiTile {
+        width: 42px;
+        height: 42px;
+        font-size: 1.25rem;
+        border-radius: 10px;
+    }
+}

@@ -74,7 +74,7 @@ export default function ContactHero() {
             initial="hidden"
             animate={animate}
           >
-            Have a question, an idea, or a project in mind?<br />
+            Have a question, an idea,<br className={styles.mobileBreak} />{' '}or a project in mind?<br />
             We&apos;d love to hear from you.
           </motion.p>
 

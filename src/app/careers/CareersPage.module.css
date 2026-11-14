@@ -1057,3 +1057,74 @@
     row-gap: 1.25rem;
   }
 }
+
+/* Opportunities: roles (left) and apply form (right) reach the site margins */
+.opportunitiesSection {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.opportunitiesContainer {
+  max-width: none;
+}
+
+/* Shared site text sizes (see globals.css) */
+.heroDescription {
+  font-size: var(--text-lead) !important;
+  line-height: var(--leading-lead) !important;
+}
+
+.introDesc {
+  font-size: var(--text-body) !important;
+  line-height: var(--leading-body) !important;
+}
+
+.finalCtaDesc {
+  font-size: var(--text-body) !important;
+  line-height: var(--leading-body) !important;
+}
+
+.noRoleDesc {
+  font-size: var(--text-body) !important;
+  line-height: var(--leading-body) !important;
+}
+
+.testimonialQuote {
+  font-size: var(--text-body) !important;
+  line-height: var(--leading-body) !important;
+}
+
+.valueDesc {
+  font-size: var(--text-small) !important;
+  line-height: var(--leading-small) !important;
+}
+
+.processStepDesc {
+  font-size: var(--text-small) !important;
+  line-height: var(--leading-small) !important;
+}
+
+
+
+/* Shared section heading + label styles (see globals.css) */
+.introTitle,
+.cultureTitle,
+.finalCtaTitle {
+  font-family: var(--font-primary) !important;
+  font-size: var(--heading-section-size) !important;
+  font-weight: var(--heading-section-weight) !important;
+  line-height: var(--heading-section-leading) !important;
+  letter-spacing: var(--heading-section-tracking) !important;
+}
+.sectionEyebrow,
+.sectionEyebrowLight,
+.cultureEyebrow {
+  font-size: var(--label-size) !important;
+  font-weight: var(--label-weight) !important;
+  letter-spacing: var(--label-tracking) !important;
+  text-transform: uppercase !important;
+  background: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+}

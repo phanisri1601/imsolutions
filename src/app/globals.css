@@ -1,5 +1,36 @@
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;900&display=swap');
 
+/* Ampersand only: Bodoni Moda "&" inside Playfair Display text.
+   unicode-range limits this face to U+0026, so every other character
+   falls through to Playfair Display. size-adjust matches the & height to
+   Playfair's own & (Bodoni's is ~5% taller); the metric overrides keep
+   line height identical to Playfair so the swap never shifts text. */
+@font-face {
+  font-family: "IM Ampersand";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/l/font?kit=aFTH7PxzY382XsXX63LUYL6GYFcan6NJrKp-VPjFKuZXdgaPE3g&skey=f4820fc03b641f99&v=v28) format("woff2");
+  unicode-range: U+0026;
+  size-adjust: 95%;
+  ascent-override: 113%;
+  descent-override: 26%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "IM Ampersand";
+  font-style: italic;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/l/font?kit=aFTB7PxzY382XsXX63LUYJSPUqb0pL6OQqxrZLnVbuxQVAS1Emx9hw&skey=c7d36872348b59ee&v=v28) format("woff2");
+  unicode-range: U+0026;
+  size-adjust: 95%;
+  ascent-override: 113%;
+  descent-override: 26%;
+  line-gap-override: 0%;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -39,7 +70,7 @@
   --font-size-3xl: 4rem;
 
   /* Single premium font used across the entire site */
-  --font-primary: "Playfair Display", serif;
+  --font-primary: "IM Ampersand", "Playfair Display", serif;
   --font-sans: var(--font-primary);
   --font-serif: var(--font-primary);
   --font-varela: var(--font-primary);
@@ -632,4 +663,78 @@ textarea {
   margin-right: auto !important;
   box-sizing: border-box;
 }
+
+/* ================================================================
+   Shared text sizes — every page uses these three, so paragraphs and
+   subtitles look the same everywhere.
+   - lead:  subtitle under a banner / main title   (17px → 18px)
+   - body:  normal paragraph text                   (15px → 16px)
+   - small: short supporting text inside cards      (15px)
+   ================================================================ */
+:root {
+  --text-lead: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+  --text-body: clamp(0.9375rem, 0.9rem + 0.12vw, 1rem);
+  --text-small: 0.9375rem;
+  --leading-lead: 1.7;
+  --leading-body: 1.75;
+  --leading-small: 1.65;
+}
+
+/* FAQ question size, shared by every FAQ on the site */
+:root {
+  --text-faq-q: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+  --leading-faq-q: 1.45;
+  --weight-faq-q: 500;
+}
+
+
+
+
+/* Shared section heading + label styles (used by every section) */
+:root {
+  --heading-section-size: clamp(1.75rem, 1.1rem + 1.7vw, 2.6rem);
+  --heading-section-weight: 400;
+  --heading-section-leading: 1.2;
+  --heading-section-tracking: -0.02em;
+  --label-size: 0.9rem;
+  --label-weight: 700;
+  --label-tracking: 0.16em;
+}
+
+.section-title {
+  font-family: var(--font-primary) !important;
+  font-size: var(--heading-section-size) !important;
+  font-weight: var(--heading-section-weight) !important;
+  line-height: var(--heading-section-leading) !important;
+  letter-spacing: var(--heading-section-tracking) !important;
+}
+
+
+
+
+/* Shared page-banner heading size */
+:root {
+  --heading-hero-size: clamp(2.25rem, 1.3rem + 2.6vw, 3.5rem);
+  --heading-hero-leading: 1.12;
+}
+
+
+
+
+
+/* Page-banner heading: same responsive scale as the home banner (Hero.module.css .heroHeading) */
+:root {
+  --heading-hero-size: clamp(1.9rem, 3vw, 3.25rem);
+  --heading-hero-leading: 1.08;
+}
+@media (max-width: 1280px) {
+  :root { --heading-hero-size: clamp(2rem, 3.8vw, 3.5rem); }
+}
+@media (max-width: 1024px) {
+  :root { --heading-hero-size: clamp(1.8rem, 5vw, 3.2rem); --heading-hero-leading: 1.15; }
+}
+@media (max-width: 768px) {
+  :root { --heading-hero-size: clamp(1.65rem, 7vw, 2.5rem); }
+}
+
 

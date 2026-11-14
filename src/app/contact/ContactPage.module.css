@@ -594,3 +594,57 @@
 .address {
   animation: textFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
 }
+
+/* Shared site text sizes (see globals.css) */
+.subtitle {
+  font-size: var(--text-lead) !important;
+  line-height: var(--leading-lead) !important;
+}
+
+
+
+/* Shared section heading + label styles (see globals.css) */
+.conversationTitle {
+  font-family: var(--font-primary) !important;
+  font-size: var(--heading-section-size) !important;
+  font-weight: var(--heading-section-weight) !important;
+  line-height: var(--heading-section-leading) !important;
+  letter-spacing: var(--heading-section-tracking) !important;
+}
+.conversationEyebrow {
+  font-size: var(--label-size) !important;
+  font-weight: var(--label-weight) !important;
+  letter-spacing: var(--label-tracking) !important;
+  text-transform: uppercase !important;
+  background: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+}
+
+.eyebrow {
+  font-size: var(--label-size) !important;
+  font-weight: var(--label-weight) !important;
+  letter-spacing: var(--label-tracking) !important;
+}
+
+/* Banner heading (see globals.css) */
+.title {
+  font-size: var(--heading-hero-size) !important;
+  line-height: var(--heading-hero-leading) !important;
+  letter-spacing: -0.02em !important;
+}
+.highlight {
+  font-size: inherit !important;
+}
+
+/* Phone: banner subtitle on three short lines so it stays clear of the lamp in the photo */
+.mobileBreak {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .mobileBreak {
+    display: inline;
+  }
+}

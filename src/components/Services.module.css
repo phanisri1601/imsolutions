@@ -616,3 +616,21 @@
     transform: none;
   }
 }
+/* Featured Services: span the full width between the site margins */
+.featuredServices :global(.container) {
+  max-width: none;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* Shared site text sizes (see globals.css) */
+.featuredHeader .subtitle {
+  font-size: var(--text-lead) !important;
+  line-height: var(--leading-lead) !important;
+}
+
+.serviceImageDescription {
+  font-size: var(--text-small) !important;
+  line-height: var(--leading-small) !important;
+}
+

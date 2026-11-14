@@ -1,10 +1,9 @@
 'use client';
 
 import Link from 'next/link';
+import FAQ from '@/components/FAQ';
 import styles from './OnlineServices.module.css';
 import { useEffect, useRef, useState } from 'react';
-import { FaPlus, FaMinus } from 'react-icons/fa';
-import ScrollReveal from '@/components/ScrollReveal';
 import StackingCardsSection from '@/components/StackingCardsSection';
 import ServicesVolumeGrid from '@/components/ServicesVolumeGrid';
 import ServicesHero from '@/components/ServicesHero';
@@ -269,8 +268,6 @@ export default function OnlineServicesPage() {
     setImageRight(null);
   };
 
-  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
-
   const faqs = [
     {
       question: 'What is digital marketing and how can it help my business?',
@@ -310,10 +307,6 @@ export default function OnlineServicesPage() {
     }
   ];
 
-  const toggleFaq = (index: number) => {
-    setOpenFaqIndex(openFaqIndex === index ? null : index);
-  };
-
   return (
     <div className={`${styles.container} site-flow`}>
       <ServicesHero
@@ -335,41 +328,7 @@ a digital edge."
         <ServicesVolumeGrid mediaType="image" services={onlineServices} />
       </section>
 
-      <section className={styles.faqSection}>
-        <div className={styles.faqContent}>
-          <ScrollReveal delay={0.2}>
-            <h2 className={styles.faqTitle}>ONLINE SERVICES FAQ&apos;S</h2>
-          </ScrollReveal>
-          <div className={styles.faqContainer}>
-            {[faqs.slice(0, 4), faqs.slice(4, 8)].map((column, col) => (
-              <div key={col} className={styles.faqColumn}>
-                {column.map((faq, i) => {
-                  const index = col * 4 + i;
-                  return (
-                    <ScrollReveal key={index} direction={col === 0 ? 'right' : 'left'} delay={0.1 + i * 0.1}>
-                      <div className={`${styles.faqItem} ${openFaqIndex === index ? styles.open : ''}`}>
-                        <button
-                          className={styles.faqQuestion}
-                          onClick={() => toggleFaq(index)}
-                          aria-expanded={openFaqIndex === index}
-                        >
-                          <span>{faq.question}</span>
-                          <span className={styles.faqIcon}>
-                            {openFaqIndex === index ? <FaMinus /> : <FaPlus />}
-                          </span>
-                        </button>
-                        <div className={styles.faqAnswer}>
-                          <p>{faq.answer}</p>
-                        </div>
-                      </div>
-                    </ScrollReveal>
-                  );
-                })}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <FAQ variant="plain" twoColumn title="ONLINE SERVICES FAQ's" items={faqs} />
     </div>
   );
 }

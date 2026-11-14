@@ -1,10 +1,9 @@
 'use client';
 
 import Link from 'next/link';
+import FAQ from '@/components/FAQ';
 import styles from './OfflineServices.module.css';
 import { useEffect, useRef, useState } from 'react';
-import { FaPlus, FaMinus } from 'react-icons/fa';
-import ScrollReveal from '@/components/ScrollReveal';
 import StackingCardsSection from '@/components/StackingCardsSection';
 import ServicesVolumeGrid from '@/components/ServicesVolumeGrid';
 import ServicesHero from '@/components/ServicesHero';
@@ -194,7 +193,6 @@ export default function OfflineServicesPage() {
   }, []);
 
   // FAQ state
-  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
 
   const faqs = [
     {
@@ -234,10 +232,6 @@ export default function OfflineServicesPage() {
       answer: 'ROI varies based on campaign type, placement quality, and audience targeting. Well-executed campaigns typically show 200-400% ROI through increased brand awareness, foot traffic, and sales conversions. We work with you to set realistic KPIs and continuously optimize for better returns on your advertising investment.'
     }
   ];
-
-  const toggleFaq = (index: number) => {
-    setOpenFaqIndex(openFaqIndex === index ? null : index);
-  };
 
   const handleEnter = (i: number) => {
     setActive(i);
@@ -304,41 +298,7 @@ a real-world presence."
         />
       </section>
 
-      <section className={styles.faqSection}>
-        <div className={styles.faqContent}>
-          <ScrollReveal delay={0.2}>
-            <h2 className={styles.faqTitle}>OFFLINE SERVICES FAQ&apos;S</h2>
-          </ScrollReveal>
-          <div className={styles.faqContainer}>
-            {[faqs.slice(0, 4), faqs.slice(4, 8)].map((column, col) => (
-              <div key={col} className={styles.faqColumn}>
-                {column.map((faq, i) => {
-                  const index = col * 4 + i;
-                  return (
-                    <ScrollReveal key={index} direction={col === 0 ? 'right' : 'left'} delay={0.1 + i * 0.1}>
-                      <div className={`${styles.faqItem} ${openFaqIndex === index ? styles.open : ''}`}>
-                        <button
-                          className={styles.faqQuestion}
-                          onClick={() => toggleFaq(index)}
-                          aria-expanded={openFaqIndex === index}
-                        >
-                          <span>{faq.question}</span>
-                          <span className={styles.faqIcon}>
-                            {openFaqIndex === index ? <FaMinus /> : <FaPlus />}
-                          </span>
-                        </button>
-                        <div className={styles.faqAnswer}>
-                          <p>{faq.answer}</p>
-                        </div>
-                      </div>
-                    </ScrollReveal>
-                  );
-                })}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <FAQ variant="plain" twoColumn title="OFFLINE SERVICES FAQ's" items={faqs} />
     </div>
   );
 }

@@ -241,3 +241,16 @@
     animation-duration: 120s;
   }
 }
+
+
+/* Shared section heading + label styles (see globals.css) */
+.eyebrow {
+  font-size: var(--label-size) !important;
+  font-weight: var(--label-weight) !important;
+  letter-spacing: var(--label-tracking) !important;
+  text-transform: uppercase !important;
+  background: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+}

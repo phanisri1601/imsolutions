@@ -2042,3 +2042,15 @@
     height: 220px;
   }
 }
+
+/* Home blog cards: no extra inset beyond the site margin */
+.editorialCards {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* Blog listing: cards span the full width between the site margins */
+.portfolioSection {
+  padding-left: 0;
+  padding-right: 0;
+}

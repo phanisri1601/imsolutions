@@ -815,3 +815,15 @@
     text-align: left;
   }
 }
+
+/* Shared site text sizes (see globals.css) */
+.intro {
+  font-size: var(--text-lead) !important;
+  line-height: var(--leading-lead) !important;
+}
+
+.ctaText {
+  font-size: var(--text-body) !important;
+  line-height: var(--leading-body) !important;
+}
+

@@ -111,3 +111,14 @@
         padding-left: 1.25rem;
     }
 }
+
+/* Shared site text sizes (see globals.css) */
+.text {
+  font-size: var(--text-lead) !important;
+  line-height: var(--leading-lead) !important;
+}
+
+.statText {
+  font-size: var(--text-body) !important;
+  line-height: var(--leading-body) !important;
+}

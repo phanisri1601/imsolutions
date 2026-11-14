@@ -142,3 +142,17 @@
     transform: none;
   }
 }
+
+/* Listing spans the full width between the site margins */
+.grid {
+  width: 100%;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* Shared site text sizes (see globals.css) */
+.description {
+  font-size: var(--text-small) !important;
+  line-height: var(--leading-small) !important;
+}
+

@@ -2026,21 +2026,30 @@ export default function ServiceDetailClient({
         </div>
       </section>
 
-      {/* 10. Relevant Services — 1 row (4 tiles) */}
-      <section className={styles.relatedServicesSection}>
-        <div className={styles.relatedSectionHeader}>
-          <span className={styles.relatedEyebrow}>EXPLORE MORE</span>
-          <h2 className={styles.relatedSectionTitle}>Relevant Services</h2>
+      {/* 10. Relevant Services */}
+      <section className={styles.rsSection}>
+        <div className={styles.rsHeader}>
+          <div>
+            <span className={styles.rsEyebrow}>Explore More</span>
+            <h2 className={styles.rsTitle}>Relevant Services</h2>
+          </div>
+          <Link href={category === 'online' ? '/services/online' : '/services/offline'} className={styles.rsViewAll}>
+            View all services <span aria-hidden="true">&rarr;</span>
+          </Link>
         </div>
-        <div className={styles.relatedServicesGrid}>
-          {relatedServices.map((svc, index) => (
-            <Link
-              key={index}
-              href={`/services/${svc.slug}`}
-              className={styles.relatedServiceTile}
-              style={{ backgroundImage: `url("${svc.image}")` }}
-            >
-              <span className={styles.relatedServiceLabel}>{svc.name.toLowerCase()}</span>
+        <div className={styles.rsGrid}>
+          {relatedServices.map((svc) => (
+            <Link key={svc.slug} href={`/services/${svc.slug}`} className={styles.rsCard}>
+              <div className={styles.rsMedia}>
+                <img src={svc.image} alt="" className={styles.rsImage} loading="lazy" />
+              </div>
+              <div className={styles.rsBody}>
+                <div>
+                  <span className={styles.rsKind}>{category === 'online' ? 'Online Service' : 'Offline Service'}</span>
+                  <h3 className={styles.rsName}>{svc.name}</h3>
+                </div>
+                <span className={styles.rsArrow} aria-hidden="true">&rarr;</span>
+              </div>
             </Link>
           ))}
         </div>

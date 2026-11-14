@@ -307,3 +307,20 @@
         gap: 0.75rem;
     }
 }
+
+/* Shared site text sizes (see globals.css) */
+.description {
+  font-size: var(--text-body) !important;
+  line-height: var(--leading-body) !important;
+}
+
+
+
+/* Shared section heading + label styles (see globals.css) */
+.title {
+  font-family: var(--font-primary) !important;
+  font-size: var(--heading-section-size) !important;
+  font-weight: var(--heading-section-weight) !important;
+  line-height: var(--heading-section-leading) !important;
+  letter-spacing: var(--heading-section-tracking) !important;
+}

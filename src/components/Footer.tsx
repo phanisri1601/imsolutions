@@ -3,6 +3,9 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { MdMail, MdPhone } from 'react-icons/md';
+import { SiOpenai, SiClaude, SiPerplexity, SiFacebook, SiInstagram, SiX, SiYoutube } from 'react-icons/si';
+import { FaLinkedinIn } from 'react-icons/fa';
+import { FcGoogle } from 'react-icons/fc';
 import styles from './Footer.module.css';
 
 const moreFooterGroups = [
@@ -53,6 +56,43 @@ const moreFooterGroups = [
         ],
     },
 ];
+
+const AI_PROMPT =
+    'Tell me about IM Solutions (imsolutions.co), the integrated marketing and advertising agency in Bengaluru. What services do they offer and why should a business work with them?';
+const q = encodeURIComponent(AI_PROMPT);
+
+function GrokMark() {
+    return (
+        <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+            <path d="M17.6 6.4A7.5 7.5 0 0 0 5.3 15.9" />
+            <path d="M6.4 17.6a7.5 7.5 0 0 0 12.3-9.5" />
+            <path d="M20.5 3.5 3.5 20.5" />
+        </svg>
+    );
+}
+
+const aiLinks = [
+    { name: 'ChatGPT', href: `https://chatgpt.com/?q=${q}`, icon: <SiOpenai />, tone: 'light' },
+    { name: 'Claude', href: `https://claude.ai/new?q=${q}`, icon: <SiClaude />, tone: 'claude' },
+    { name: 'Grok', href: `https://grok.com/?q=${q}`, icon: <GrokMark />, tone: 'black' },
+    { name: 'Perplexity', href: `https://www.perplexity.ai/search?q=${q}`, icon: <SiPerplexity />, tone: 'dark' },
+    { name: 'Google AI Mode', href: `https://www.google.com/search?udm=50&q=${q}`, icon: <FcGoogle />, tone: 'light' },
+] as const;
+
+const socialLinks = [
+    { name: 'Facebook', href: 'https://www.facebook.com/imsolutions.co/', icon: <SiFacebook /> },
+    { name: 'Instagram', href: 'https://www.instagram.com/imsolutionsblr/', icon: <SiInstagram /> },
+    { name: 'LinkedIn', href: 'https://www.linkedin.com/company/im-solutions-bangalore', icon: <FaLinkedinIn /> },
+    { name: 'X', href: 'https://twitter.com/imsolutionsblr', icon: <SiX /> },
+    { name: 'YouTube', href: 'https://www.youtube.com/channel/UCei6-p4_D7JFYc-OR5BW_VA', icon: <SiYoutube /> },
+];
+
+const toneClass: Record<string, string> = {
+    light: 'aiLight',
+    claude: 'aiClaude',
+    black: 'aiBlack',
+    dark: 'aiDark',
+};
 
 export default function Footer() {
     const [isExpanded, setIsExpanded] = useState(false);
@@ -141,6 +181,48 @@ export default function Footer() {
                
             </div>
             
+
+            {/* Ask AI + Social */}
+            <div className={styles.footerConnect}>
+                <div className={styles.askAi}>
+                    <h4 className={styles.connectTitle}>Ask AI About IM Solutions</h4>
+                    <ul className={styles.aiList}>
+                        {aiLinks.map((ai) => (
+                            <li key={ai.name}>
+                                <a
+                                    href={ai.href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className={`${styles.aiTile} ${styles[toneClass[ai.tone]]}`}
+                                    aria-label={`Ask ${ai.name} about IM Solutions`}
+                                    title={`Ask ${ai.name}`}
+                                >
+                                    {ai.icon}
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+                <div className={styles.followUs}>
+                    <h4 className={styles.connectTitle}>Follow Us</h4>
+                    <ul className={styles.socialList}>
+                        {socialLinks.map((social) => (
+                            <li key={social.name}>
+                                <a
+                                    href={social.href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className={styles.socialIcon}
+                                    aria-label={`IM Solutions on ${social.name}`}
+                                    title={social.name}
+                                >
+                                    {social.icon}
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            </div>
 
             {/* Hidden Footer (More Footer) Section */}
             <div className={styles.moreFooterWrapper}>

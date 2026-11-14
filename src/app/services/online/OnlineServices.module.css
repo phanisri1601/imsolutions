@@ -920,3 +920,33 @@
         margin-top: 1rem;
     }
 }
+
+/* Listing title lines up with the site margin */
+.sectionTitleWrapper {
+  width: 100%;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* Shared site text sizes (see globals.css) */
+.faqAnswer p {
+  font-size: var(--text-body) !important;
+  line-height: var(--leading-body) !important;
+}
+
+
+.faqQuestion {
+  font-size: var(--text-faq-q) !important;
+  line-height: var(--leading-faq-q) !important;
+  font-weight: var(--weight-faq-q) !important;
+}
+
+
+/* Shared section heading + label styles (see globals.css) */
+.sectionTitle {
+  font-family: var(--font-primary) !important;
+  font-size: var(--heading-section-size) !important;
+  font-weight: var(--heading-section-weight) !important;
+  line-height: var(--heading-section-leading) !important;
+  letter-spacing: var(--heading-section-tracking) !important;
+}

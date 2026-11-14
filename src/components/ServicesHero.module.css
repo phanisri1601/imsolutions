@@ -326,3 +326,10 @@
     font-size: clamp(1.6rem, 8vw, 2.2rem);
   }
 }
+
+/* Shared site text sizes (see globals.css) */
+.description {
+  font-size: var(--text-lead) !important;
+  line-height: var(--leading-lead) !important;
+}
+

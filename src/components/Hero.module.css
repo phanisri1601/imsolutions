@@ -335,3 +335,10 @@
     bottom: 1rem;
   }
 }
+
+/* Shared site text sizes (see globals.css) */
+.heroSubtext {
+  font-size: var(--text-lead) !important;
+  line-height: var(--leading-lead) !important;
+}
+

@@ -366,3 +366,50 @@
         padding: 0 0 1.25rem;
     }
 }
+
+/* Shared site text sizes (see globals.css) */
+.faqAnswer p {
+  font-size: var(--text-body) !important;
+  line-height: var(--leading-body) !important;
+}
+
+.faqAnswer li {
+  font-size: var(--text-body) !important;
+  line-height: var(--leading-body) !important;
+}
+
+
+.faqQuestion,
+.faqTwoCol .faqQuestion,
+.faqSplitList .faqQuestion {
+  font-size: var(--text-faq-q) !important;
+  line-height: var(--leading-faq-q) !important;
+  font-weight: var(--weight-faq-q) !important;
+}
+
+
+/* Shared section heading + label styles (see globals.css) */
+.faqSplitHeading {
+  font-family: var(--font-primary) !important;
+  font-size: var(--heading-section-size) !important;
+  font-weight: var(--heading-section-weight) !important;
+  line-height: var(--heading-section-leading) !important;
+  letter-spacing: var(--heading-section-tracking) !important;
+}
+.faqSplitEyebrow {
+  font-size: var(--label-size) !important;
+  font-weight: var(--label-weight) !important;
+  letter-spacing: var(--label-tracking) !important;
+  text-transform: uppercase !important;
+  background: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+}
+.faqSplitEyebrow {
+  color: var(--color-accent-primary, #BA3232) !important;
+  margin-bottom: 1rem !important;
+}
+.faqSplitAccent {
+  font-size: inherit !important;
+}

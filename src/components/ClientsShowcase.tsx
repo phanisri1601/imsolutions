@@ -55,7 +55,7 @@ export default function ClientsShowcase() {
       </section>
 
       {/* 2. Industries We Serve */}
-      <section className={styles.section}>
+      <section className={`${styles.section} ${styles.sectionFlush}`}>
         <div className={styles.sectionInner}>
           <span className={styles.eyebrow}>Industries We Serve</span>
           <div className={styles.industriesGrid}>
@@ -73,7 +73,7 @@ export default function ClientsShowcase() {
       </section>
 
       {/* 3. Featured Work */}
-      <section className={styles.section}>
+      <section className={`${styles.section} ${styles.sectionFlush}`}>
         <div className={styles.sectionInner}>
           <FeaturedWork />
         </div>

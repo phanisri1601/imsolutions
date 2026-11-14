@@ -195,3 +195,30 @@
     font-size: 1.25rem;
   }
 }
+
+/* Shared site text sizes (see globals.css) */
+.cardDesc {
+  font-size: var(--text-small) !important;
+  line-height: var(--leading-small) !important;
+}
+
+
+
+/* Shared section heading + label styles (see globals.css) */
+.title {
+  font-family: var(--font-primary) !important;
+  font-size: var(--heading-section-size) !important;
+  font-weight: var(--heading-section-weight) !important;
+  line-height: var(--heading-section-leading) !important;
+  letter-spacing: var(--heading-section-tracking) !important;
+}
+.eyebrow {
+  font-size: var(--label-size) !important;
+  font-weight: var(--label-weight) !important;
+  letter-spacing: var(--label-tracking) !important;
+  text-transform: uppercase !important;
+  background: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+}

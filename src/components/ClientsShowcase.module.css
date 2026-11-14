@@ -472,3 +472,56 @@
     grid-template-columns: repeat(3, 1fr);
   }
 }
+
+/* Industries We Serve + Featured Work: reach the site margins */
+.sectionFlush .sectionInner {
+  max-width: none;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.sectionFlush .featuredImage {
+  flex-basis: 54%;
+}
+
+.sectionFlush .featuredDesc {
+  max-width: 520px;
+}
+
+@media (max-width: 900px) {
+  .sectionFlush .featuredImage {
+    flex-basis: auto;
+  }
+}
+
+/* Shared site text sizes (see globals.css) */
+.heroDesc {
+  font-size: var(--text-lead) !important;
+  line-height: var(--leading-lead) !important;
+}
+
+.featuredDesc {
+  font-size: var(--text-body) !important;
+  line-height: var(--leading-body) !important;
+}
+
+
+
+/* Shared section heading + label styles (see globals.css) */
+.eyebrow {
+  font-size: var(--label-size) !important;
+  font-weight: var(--label-weight) !important;
+  letter-spacing: var(--label-tracking) !important;
+  text-transform: uppercase !important;
+  background: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+}
+
+/* Banner heading (see globals.css) */
+.heroTitle {
+  font-size: var(--heading-hero-size) !important;
+  line-height: var(--heading-hero-leading) !important;
+  letter-spacing: -0.02em !important;
+}
