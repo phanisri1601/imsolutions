@@ -186,7 +186,7 @@ export default function EditorialBlogGallery({ posts, contained = false }: Props
   return (
     <section className={styles.editorialGallery} aria-label="Featured blog stories">
       <div className={styles.editorialMasthead}>
-        <span>IM Solutions</span>
+        <span>Latest Insights</span>
         <strong>Blog</strong>
       </div>
 

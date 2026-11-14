@@ -122,3 +122,17 @@
   font-size: var(--text-body) !important;
   line-height: var(--leading-body) !important;
 }
+
+/* Full-width background; content stays inside the site margin */
+.missionVisionSection {
+  padding-left: var(--site-gutter) !important;
+  padding-right: var(--site-gutter) !important;
+  box-sizing: border-box;
+}
+
+/* Content spans the full width between the site margins */
+.container {
+  max-width: none !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}

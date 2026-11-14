@@ -17,7 +17,7 @@ type AboutSectionProps = {
 
 export default function AboutSection({ eyebrow, title, subtitle, description, imageSrc }: AboutSectionProps) {
     return (
-        <GSAPScrollReveal className={styles.aboutSection}>
+        <GSAPScrollReveal data-bleed className={styles.aboutSection}>
             <div className={styles.container}>
                 <div className={styles.contentWrapper}>
                     {/* Left Content - Text */}

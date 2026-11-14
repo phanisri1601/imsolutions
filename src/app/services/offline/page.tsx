@@ -298,7 +298,7 @@ a real-world presence."
         />
       </section>
 
-      <FAQ variant="plain" twoColumn title="OFFLINE SERVICES FAQ's" items={faqs} />
+      <FAQ variant="plain" twoColumn title="OFFLINE SERVICES FAQs" items={faqs} />
     </div>
   );
 }

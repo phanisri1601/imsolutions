@@ -78,6 +78,24 @@ export default function ContactHero() {
             We&apos;d love to hear from you.
           </motion.p>
 
+          {/* What we can help with + when we respond */}
+          <motion.div
+            className={styles.heroTopics}
+            variants={fadeUp(0.48)}
+            initial="hidden"
+            animate={animate}
+          >
+            <span className={styles.heroTopicsLabel}>Talk to us about</span>
+            <ul className={styles.heroTopicList}>
+              {['Branding', 'Digital Marketing', 'Advertising', 'Websites & Technology', 'Events & Activations'].map((topic) => (
+                <li key={topic} className={styles.heroTopic}>{topic}</li>
+              ))}
+            </ul>
+            <p className={styles.heroMeta}>
+              Replies within 24 hours <span aria-hidden="true">·</span> Mon &ndash; Fri, 9AM &ndash; 6PM IST
+            </p>
+          </motion.div>
+
           {/* Contact Info Grid */}
           <motion.div
             className={styles.contactInfoGrid}

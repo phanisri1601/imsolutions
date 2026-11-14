@@ -284,3 +284,22 @@
   border-radius: 0 !important;
   padding: 0 !important;
 }
+
+/* Full-width section: keep the text where it sat before the photo went edge to edge,
+   clear of the pillar on the left of the photo */
+@media (min-width: 1025px) {
+  .content {
+    margin-left: calc(var(--site-gutter) + clamp(2rem, 8vw, 6rem) + 12px);
+  }
+}
+@media (min-width: 769px) and (max-width: 1024px) {
+  .content {
+    margin-left: calc(var(--site-gutter) + clamp(1.5rem, 6vw, 3rem));
+  }
+}
+@media (max-width: 768px) {
+  .content {
+    padding-left: var(--site-gutter) !important;
+    padding-right: var(--site-gutter) !important;
+  }
+}

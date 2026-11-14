@@ -61,6 +61,7 @@ export default function FeaturesCards() {
 
     return (
         <motion.section
+            data-bleed
             className={styles.featuresSection}
             initial={prefersReducedMotion ? undefined : "hidden"}
             whileInView={prefersReducedMotion ? undefined : "visible"}

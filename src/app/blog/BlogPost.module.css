@@ -827,3 +827,7 @@
   line-height: var(--leading-body) !important;
 }
 
+
+a.categoryLabel {
+  text-decoration: none;
+}

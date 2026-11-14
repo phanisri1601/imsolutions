@@ -139,3 +139,70 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ── Match the site's typography (shared with the Terms page) ── */
+.title {
+  font-family: var(--font-primary) !important;
+  font-size: var(--heading-hero-size) !important;
+  font-weight: 400 !important;
+  line-height: var(--heading-hero-leading) !important;
+  letter-spacing: -0.02em !important;
+  margin: clamp(2.5rem, 5vw, 3.5rem) 0 0.75rem !important;
+}
+
+.updated {
+  display: block;
+  text-align: center;
+  font-size: var(--label-size);
+  font-weight: var(--label-weight);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--color-accent-primary, #BA3232);
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.sectionTitle {
+  font-family: var(--font-primary) !important;
+  font-size: clamp(1.4rem, 1.1rem + 0.8vw, 1.85rem) !important;
+  font-weight: 400 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.01em !important;
+  border-bottom: 1px solid var(--color-border, rgba(0, 0, 0, 0.12)) !important;
+  padding-bottom: 0.75rem !important;
+}
+
+.subTitle {
+  font-family: var(--font-primary) !important;
+  font-size: var(--text-lead) !important;
+  font-weight: 500 !important;
+}
+
+.addressTitle {
+  font-family: var(--font-primary) !important;
+  font-weight: 500 !important;
+}
+
+.section p,
+.section li,
+.address p,
+.contactInfo p {
+  font-size: var(--text-body) !important;
+  line-height: var(--leading-body) !important;
+}
+
+.section strong {
+  font-weight: 600;
+}
+
+.section p a {
+  color: var(--color-accent-primary, #BA3232);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Fill the site margins like every other page */
+.container {
+  max-width: none !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}

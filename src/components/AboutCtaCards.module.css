@@ -132,3 +132,8 @@
     transition: none;
   }
 }
+
+/* Full-width card row */
+.grid {
+  max-width: none !important;
+}

@@ -30,7 +30,7 @@ type FAQProps = {
 };
 
 export default function FAQ({
-    title = "ADVERTISING FAQ's",
+    title = "ADVERTISING FAQs",
     items,
     variant = 'default',
     animated = true,
@@ -202,7 +202,7 @@ export default function FAQ({
 
     if (split) {
         return (
-            <section className={`${styles.faqSplitSection}`}>
+            <section data-bleed className={`${styles.faqSplitSection}`}>
                 {faqSchema ? (
                     <script
                         type="application/ld+json"
@@ -250,7 +250,7 @@ export default function FAQ({
                     }}
                 />
             ) : null}
-            <div className="container">
+            <div className={`container ${twoColumn ? styles.twoColWrap : ''}`}>
                 {titleBlock}
 
                 {twoColumn ? (

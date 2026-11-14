@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/clients",
     "/contact",
     "/privacy",
+    "/terms",
     "/services/online",
     "/services/offline",
   ];

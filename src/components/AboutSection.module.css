@@ -402,3 +402,17 @@
   text-transform: uppercase !important;
   color: var(--color-accent-primary, #BA3232) !important;
 }
+
+/* Full-width background; content stays inside the site margin */
+.aboutSection {
+  padding-left: var(--site-gutter) !important;
+  padding-right: var(--site-gutter) !important;
+  box-sizing: border-box;
+}
+
+/* Content spans the full width between the site margins */
+.container {
+  max-width: none !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}

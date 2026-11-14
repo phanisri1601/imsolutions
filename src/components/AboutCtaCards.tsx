@@ -54,7 +54,7 @@ export default function AboutCtaCards() {
     }, [reduceMotion]);
 
     return (
-        <section className={styles.section}>
+        <section data-bleed className={styles.section}>
             <div className={styles.grid}>
                 <ScrollReveal direction="right" delay={0.1} className={styles.side}>
                     <RotatingCard images={LEFT_IMAGES} index={tick} />

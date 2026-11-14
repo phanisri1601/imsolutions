@@ -24,7 +24,7 @@ const stats = [
 
 export default function MissionVision() {
     return (
-        <section className={styles.missionVisionSection}>
+        <section data-bleed className={styles.missionVisionSection}>
             <div className={styles.container}>
                 <div className={styles.left}>
                     {blocks.map((block, i) => (

@@ -328,7 +328,7 @@ a digital edge."
         <ServicesVolumeGrid mediaType="image" services={onlineServices} />
       </section>
 
-      <FAQ variant="plain" twoColumn title="ONLINE SERVICES FAQ's" items={faqs} />
+      <FAQ variant="plain" twoColumn title="ONLINE SERVICES FAQs" items={faqs} />
     </div>
   );
 }

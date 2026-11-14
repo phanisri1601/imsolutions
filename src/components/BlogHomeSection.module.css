@@ -207,3 +207,67 @@
     max-width: min(56vw, 250px);
   }
 }
+
+/* ── Banner: article count + topic shortcuts ── */
+.topics {
+  margin: 0 0 1.75rem;
+  max-width: 440px;
+}
+
+.topicsLabel {
+  display: block;
+  font-size: var(--text-small);
+  color: #555;
+  margin-bottom: 0.8rem;
+}
+
+.topicList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.topic {
+  display: inline-block;
+  font-size: 0.875rem;
+  line-height: 1;
+  color: #222;
+  text-decoration: none;
+  padding: 0.55rem 0.95rem;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.topic:hover,
+.topic:focus-visible {
+  background: var(--color-accent-primary, #BA3232);
+  border-color: var(--color-accent-primary, #BA3232);
+  color: #fff;
+}
+
+@media (max-width: 768px) {
+  .topics {
+    margin-bottom: 1.4rem;
+  }
+
+  .topicsLabel {
+    font-size: 0.875rem;
+  }
+
+  .topic {
+    font-size: 0.8rem;
+    padding: 0.45rem 0.75rem;
+  }
+}
+
+/* Phones: keep the banner simple */
+@media (max-width: 768px) {
+  .topics {
+    display: none;
+  }
+}

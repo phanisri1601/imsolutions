@@ -6,12 +6,13 @@ export default function PrivacyPage() {
       <div className={styles.content}>
         <h1 className={styles.title}>Privacy Policy</h1>
         
+        <span className={styles.updated}>Effective &amp; last updated: August 6, 2025</span>
+
         <div className={styles.section}>
-          <p><strong>Effective Date: August 6, 2025 Last Updated: August 6, 2025</strong></p>
           <p>
             IM Solutions ("we", "our", or "us") is a leading technology and digital marketing provider based in Bengaluru. 
             This Privacy Policy applies to our website (imsolutions.co), digital campaigns, lead forms, and integration 
-            of tracking technologiesincluding Meta (Facebook/Instagram) and Google Ads platforms.
+            of tracking technologies, including Meta (Facebook/Instagram) and Google Ads platforms.
           </p>
         </div>
 
@@ -171,15 +172,13 @@ export default function PrivacyPage() {
           
           <div className={styles.addresses}>
             <div className={styles.address}>
-              <h3 className={styles.addressTitle}>Visit Us</h3>
+              <h3 className={styles.addressTitle}>Corporate Office</h3>
               <p>921, Laxmi Tower, 4th Floor, 5th Main Rd, Sector 7, HSR Layout, Bengaluru, Karnataka 560102</p>
               <p><a href="mailto:info@imsolutions.mobi">info@imsolutions.mobi</a></p>
             </div>
             <div className={styles.address}>
+              <h3 className={styles.addressTitle}>Branch Office</h3>
               <p>214, South West Block, Near Ram Mandir, Alwar, Rajasthan</p>
-            </div>
-            <div className={styles.address}>
-              <p></p>
             </div>
           </div>
         </div>

@@ -10,41 +10,43 @@ type Props = {
   relatedPosts: BlogPost[];
 };
 
-function postsForCategory(posts: BlogPost[], category: string, limit = 2) {
-  return posts.filter((p) => postMatchesCategory(p, category)).slice(0, limit);
+function postsForCategory(posts: BlogPost[], category: string, excludeSlug: string, limit = 4) {
+  return posts
+    .filter((p) => p.slug !== excludeSlug && postMatchesCategory(p, category))
+    .slice(0, limit);
 }
 
 export default function BlogPostSidebar({ currentPost, allPosts, relatedPosts }: Props) {
   const primaryCategory = currentPost.tags?.[0] ?? "Insights";
 
+  // Only the categories this article belongs to (fall back to its first tag)
+  const matched: string[] = BLOG_FILTER_CATEGORIES.filter((c) => postMatchesCategory(currentPost, c));
+  const categories = matched.length ? matched : [primaryCategory];
+
+  const groups = categories
+    .map((category) => ({ category, posts: postsForCategory(allPosts, category, currentPost.slug) }))
+    .filter((group) => group.posts.length > 0);
+
   return (
     <aside className={styles.sidebar} aria-label="Blog navigation">
-      <div className={`${styles.sidebarBlock} ${styles.sidebarCategories}`}>
-        <h2 className={styles.sidebarHeading}>All categories</h2>
-        {BLOG_FILTER_CATEGORIES.map((category) => {
-          const categoryPosts = postsForCategory(allPosts, category);
-          if (!categoryPosts.length) return null;
-
-          const isActiveCategory = primaryCategory.toLowerCase() === category.toLowerCase();
-
-          return (
+      {groups.length > 0 ? (
+        <div className={`${styles.sidebarBlock} ${styles.sidebarCategories}`}>
+          <h2 className={styles.sidebarHeading}>Relevant blogs</h2>
+          {groups.map(({ category, posts }) => (
             <div key={category} className={styles.categoryGroup}>
-              <span
-                className={`${styles.categoryLabel} ${isActiveCategory ? styles.categoryLabelActive : ""}`}
+              <Link
+                href={`/blog?category=${encodeURIComponent(category)}`}
+                className={`${styles.categoryLabel} ${styles.categoryLabelActive}`}
               >
                 {category}
-              </span>
-              {categoryPosts.map((p) => (
-                <BlogSidebarPostLink
-                  key={p.slug}
-                  post={p}
-                  isActive={p.slug === currentPost.slug}
-                />
+              </Link>
+              {posts.map((p) => (
+                <BlogSidebarPostLink key={p.slug} post={p} />
               ))}
             </div>
-          );
-        })}
-      </div>
+          ))}
+        </div>
+      ) : null}
 
       {relatedPosts.length > 0 ? (
         <div className={styles.sidebarBlock}>

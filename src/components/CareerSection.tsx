@@ -22,7 +22,7 @@ export default function CareerSection() {
     const viewport = { once: true, amount: 0.3 as const };
 
     return (
-        <section className={styles.section}>
+        <section data-bleed className={styles.section}>
             <div className={styles.imageWrap}>
                 <img src="/career-Home.png" alt="Life at IM Solutions" className={styles.image} />
             </div>

@@ -3,7 +3,11 @@
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { FiArrowRight } from "react-icons/fi";
+import { blogPosts } from "@/data/blogPosts";
 import styles from "./BlogHomeSection.module.css";
+
+const TOPICS = ["SEO", "Digital Marketing", "Branding", "Web Design", "Social Media"];
+const ARTICLE_COUNT = Math.floor(blogPosts.length / 10) * 10;
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -53,6 +57,21 @@ export default function BlogHomeSection() {
                     intelligence and<br />
                     performance.
                 </motion.p>
+
+                <motion.div variants={fadeUp} className={styles.topics}>
+                    <span className={styles.topicsLabel}>
+                        {ARTICLE_COUNT}+ articles on search, social, branding &amp; growth
+                    </span>
+                    <ul className={styles.topicList}>
+                        {TOPICS.map((topic) => (
+                            <li key={topic}>
+                                <Link href={`/blog?category=${encodeURIComponent(topic)}`} className={styles.topic}>
+                                    {topic}
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+                </motion.div>
 
                 <motion.div variants={fadeUp}>
                     <Link href="/blog" className={styles.ctaButton} aria-label="Read the IM Solutions blog">

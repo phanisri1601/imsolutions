@@ -413,3 +413,36 @@
 .faqSplitAccent {
   font-size: inherit !important;
 }
+
+/* Split FAQ (About, service pages): background full width, content inside the site margin */
+.faqSplitSection {
+  padding-left: var(--site-gutter) !important;
+  padding-right: var(--site-gutter) !important;
+  box-sizing: border-box;
+}
+.faqSplit {
+  max-width: none !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* Two-column FAQ (home, services): stretch to the site margins */
+.twoColWrap {
+  max-width: none !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+.faqContainer.faqTwoCol {
+  max-width: none !important;
+  width: 100% !important;
+}
+.faq:has(.faqTwoCol) {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* Same vertical spacing as the split FAQ, so every FAQ title has room above it */
+.faq:has(.faqTwoCol) {
+  padding-top: calc(clamp(4rem, 8vw, 7rem) - 11px) !important;
+  padding-bottom: clamp(4rem, 8vw, 7rem) !important;
+}
