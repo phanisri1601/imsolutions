@@ -442,15 +442,22 @@ export default function CareersPage() {
             <h2 className={styles.introTitle}>What to Expect</h2>
           </ScrollReveal>
 
-          <div className={styles.processGrid}>
+          <ol className={styles.journey}>
             {hiringSteps.map((step, i) => (
-              <ScrollReveal key={step.num} delay={0.08 * i} direction="up" className={styles.processStep}>
-                <div className={styles.processNum}>{step.num}</div>
-                <h3 className={styles.processStepTitle}>{step.title}</h3>
-                <p className={styles.processStepDesc}>{step.desc}</p>
-              </ScrollReveal>
+              <li key={step.num} className={styles.journeyItem}>
+                <ScrollReveal delay={0.1 * i} direction="up" className={styles.journeyInner}>
+                  <span className={styles.journeyMarker} aria-hidden="true">
+                    {step.num}
+                  </span>
+                  <div className={styles.journeyCard}>
+                    <span className={styles.journeyStep}>Step {step.num}</span>
+                    <h3 className={styles.journeyTitle}>{step.title}</h3>
+                    <p className={styles.journeyDesc}>{step.desc}</p>
+                  </div>
+                </ScrollReveal>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 

@@ -2,19 +2,20 @@ import Link from "next/link";
 import FeaturedWork from "./FeaturedWork";
 import PartnersSection from "./PartnersSection";
 import CountUp from "./CountUp";
+import IndustryFlipCard from "./IndustryFlipCard";
 import styles from "./ClientsShowcase.module.css";
 
 const bg = (filename: string) => `/clients-showcase/${filename}`;
 
 const industries = [
-  { label: "Real Estate", image: bg("real-estate.png") },
-  { label: "Jewellery", image: bg("jewellery.png") },
-  { label: "Healthcare", image: bg("healthcare.png") },
-  { label: "Retail", image: bg("retail.png") },
-  { label: "Technology", image: bg("technology.png") },
-  { label: "Education", image: bg("education.png") },
-  { label: "Hospitality", image: bg("hospitality.png") },
-  { label: "Lifestyle", image: bg("lifestyle.png") },
+  { label: "Real Estate", image: bg("real-estate.png") , description: "Project launches, site-visit campaigns and lead generation for residential and commercial developments." },
+  { label: "Jewellery", image: bg("jewellery.png") , description: "Brand films, festive campaigns and showroom footfall drives that build trust and desire." },
+  { label: "Healthcare", image: bg("healthcare.png") , description: "Patient-first communication, hospital branding and local search visibility, handled responsibly." },
+  { label: "Retail", image: bg("retail.png") , description: "Store launches, seasonal promotions and omnichannel campaigns that turn attention into sales." },
+  { label: "Technology", image: bg("technology.png") , description: "Positioning, product launches and B2B demand generation for software and tech brands." },
+  { label: "Education", image: bg("education.png") , description: "Admissions campaigns, institutional branding and digital outreach for schools and universities." },
+  { label: "Hospitality", image: bg("hospitality.png") , description: "Brand experiences, listings and booking campaigns for hotels, restaurants and resorts." },
+  { label: "Lifestyle", image: bg("lifestyle.png") , description: "Social-first storytelling and creator-led campaigns for fashion, beauty and lifestyle brands." },
 ];
 
 const clientStories = [
@@ -60,13 +61,12 @@ export default function ClientsShowcase() {
           <span className={styles.eyebrow}>Industries We Serve</span>
           <div className={styles.industriesGrid}>
             {industries.map((industry) => (
-              <div
+              <IndustryFlipCard
                 key={industry.label}
-                className={styles.industryTile}
-                style={{ backgroundImage: `url(${industry.image})` }}
-              >
-                <span className={styles.industryLabel}>{industry.label}</span>
-              </div>
+                label={industry.label}
+                image={industry.image}
+                description={industry.description}
+              />
             ))}
           </div>
         </div>
@@ -83,6 +83,7 @@ export default function ClientsShowcase() {
 
       {/* 5. Partnerships stats */}
       <section
+        data-bleed
         className={styles.statsSection}
         style={{ backgroundImage: `url(${bg("stats-bg.png")})` }}
       >
@@ -105,7 +106,7 @@ export default function ClientsShowcase() {
       <PartnersSection contained />
 
       {/* 6. Let's Build Together — Final CTA */}
-      <section className={styles.ctaSection} style={{ backgroundImage: `url(${bg("cta-bg.png")})` }}>
+      <section data-bleed className={styles.ctaSection} style={{ backgroundImage: `url(${bg("cta-bg.png")})` }}>
         <div className={styles.sectionInner}>
           <div className={styles.ctaGrid}>
             <div>

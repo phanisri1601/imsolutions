@@ -2075,3 +2075,39 @@
   letter-spacing: var(--heading-section-tracking) !important;
   color: #1a1a1a !important;
 }
+
+/* Three cards per row on desktop */
+.portfolioGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 1024px) {
+  .portfolioGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 768px) {
+  .portfolioGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Blog cards: show the full title (smaller), tags on their own row below */
+.portfolioMeta {
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 0.8rem !important;
+}
+
+.portfolioTitle {
+  display: block !important;
+  -webkit-line-clamp: unset !important;
+  overflow: visible !important;
+  min-height: 0 !important;
+  width: 100%;
+  font-size: clamp(1rem, 0.9rem + 0.35vw, 1.2rem) !important;
+  line-height: 1.35 !important;
+}
+
+.portfolioTags {
+  justify-content: flex-start !important;
+}
