@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { motion, useMotionValueEvent, useReducedMotion, useScroll } from "framer-motion";
 import styles from "./IMSystemSection.module.css";
 
 interface Panel {
@@ -101,133 +101,231 @@ const STAGES: Panel[] = [
     },
 ];
 
-const AUTOPLAY_MS = 6000;
+/* ----------------------------------------------------------------
+   Scroll-driven stage story (pinned while you scroll):
+   1. a small rounded photo card grows to fill the right half,
+   2. words blur into focus,
+   3. each photo wipes upward to reveal the next stage,
+   4. the stage title + progress bars update at the bottom left.
+   ---------------------------------------------------------------- */
 
-const headerStagger = {
-    hidden: {},
-    visible: { transition: { staggerChildren: 0.1, delayChildren: 0.05 } },
+const INTRO_SHARE = 0.14; // part of the scroll used for the card-grow intro
+const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
+
+const wordVariants = {
+    hidden: { opacity: 0, filter: "blur(10px)" },
+    visible: (i: number) => ({
+        opacity: 1,
+        filter: "blur(0px)",
+        transition: { duration: 0.8, delay: i * 0.035, ease: [0.22, 1, 0.36, 1] as const },
+    }),
 };
 
-const fadeUp = {
-    hidden: { opacity: 0, y: 24 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] as const } },
-};
-
-const slideVariants = {
-    enter: { opacity: 0, y: 24 },
-    center: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] as any } },
-    exit: { opacity: 0, y: -24, transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] as any } },
-};
-
-function StageVisual({ panel, className }: { panel: Panel; className: string }) {
+function BlurWords({ text, className, startIndex = 0 }: { text: string; className?: string; startIndex?: number }) {
+    const words = text.split(" ");
     return (
-        <div
-            className={className}
-            style={{
-                background: `radial-gradient(120% 120% at 25% 20%, ${panel.accent}2e 0%, ${panel.accent}12 45%, #ffffff 100%)`,
-            }}
-        >
-            {panel.image ? (
-                <img
-                    src={encodeURI(`/IM System/${panel.image}`)}
-                    alt={`${panel.label} visual`}
-                    className={styles.stageImage}
-                    loading="lazy"
-                />
-            ) : (
-                <span className={styles.ghostNumber} style={{ color: `${panel.accent}26` }}>
-                    {panel.num}
-                </span>
-            )}
-        </div>
+        <span className={className} aria-label={text}>
+            {words.map((w, i) => (
+                <motion.span
+                    key={`${w}-${i}`}
+                    className={styles.blurWord}
+                    aria-hidden="true"
+                    custom={startIndex + i}
+                    variants={wordVariants}
+                >
+                    {w}
+                    {i < words.length - 1 ? "\u00a0" : ""}
+                </motion.span>
+            ))}
+        </span>
     );
 }
 
 export default function IMSystemSection() {
     const prefersReducedMotion = useReducedMotion();
-    const viewport = { once: true, amount: 0.3 as const };
-    const [activeIndex, setActiveIndex] = useState(0);
+    const sectionRef = useRef<HTMLElement | null>(null);
+    const [isMobile, setIsMobile] = useState(false);
+
+    // pos: 0..1 intro, then 0..(n-1) through the stages
+    const [intro, setIntro] = useState(prefersReducedMotion ? 1 : 0);
+    const [stagePos, setStagePos] = useState(0);
 
     useEffect(() => {
-        if (prefersReducedMotion) return;
-        const timer = setInterval(() => {
-            setActiveIndex((i) => (i + 1) % STAGES.length);
-        }, AUTOPLAY_MS);
-        return () => clearInterval(timer);
-    }, [prefersReducedMotion, activeIndex]);
+        const mq = window.matchMedia("(max-width: 900px)");
+        const sync = () => setIsMobile(mq.matches);
+        sync();
+        mq.addEventListener("change", sync);
+        return () => mq.removeEventListener("change", sync);
+    }, []);
 
-    const panel = STAGES[activeIndex];
-    const reversed = activeIndex % 2 === 1;
+    const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end end"] });
 
-    return (
-        <section className={styles.section}>
-            <div className={styles.container}>
-                {/* ── Header  system overview ── */}
+    useMotionValueEvent(scrollYProgress, "change", (v) => {
+        const introP = prefersReducedMotion ? 1 : clamp01(v / INTRO_SHARE);
+        const stageP = clamp01((v - INTRO_SHARE) / (1 - INTRO_SHARE)) * (STAGES.length - 1);
+        setIntro(introP);
+        setStagePos(stageP);
+    });
+
+    const active = Math.min(STAGES.length - 1, Math.floor(stagePos + 0.0001));
+    const wipe = stagePos - active; // 0..1 progress of the current photo wiping away
+    const panel = STAGES[active];
+
+    /* ---------- Phones: simple stacked story with the same blur-in ---------- */
+    if (isMobile) {
+        return (
+            <section className={styles.storyMobile}>
                 <motion.div
-                    className={styles.header}
-                    initial={prefersReducedMotion ? undefined : "hidden"}
-                    whileInView={prefersReducedMotion ? undefined : "visible"}
-                    viewport={viewport}
-                    variants={headerStagger}
+                    className={styles.storyIntro}
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true, amount: 0.4 }}
                 >
-                    <motion.h2 variants={fadeUp} className={styles.heading}>
-                        {SYSTEM.heading.map((line) => (
-                            <span key={line} className={styles.headingLine}>{line}</span>
+                    <h2 className={styles.storyTitle}>
+                        {SYSTEM.heading.map((line, i) => (
+                            <BlurWords key={line} text={line} className={styles.headingLine} startIndex={i * 3} />
                         ))}
-                    </motion.h2>
-
-                    {SYSTEM.content.map((paragraph) => (
-                        <motion.p key={paragraph} variants={fadeUp} className={styles.paragraph}>
-                            {paragraph}
-                        </motion.p>
+                    </h2>
+                    {SYSTEM.content.map((p) => (
+                        <p key={p} className={styles.storyCopy}>
+                            <BlurWords text={p} startIndex={6} />
+                        </p>
                     ))}
-
-                    {SYSTEM.quote && (
-                        <motion.p variants={fadeUp} className={styles.quote}>
-                            {SYSTEM.quote}
-                        </motion.p>
-                    )}
+                    {SYSTEM.quote && <p className={styles.storyQuote}>{SYSTEM.quote}</p>}
                 </motion.div>
 
-                {/* ── Stages  animated slider ── */}
-                <div className={styles.slider}>
-                    <AnimatePresence mode="wait">
+                <ol className={styles.storyList}>
+                    {STAGES.map((s) => (
+                        <motion.li
+                            key={s.id}
+                            className={styles.storyItem}
+                            initial="hidden"
+                            whileInView="visible"
+                            viewport={{ once: true, amount: 0.35 }}
+                        >
+                            {s.image ? (
+                                // eslint-disable-next-line @next/next/no-img-element
+                                <img src={encodeURI(`/IM System/${s.image}`)} alt="" className={styles.storyItemImage} />
+                            ) : null}
+                            <span className={styles.storyStep}>
+                                {s.num} &middot; {s.label}
+                            </span>
+                            <h3 className={styles.storyItemTitle}>
+                                <BlurWords text={s.heading.join(" ")} />
+                            </h3>
+                            {s.content.map((p) => (
+                                <p key={p} className={styles.storyItemCopy}>{p}</p>
+                            ))}
+                        </motion.li>
+                    ))}
+                </ol>
+            </section>
+        );
+    }
+
+    /* ---------- Desktop: pinned scroll story ---------- */
+    const frameStyle = {
+        width: `calc(260px * ${1 - intro} + 100% * ${intro})`,
+        height: `calc(340px * ${1 - intro} + 100% * ${intro})`,
+        borderRadius: `${12 * (1 - intro)}px`,
+        transform: `translate(${-55 * (1 - intro)}%, ${90 * (1 - intro)}px)`,
+    };
+
+    return (
+        <section
+            ref={sectionRef}
+            data-bleed
+            className={styles.story}
+            style={{ height: `${(STAGES.length + 1) * 100}vh` }}
+        >
+            <div className={styles.storyStage}>
+                <div className={styles.storyContent}>
+                    <motion.div
+                        className={styles.storyIntro}
+                        initial={prefersReducedMotion ? "visible" : "hidden"}
+                        whileInView="visible"
+                        viewport={{ once: true, amount: 0.3 }}
+                    >
+                        <h2 className={styles.storyTitle}>
+                            {SYSTEM.heading.map((line, i) => (
+                                <BlurWords key={line} text={line} className={styles.headingLine} startIndex={i * 3} />
+                            ))}
+                        </h2>
+                        {SYSTEM.content.map((p) => (
+                            <p key={p} className={styles.storyCopy}>
+                                <BlurWords text={p} startIndex={6} />
+                            </p>
+                        ))}
+                        {SYSTEM.quote && (
+                            <p className={styles.storyQuote}>
+                                <BlurWords text={SYSTEM.quote} startIndex={20} />
+                            </p>
+                        )}
+                    </motion.div>
+
+                    <div className={styles.storyFooter} aria-live="polite">
                         <motion.div
                             key={panel.id}
-                            className={`${styles.stageRow} ${reversed ? styles.stageRowReverse : ""}`}
-                            variants={prefersReducedMotion ? undefined : slideVariants}
-                            initial={prefersReducedMotion ? undefined : "enter"}
-                            animate={prefersReducedMotion ? undefined : "center"}
-                            exit={prefersReducedMotion ? undefined : "exit"}
+                            initial={prefersReducedMotion ? "visible" : "hidden"}
+                            animate="visible"
                         >
-                            <StageVisual panel={panel} className={styles.stageVisual} />
-                            <div className={styles.stageContent}>
-                                <h3 className={styles.stageHeading}>
-                                    {panel.heading.map((line) => (
-                                        <span key={line} className={styles.headingLine}>{line}</span>
-                                    ))}
-                                </h3>
-                                {panel.content.map((paragraph) => (
-                                    <p key={paragraph} className={styles.stageParagraph}>
-                                        {paragraph}
-                                    </p>
-                                ))}
-                                {panel.quote && <p className={styles.stageQuote}>{panel.quote}</p>}
-                            </div>
+                            <span className={styles.storyStep}>
+                                {panel.num} &middot; {panel.label}
+                            </span>
+                            <h3 className={styles.storySlideTitle}>
+                                <BlurWords text={panel.heading.join(" ")} />
+                            </h3>
+                            {panel.content.map((p) => (
+                                <p key={p} className={styles.storySlideCopy}>
+                                    <BlurWords text={p} startIndex={4} />
+                                </p>
+                            ))}
                         </motion.div>
-                    </AnimatePresence>
 
-                    <div className={styles.dots}>
-                        {STAGES.map((s, i) => (
-                            <button
-                                key={s.id}
-                                type="button"
-                                className={`${styles.dot} ${i === activeIndex ? styles.dotActive : ""}`}
-                                aria-label={`Go to slide ${i + 1}`}
-                                aria-current={i === activeIndex}
-                                onClick={() => setActiveIndex(i)}
-                            />
-                        ))}
+                        <div className={styles.storyProgress} aria-hidden="true">
+                            {STAGES.map((s, i) => {
+                                const fill = i < active ? 1 : i === active ? (i === STAGES.length - 1 ? 1 : wipe) : 0;
+                                return (
+                                    <span
+                                        key={s.id}
+                                        className={`${styles.storyProgressStep} ${i === active ? styles.storyProgressActive : ""}`}
+                                    >
+                                        <span className={styles.storyProgressFill} style={{ transform: `scaleX(${fill})` }} />
+                                    </span>
+                                );
+                            })}
+                        </div>
+                    </div>
+                </div>
+
+                <div className={styles.storyMedia}>
+                    <div className={styles.storyFrame} style={frameStyle}>
+                        {STAGES.map((s, i) => {
+                            const scale = i < active ? 0 : i === active ? 1 - wipe : 1;
+                            const drift = i === active ? wipe : 0;
+                            return (
+                                <div
+                                    key={s.id}
+                                    className={styles.storySlide}
+                                    style={{
+                                        zIndex: STAGES.length - i,
+                                        transform: `scaleY(${scale})`,
+                                    }}
+                                >
+                                    {s.image ? (
+                                        // eslint-disable-next-line @next/next/no-img-element
+                                        <img
+                                            src={encodeURI(`/IM System/${s.image}`)}
+                                            alt={i === active ? `${s.label} stage` : ""}
+                                            className={styles.storyImage}
+                                            style={{
+                                                transform: `translateY(${drift * -8}%) scale(1.15) scaleY(${scale > 0.001 ? 1 / scale : 1})`,
+                                            }}
+                                        />
+                                    ) : null}
+                                </div>
+                            );
+                        })}
                     </div>
                 </div>
             </div>

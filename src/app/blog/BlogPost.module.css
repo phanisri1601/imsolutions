@@ -589,6 +589,11 @@
 
 .article .externalContent :where(h4, h5, h6) {
   font-size: 1.05rem;
+  font-weight: 500;
+}
+
+.article .externalContent :where(h1, h2, h3, h4, h5, h6) strong {
+  font-weight: inherit;
 }
 
 .externalContent :where(p) {
@@ -830,4 +835,60 @@
 
 a.categoryLabel {
   text-decoration: none;
+}
+
+/* Article bullet points: same text as paragraphs, tight even spacing, no stretched word gaps */
+.externalContent li,
+.prose li {
+  margin-bottom: 0.5rem !important;
+  font-size: inherit;
+  line-height: 1.7 !important;
+  text-align: left !important;
+}
+
+.externalContent li > p,
+.prose li > p {
+  margin: 0 !important;
+  font-size: inherit !important;
+  line-height: inherit !important;
+  text-align: left !important;
+}
+
+.externalContent ul,
+.externalContent ol {
+  font-size: 1rem;
+}
+
+.externalContent li:last-child,
+.prose li:last-child {
+  margin-bottom: 0 !important;
+}
+/* Bullets use exactly the same text style as the article's body paragraphs */
+.externalContent li,
+.externalContent li > p,
+.externalContent li span {
+  font-family: inherit !important;
+  font-size: 1rem !important;
+  line-height: 1.8 !important;
+  font-weight: 400;
+  color: #3a3a3a;
+}
+
+/* Phones: article on the site margin */
+@media (max-width: 768px) {
+  .layout {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+}
+
+/* Article headings and bold labels: only a little bold (line spacing unchanged) */
+.externalContent :is(h1, h2, h3, h4, h5, h6),
+.externalContent :is(h1, h2, h3, h4, h5, h6) :is(strong, b) {
+  font-weight: 500 !important;
+}
+
+.externalContent :is(p, li, span) :is(strong, b),
+.externalContent > :is(strong, b) {
+  font-weight: 600 !important;
 }

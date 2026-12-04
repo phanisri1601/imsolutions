@@ -248,3 +248,371 @@
   line-height: var(--heading-section-leading) !important;
   letter-spacing: var(--heading-section-tracking) !important;
 }
+
+/* ================================================================
+   STAGES — text on the left, 3D coverflow carousel on the right
+   ================================================================ */
+.flow {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  padding: clamp(2rem, 4vw, 3.5rem) 0 clamp(2.5rem, 5vw, 4rem);
+}
+
+.flowText {
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+}
+
+.flowStep {
+  display: block;
+  margin-bottom: 1rem;
+  font-size: var(--label-size);
+  font-weight: var(--label-weight);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--color-accent-primary, #BA3232);
+}
+
+.flowText .stageHeading {
+  text-align: left;
+}
+
+.flowText .stageParagraph,
+.flowText .stageQuote {
+  text-align: left;
+  margin-left: 0;
+}
+
+.coverflow {
+  position: relative;
+  height: clamp(280px, 26vw, 360px);
+  perspective: 1200px;
+  transform-style: preserve-3d;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.coverflow:active {
+  cursor: grabbing;
+}
+
+.coverCard {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(200px, 20vw, 300px);
+  aspect-ratio: 9 / 8;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #e9e1d6;
+  cursor: inherit;
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.45s ease;
+  box-shadow: 0 18px 40px -22px rgba(17, 17, 17, 0.45);
+}
+
+.coverCard:focus-visible {
+  outline: 2px solid var(--color-accent-primary, #BA3232);
+  outline-offset: 3px;
+}
+
+.coverImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.coverLabel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 2.25rem 1rem 0.9rem;
+  font-family: var(--font-primary);
+  font-size: 1.05rem;
+  color: #fff;
+  text-align: left;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0));
+}
+
+.coverNum {
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  opacity: 0.8;
+  font-variant-numeric: lining-nums;
+}
+
+.coverShade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+
+@media (max-width: 900px) {
+  .flow {
+    grid-template-columns: 1fr;
+  }
+
+  .coverflow {
+    order: -1;
+    height: clamp(240px, 62vw, 320px);
+  }
+
+  .coverCard {
+    width: clamp(170px, 46vw, 260px);
+  }
+
+  .flowText {
+    min-height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coverCard,
+  .coverShade {
+    transition: none;
+  }
+}
+
+/* Fill the site margins, with clear space between the text and the cards */
+.container {
+  max-width: none !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.flow {
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(3rem, 8vw, 8rem);
+}
+
+.flowText > div {
+  max-width: 520px;
+}
+
+@media (max-width: 900px) {
+  .flow {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+/* ================================================================
+   PINNED SCROLL STORY (desktop) + stacked story (phones)
+   ================================================================ */
+.story {
+  position: relative;
+  background: #F8F4F0;
+}
+
+.storyStage {
+  position: sticky;
+  top: 0;
+  display: flex;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.storyContent {
+  flex: 0 0 50%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(var(--header-height, 80px) + clamp(1.5rem, 4vh, 3rem)) clamp(2rem, 4vw, 4rem) clamp(2rem, 5vh, 3.5rem) var(--site-gutter);
+  box-sizing: border-box;
+}
+
+.storyIntro {
+  max-width: 560px;
+}
+
+.storyTitle {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-primary);
+  font-size: var(--heading-section-size);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #111;
+}
+
+.storyTitle .headingLine:last-child {
+  color: var(--color-accent-primary, #BA3232);
+}
+
+.blurWord {
+  display: inline-block;
+  will-change: filter, opacity;
+}
+
+.storyCopy {
+  margin: 0 0 0.9rem;
+  max-width: 34rem;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: #555;
+}
+
+.storyQuote {
+  margin: 0;
+  font-family: var(--font-primary);
+  font-size: var(--text-lead);
+  color: #111;
+}
+
+.storyFooter {
+  max-width: 480px;
+}
+
+.storyStep {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-size: var(--label-size);
+  font-weight: var(--label-weight);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--color-accent-primary, #BA3232);
+}
+
+.storySlideTitle {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-primary);
+  font-size: clamp(1.5rem, 1rem + 1.2vw, 2.25rem);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: #111;
+}
+
+.storySlideCopy {
+  margin: 0;
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+  color: #555;
+}
+
+.storyProgress {
+  display: flex;
+  gap: 0.6rem;
+  width: min(100%, 340px);
+  height: 3px;
+  margin-top: 2rem;
+}
+
+.storyProgressStep {
+  flex: 1 1 0;
+  height: 100%;
+  overflow: hidden;
+  background: rgba(17, 17, 17, 0.12);
+  transition: flex-grow 0.4s ease;
+}
+
+.storyProgressActive {
+  flex-grow: 2;
+}
+
+.storyProgressFill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #111;
+  transform-origin: left center;
+}
+
+.storyMedia {
+  flex: 1 1 50%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.storyFrame {
+  position: relative;
+  flex: 0 0 auto;
+  overflow: hidden;
+  background: #e9e1d6;
+  will-change: width, height, transform;
+}
+
+.storySlide {
+  position: absolute;
+  inset: -1px 0 0;
+  height: calc(100% + 2px);
+  overflow: hidden;
+  transform-origin: center top;
+  backface-visibility: hidden;
+}
+
+.storyImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: center top;
+  user-select: none;
+}
+
+/* ---------- phones ---------- */
+.storyMobile {
+  padding: 3rem 0 3.5rem;
+  background: #F8F4F0;
+}
+
+.storyMobile .storyIntro {
+  margin-bottom: 2rem;
+}
+
+.storyList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2rem;
+}
+
+.storyItemImage {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+}
+
+.storyItemTitle {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-primary);
+  font-size: 1.4rem;
+  font-weight: 400;
+  line-height: 1.25;
+  color: #111;
+}
+
+.storyItemCopy {
+  margin: 0;
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+  color: #555;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .storyProgressStep {
+    transition: none;
+  }
+}

@@ -1301,3 +1301,53 @@
 .finalCtaSection .sectionEyebrowLight {
   color: var(--color-accent-primary, #BA3232) !important;
 }
+
+/* Banner text lines up with the site margin (desktop/tablet) */
+@media (min-width: 769px) {
+  .heroSection {
+    padding-left: var(--site-gutter) !important;
+    padding-right: var(--site-gutter) !important;
+  }
+}
+
+/* Banner text: shared label style */
+.heroLeftEyebrow {
+  font-size: var(--label-size) !important;
+  font-weight: var(--label-weight) !important;
+  letter-spacing: var(--label-tracking) !important;
+  text-transform: uppercase !important;
+  color: var(--color-accent-primary, #BA3232) !important;
+}
+
+/* Banner heading: shared size at every width */
+.heroTitle {
+  font-size: var(--heading-hero-size) !important;
+  line-height: var(--heading-hero-leading) !important;
+  letter-spacing: -0.02em !important;
+}
+
+/* ── Phones: content sits on the site margin ── */
+@media (max-width: 768px) {
+  .introSection,
+  .processSection,
+  .testimonialsSection {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  /* coloured panels run edge to edge, content on the margin */
+  :global(.site-flow) > .benefitsSection:not([data-bleed]),
+  :global(.site-flow) > .finalCtaSection:not([data-bleed]) {
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: var(--site-gutter) !important;
+    padding-right: var(--site-gutter) !important;
+    box-sizing: border-box;
+  }
+
+  .cultureRight {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+}

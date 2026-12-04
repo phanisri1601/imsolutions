@@ -7,6 +7,24 @@ import { useEffect, useRef, useState } from 'react';
 import StackingCardsSection from '@/components/StackingCardsSection';
 import ServicesVolumeGrid from '@/components/ServicesVolumeGrid';
 import ServicesHero from '@/components/ServicesHero';
+import ServicesFlightHero from '@/components/ServicesFlightHero';
+
+// Hero switch: true = new 3D scroll "flight" hero, false = the previous hero design (kept, not deleted)
+const USE_FLIGHT_HERO = true;
+
+const FLIGHT_VALUES = [
+  { title: 'Strategy', text: 'Every campaign starts with a clear plan built around your goals.' },
+  { title: 'Creativity', text: 'Ideas and design that make your brand impossible to ignore.' },
+  { title: 'Execution', text: 'One team managing everything from planning through to launch.' },
+  { title: 'Measurement', text: 'Clear reporting, so you always know what is working.' },
+];
+
+const FLIGHT_MARKS = [
+  { kicker: 'Seen by the city', title: 'Hoardings & Outdoor', text: 'Prime hoarding and billboard locations that put your brand where people pass every day.' },
+  { kicker: 'Brand in motion', title: 'Transit Branding', text: 'Bus, auto-rickshaw and airport advertising that travels with your audience.' },
+  { kicker: 'Moments that matter', title: 'Events & Activations', text: 'On-ground experiences and RWA activations that people remember.' },
+  { kicker: 'In their hands', title: 'Print & BTL', text: 'Magazines, paper insertions and below-the-line campaigns that reach people directly.' },
+];
 
 const offlineImage = (filename: string) =>
   encodeURI(`/offline images/${filename}`);
@@ -273,19 +291,33 @@ export default function OfflineServicesPage() {
 
   return (
     <div className={`${styles.container} site-flow`}>
-      <ServicesHero
-        eyebrow="CREATIVE SOLUTIONS"
-        headingBlack="Every brand deserves
-a real-world presence."
-        headingRed="We make it happen."
-        description="At IM Solutions, we bring your brand to life beyond the screen  through hoardings, events, transit branding and on-ground activations that create lasting impressions."
-        ctaLabel="EXPLORE OFFLINE SERVICES"
-        ctaHref="#services-listing"
-      />
+      {USE_FLIGHT_HERO ? (
+        <ServicesFlightHero
+          images={offlineServices.map((s) => ({ src: s.image, alt: s.title }))}
+          eyebrow="Creative solutions"
+          title="Every brand deserves a real-world presence."
+          titleAccent="We make it happen."
+          description="At IM Solutions, we bring your brand to life beyond the screen through hoardings, events, transit branding and on-ground activations that create lasting impressions."
+          ctaLabel="Explore offline services"
+          ctaHref="#services-listing"
+          marks={FLIGHT_MARKS}
+          values={FLIGHT_VALUES}
+        />
+      ) : (
+        <ServicesHero
+          eyebrow="CREATIVE SOLUTIONS"
+          headingBlack="Every brand deserves
+  a real-world presence."
+          headingRed="We make it happen."
+          description="At IM Solutions, we bring your brand to life beyond the screen  through hoardings, events, transit branding and on-ground activations that create lasting impressions."
+          ctaLabel="EXPLORE OFFLINE SERVICES"
+          ctaHref="#services-listing"
+        />
+      )}
 
       <StackingCardsSection cards={offlineStackingCards} />
 
-      <section className={styles.servicesListing}>
+      <section id="services-listing" className={styles.servicesListing}>
         <div className={styles.sectionTitleWrapper}>
           <h2 className={styles.sectionTitle}>Offline Services</h2>
         </div>

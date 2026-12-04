@@ -222,3 +222,15 @@
   border-radius: 0 !important;
   padding: 0 !important;
 }
+
+/* ── Phones: maroon panel edge to edge, content on the margin ── */
+@media (max-width: 768px) {
+  :global(.site-flow) > .section:not([data-bleed]) {
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: var(--site-gutter) !important;
+    padding-right: var(--site-gutter) !important;
+    box-sizing: border-box;
+  }
+}

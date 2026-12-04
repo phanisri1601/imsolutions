@@ -324,3 +324,18 @@
   line-height: var(--heading-section-leading) !important;
   letter-spacing: var(--heading-section-tracking) !important;
 }
+
+/* ── Phones: panels edge to edge, content on the site margin ── */
+@media (max-width: 768px) {
+  :global(.site-flow) > .splitSection:not([data-bleed]) {
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  .leftPanel,
+  .rightPanel {
+    padding-left: var(--site-gutter) !important;
+    padding-right: var(--site-gutter) !important;
+  }
+}

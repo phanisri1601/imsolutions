@@ -718,3 +718,34 @@
     display: none;
   }
 }
+
+/* Banner text lines up with the site margin */
+.heroContainer {
+  max-width: none !important;
+  padding-left: var(--site-gutter) !important;
+  padding-right: var(--site-gutter) !important;
+}
+
+/* Banner text: shared label style */
+.heroSection .eyebrow {
+  color: var(--color-accent-primary, #BA3232) !important;
+}
+
+/* ── Phones: bottom panel edge to edge, content on the site margin ── */
+@media (max-width: 768px) {
+  :global(.site-flow) > .bottomSection:not([data-bleed]) {
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  .conversationContent {
+    padding-left: var(--site-gutter) !important;
+    padding-right: var(--site-gutter) !important;
+  }
+
+  .conversationTitle {
+    max-width: 100%;
+    overflow-wrap: break-word;
+  }
+}

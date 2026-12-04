@@ -137,3 +137,11 @@
 .grid {
   max-width: none !important;
 }
+
+/* Phones: cards on the site margin */
+@media (max-width: 768px) {
+  .grid {
+    padding-left: var(--site-gutter) !important;
+    padding-right: var(--site-gutter) !important;
+  }
+}

@@ -689,3 +689,10 @@
   padding-left: var(--site-gutter);
   padding-right: var(--site-gutter);
 }
+
+/* Banner text lines up with the site margin */
+.heroInner {
+  max-width: none !important;
+  padding-left: var(--site-gutter) !important;
+  padding-right: var(--site-gutter) !important;
+}

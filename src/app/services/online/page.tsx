@@ -7,6 +7,24 @@ import { useEffect, useRef, useState } from 'react';
 import StackingCardsSection from '@/components/StackingCardsSection';
 import ServicesVolumeGrid from '@/components/ServicesVolumeGrid';
 import ServicesHero from '@/components/ServicesHero';
+import ServicesFlightHero from '@/components/ServicesFlightHero';
+
+// Hero switch: true = new 3D scroll "flight" hero, false = the previous hero design (kept, not deleted)
+const USE_FLIGHT_HERO = true;
+
+const FLIGHT_VALUES = [
+  { title: 'Strategy', text: 'Every campaign starts with a clear plan built around your goals.' },
+  { title: 'Creativity', text: 'Ideas and design that make your brand impossible to ignore.' },
+  { title: 'Execution', text: 'One team managing everything from planning through to launch.' },
+  { title: 'Measurement', text: 'Clear reporting, so you always know what is working.' },
+];
+
+const FLIGHT_MARKS = [
+  { kicker: 'Be found first', title: 'Search Engine Optimization', text: 'Rank where your customers are searching, with content and technical SEO built to last.' },
+  { kicker: 'Every rupee measured', title: 'Performance Marketing', text: 'Google and Meta campaigns tuned for real leads, not just clicks.' },
+  { kicker: 'Built to convert', title: 'Websites & Apps', text: 'Fast, beautiful websites engineered to turn visitors into customers.' },
+  { kicker: 'Stay in the conversation', title: 'Social Media', text: 'Content and community that keep your brand part of the conversation.' },
+];
 
 const onlineImage = (filename: string) =>
   encodeURI(`/online services/${filename}`);
@@ -309,19 +327,33 @@ export default function OnlineServicesPage() {
 
   return (
     <div className={`${styles.container} site-flow`}>
-      <ServicesHero
-        eyebrow="CREATIVE SOLUTIONS"
-        headingBlack="Every brand needs
-a digital edge."
-        headingRed="We build it."
-        description="At IM Solutions, we combine strategy, creativity and technology to deliver online services that grow your brand, drive leads and leave a lasting impact."
-        ctaLabel="EXPLORE ONLINE SERVICES"
-        ctaHref="#services-listing"
-      />
+      {USE_FLIGHT_HERO ? (
+        <ServicesFlightHero
+          images={onlineServices.map((s) => ({ src: s.image, alt: s.title }))}
+          eyebrow="Creative solutions"
+          title="Every brand needs a digital edge."
+          titleAccent="We build it."
+          description="At IM Solutions, we combine strategy, creativity and technology to deliver online services that grow your brand, drive leads and leave a lasting impact."
+          ctaLabel="Explore online services"
+          ctaHref="#services-listing"
+          marks={FLIGHT_MARKS}
+          values={FLIGHT_VALUES}
+        />
+      ) : (
+        <ServicesHero
+          eyebrow="CREATIVE SOLUTIONS"
+          headingBlack="Every brand needs
+  a digital edge."
+          headingRed="We build it."
+          description="At IM Solutions, we combine strategy, creativity and technology to deliver online services that grow your brand, drive leads and leave a lasting impact."
+          ctaLabel="EXPLORE ONLINE SERVICES"
+          ctaHref="#services-listing"
+        />
+      )}
 
       <StackingCardsSection cards={onlineStackingCards} />
 
-      <section className={styles.servicesListing}>
+      <section id="services-listing" className={styles.servicesListing}>
         <div className={styles.sectionTitleWrapper}>
           <h2 className={styles.sectionTitle}>Online Services</h2>
         </div>

@@ -254,3 +254,10 @@
   border-radius: 0 !important;
   padding: 0 !important;
 }
+
+/* Statement: smaller, between the paragraph and heading sizes */
+.statement {
+  font-size: clamp(1.2rem, 1rem + 0.7vw, 1.625rem) !important;
+  line-height: 1.5 !important;
+  max-width: 38em;
+}

@@ -1,0 +1,354 @@
+/* Services hero — 3D scroll flight */
+.flight {
+  --gold: #c9a567;
+  --ink: #060607;
+  --text: #f6f3ec;
+  position: relative;
+  height: 910svh;
+  background: var(--ink);
+  color: var(--text);
+}
+
+.flightStatic {
+  height: auto;
+}
+
+.stick {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  perspective: 1150px;
+  perspective-origin: 50% 48%;
+  background: radial-gradient(125% 92% at 50% 44%, #141116, var(--ink) 64%);
+}
+
+.flightStatic .stick {
+  position: relative;
+}
+
+/* soft image glow behind the opening, fades as the flight starts */
+.ground {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ground img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(2px) saturate(0.8);
+  animation: groundDrift 44s ease-in-out infinite alternate;
+}
+
+@keyframes groundDrift {
+  from { transform: scale(1.05) translate3d(0, 0, 0); }
+  to { transform: scale(1.12) translate3d(-2%, -1.5%, 0); }
+}
+
+.world {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* ── photos in 3D space ── */
+.plane {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 40vw;
+  margin: 0;
+  filter: brightness(0.82) contrast(1.08) saturate(0.95);
+  box-shadow: 0 40px 130px rgba(0, 0, 0, 0.9);
+  outline: 1px solid rgba(201, 165, 103, 0.3);
+  backface-visibility: hidden;
+}
+
+.plane img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+/* ── centre service titles ── */
+.mark,
+.close {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(84ch, 92vw);
+  margin: 0;
+  text-align: center;
+  backface-visibility: hidden;
+}
+
+.mark::before,
+.close::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: 165%;
+  height: 260%;
+  background: radial-gradient(closest-side, rgba(6, 6, 7, 0.94), rgba(6, 6, 7, 0.72) 46%, transparent 78%);
+  pointer-events: none;
+}
+
+.kicker {
+  margin: 0 0 1.25rem;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.big {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-primary);
+  font-size: clamp(2.2rem, 6.2vw, 5.4rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  text-shadow: 0 6px 70px rgba(0, 0, 0, 0.95);
+}
+
+.bigOpen {
+  font-size: clamp(2.3rem, 5.6vw, 5.6rem);
+}
+
+.bigClose {
+  font-size: clamp(2.6rem, 7.4vw, 6.8rem);
+}
+
+.accent {
+  color: #e05a5a;
+}
+
+.copy {
+  max-width: 46ch;
+  margin: 0 auto;
+  font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+  line-height: 1.6;
+  color: #b9b4aa;
+  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.9);
+}
+
+/* ── opening text (bottom-left), fades as the flight starts ── */
+.open {
+  position: absolute;
+  z-index: 5;
+  left: var(--site-gutter);
+  bottom: clamp(72px, 14vh, 160px);
+  width: min(92ch, 68vw);
+  text-align: left;
+}
+
+.flightStatic .open {
+  position: relative;
+  left: auto;
+  bottom: auto;
+  padding: calc(var(--header-height, 80px) + 8vh) var(--site-gutter) 12vh;
+}
+
+.openCopy {
+  max-width: 52ch;
+  margin: 0;
+  font-size: var(--text-lead);
+  line-height: var(--leading-lead);
+  color: #cfc9bd;
+}
+
+.actions {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.actionsCenter {
+  justify-content: center;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.95rem 1.6rem;
+  border: 1px solid var(--color-accent-primary, #BA3232);
+  border-radius: 999px;
+  background: var(--color-accent-primary, #BA3232);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  background: #9d2626;
+  border-color: #9d2626;
+}
+
+.btnGhost {
+  background: transparent;
+  border-color: rgba(246, 243, 236, 0.35);
+  color: var(--text);
+}
+
+.btnGhost:hover,
+.btnGhost:focus-visible {
+  background: rgba(246, 243, 236, 0.08);
+  border-color: var(--text);
+}
+
+/* ── value notes (bottom left / right) ── */
+.val {
+  position: absolute;
+  z-index: 5;
+  bottom: clamp(64px, 13vh, 150px);
+  width: min(40ch, 34vw);
+  padding-left: clamp(18px, 1.6vw, 26px);
+  border-left: 1px solid var(--gold);
+  pointer-events: none;
+}
+
+.valLeft {
+  left: var(--site-gutter);
+}
+
+.valRight {
+  right: var(--site-gutter);
+}
+
+.val::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: 190%;
+  height: 320%;
+  background: radial-gradient(closest-side, rgba(6, 6, 7, 0.9), rgba(6, 6, 7, 0.66) 48%, transparent 78%);
+}
+
+.valNum {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+}
+
+.valTitle {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-primary);
+  font-size: clamp(1.5rem, 2.4vw, 2.2rem);
+  line-height: 1.08;
+  color: var(--text);
+}
+
+.valText {
+  margin: 0;
+  font-size: clamp(0.95rem, 1.05vw, 1.05rem);
+  line-height: 1.6;
+  color: #c6c1b7;
+}
+
+/* ── edges, progress line, hint ── */
+.vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background:
+    radial-gradient(140% 106% at 50% 46%, transparent 50%, rgba(6, 6, 7, 0.5) 94%),
+    linear-gradient(rgba(6, 6, 7, 0.86), transparent 15%, transparent 82%, rgba(6, 6, 7, 0.9));
+}
+
+.rail {
+  position: absolute;
+  z-index: 5;
+  right: var(--site-gutter);
+  top: 22vh;
+  bottom: 22vh;
+  width: 1px;
+  background: rgba(201, 165, 103, 0.16);
+}
+
+.railFill {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background: var(--gold);
+  transform-origin: center top;
+}
+
+.hint {
+  position: absolute;
+  z-index: 5;
+  left: var(--site-gutter);
+  bottom: clamp(24px, 4vh, 40px);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(246, 243, 236, 0.32);
+  animation: hintFade 6s ease-in-out 3s forwards;
+}
+
+@keyframes hintFade {
+  to { opacity: 0; }
+}
+
+/* ── phones ── */
+@media (max-width: 768px) {
+  .flight {
+    height: 690svh;
+  }
+
+  .flightStatic {
+    height: auto;
+  }
+
+  .plane {
+    width: 66vw;
+  }
+
+  .open {
+    width: calc(100% - var(--site-gutter) * 2);
+  }
+
+  .mark,
+  .close {
+    width: calc(100vw - var(--site-gutter) * 2);
+  }
+
+  .val {
+    left: var(--site-gutter);
+    right: auto;
+    width: calc(100vw - var(--site-gutter) * 2 - 24px);
+    bottom: clamp(40px, 9vh, 96px);
+  }
+
+  .hint {
+    display: none;
+  }
+}

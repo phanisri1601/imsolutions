@@ -42,11 +42,28 @@ export default function Header() {
   const router = useRouter();
   const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  // Close the phone menu with the Escape key, and stop the page scrolling behind it
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsMenuOpen(false);
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [isMenuOpen]);
   const [isScrolled, setIsScrolled] = useState(false);
 
   const isHome = pathname === '/';
   const isCareers = pathname === '/careers';
   const isContact = pathname === '/contact';
+  // Online/Offline Services open on a dark hero: keep the header solid so the menu stays readable
+  const isServicesHub = pathname === '/services/online' || pathname === '/services/offline';
   const [isServicesOpen, setIsServicesOpen] = useState(false);
   const [isMobileServicesOpen, setIsMobileServicesOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
@@ -514,7 +531,7 @@ export default function Header() {
   }, []);
 
   return (
-    <header className={`${styles.header} ${isHome ? styles.isHome : ''} ${isCareers || isContact ? styles.solidWhite : ''} ${isScrolled ? styles.scrolled : ''}`}>
+    <header className={`${styles.header} ${isHome ? styles.isHome : ''} ${isCareers || isContact || isServicesHub ? styles.solidWhite : ''} ${isScrolled ? styles.scrolled : ''}`}>
       <div className={styles.headerContent}>
         <Link href="/" className={styles.logo}>
           <img
@@ -525,6 +542,14 @@ export default function Header() {
         </Link>
 
           <nav className={`${styles.nav} ${isMenuOpen ? styles.navOpen : ''}`}>
+            <button
+              type="button"
+              className={styles.closeMenu}
+              onClick={() => setIsMenuOpen(false)}
+              aria-label="Close menu"
+            >
+              <TimesIcon />
+            </button>
             <Link href="/" className={styles.navLink} onClick={() => setIsMenuOpen(false)}>The Beginning</Link>
             <Link href="/about" className={styles.navLink} onClick={() => setIsMenuOpen(false)}>The IM Perspective</Link>
 

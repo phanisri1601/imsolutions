@@ -333,3 +333,27 @@
   line-height: var(--leading-lead) !important;
 }
 
+
+/* Banner text lines up with the site margin (desktop/tablet) */
+@media (min-width: 1025px) {
+  .left {
+    padding-left: var(--site-gutter) !important;
+  }
+}
+
+/* Banner text: shared label style */
+.eyebrow {
+  font-size: var(--label-size) !important;
+  font-weight: var(--label-weight) !important;
+  letter-spacing: var(--label-tracking) !important;
+  text-transform: uppercase !important;
+  color: var(--color-accent-primary, #BA3232) !important;
+}
+
+/* Banner heading: shared size at every width */
+.heading,
+.heading .headingRed {
+  font-size: var(--heading-hero-size) !important;
+  line-height: var(--heading-hero-leading) !important;
+  letter-spacing: -0.02em !important;
+}

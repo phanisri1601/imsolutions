@@ -634,3 +634,64 @@
   line-height: var(--leading-small) !important;
 }
 
+
+/* ── Featured Services on phones: photo on top, text below (not over the image) ── */
+@media (max-width: 768px) {
+  .servicesImageGrid {
+    gap: 1rem !important;
+  }
+
+  .serviceImageTile,
+  .serviceImageTileLead,
+  .servicesImageGrid:has(.serviceImageTile:hover, .serviceImageTile:focus-visible) .serviceImageTile:not(:hover, :focus-visible),
+  .serviceImageTile:hover,
+  .serviceImageTile:focus-visible {
+    height: auto !important;
+    flex-direction: column;
+    align-items: stretch;
+    padding-top: 190px;
+    border-radius: 14px;
+    background-color: #ffffff;
+    background-size: 100% 190px;
+    background-position: top center;
+    color: #111;
+  }
+
+  /* shade only the photo, lightly, so the number and red line stay readable */
+  .serviceImageTile::after {
+    inset: 0 0 auto 0;
+    height: 190px;
+    background: linear-gradient(180deg, rgba(15, 13, 12, 0.35) 0%, rgba(15, 13, 12, 0) 45%);
+  }
+
+  .serviceImageContent {
+    gap: 0.5rem !important;
+    padding: 1.1rem 1.15rem 1.3rem !important;
+    background: #ffffff;
+  }
+
+  .serviceImageLabel,
+  .serviceImageTileLead .serviceImageLabel {
+    max-width: none;
+    color: #111;
+    font-family: var(--font-primary), Georgia, serif;
+    font-size: 1.2rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  .serviceImageDescription {
+    max-width: none;
+    color: #555;
+    font-size: var(--text-small) !important;
+    line-height: var(--leading-small) !important;
+  }
+
+  .serviceImageAction {
+    color: var(--color-accent-primary, #BA3232);
+  }
+
+  .serviceImageAction span {
+    color: var(--color-accent-primary, #BA3232);
+  }
+}

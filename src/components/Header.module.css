@@ -839,3 +839,40 @@
         font-size: 0.75rem;
     }
 }
+/* Phone menu: clear close (×) button in the top-right corner */
+@media (max-width: 968px) {
+  .closeMenu {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    top: 1rem !important;
+    right: var(--site-gutter, 1rem) !important;
+    width: 44px;
+    height: 44px;
+    padding: 0 !important;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 50%;
+    background: #fff;
+    color: #111;
+    font-size: 1.1rem !important;
+    box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.25);
+  }
+
+  .closeMenu:hover,
+  .closeMenu:focus-visible {
+    background: var(--color-accent-primary, #BA3232);
+    border-color: var(--color-accent-primary, #BA3232);
+    color: #fff;
+  }
+
+  .closeMenu svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+@media (min-width: 969px) {
+  .closeMenu {
+    display: none !important;
+  }
+}

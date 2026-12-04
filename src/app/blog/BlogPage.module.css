@@ -2111,3 +2111,185 @@
 .portfolioTags {
   justify-content: flex-start !important;
 }
+
+/* ================================================================
+   Home blog: expanded story panel — clean editorial card
+   ================================================================ */
+.expandedStoryContained {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) !important;
+  background: #ffffff !important;
+  border-radius: 18px !important;
+  box-shadow: 0 30px 60px -36px rgba(17, 17, 17, 0.35);
+}
+
+.expandedStoryContained .expandedImage {
+  border-radius: 18px 0 0 18px;
+}
+
+.expandedStoryContained .expandedImageShade {
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, 0.12)) !important;
+}
+
+.expandedStoryContained .expandedPanel {
+  background: #ffffff !important;
+}
+
+.expandedStoryContained .expandedScroll {
+  padding: clamp(2rem, 3.5vw, 3rem) clamp(1.75rem, 3.5vw, 3rem) !important;
+  display: flex;
+  align-items: center;
+  scrollbar-width: none;
+}
+
+.expandedStoryContained .expandedScroll::-webkit-scrollbar {
+  display: none;
+}
+
+.expandedStoryContained .expandedCopy {
+  width: 100%;
+  max-width: 34rem;
+  margin: auto 0;
+}
+
+.expandedStoryContained .closeStory {
+  top: 1rem !important;
+  right: 1rem !important;
+  width: 38px !important;
+  height: 38px !important;
+  border-color: rgba(19, 9, 8, 0.12);
+  background: #fff;
+}
+
+.expandedStoryContained .closeStory svg {
+  width: 16px !important;
+  height: 16px !important;
+}
+
+.expandedStoryContained .expandedMeta {
+  margin-bottom: 1rem !important;
+  font-size: 0.75rem !important;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--color-accent-primary, #BA3232) !important;
+}
+
+.expandedStoryContained .expandedCopy h2 {
+  margin: 0 0 1rem !important;
+  font-size: clamp(1.35rem, 1rem + 0.9vw, 1.85rem) !important;
+  font-weight: 400 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.01em !important;
+  color: #111 !important;
+}
+
+.expandedStoryContained .expandedCopy p {
+  margin-bottom: 1.25rem !important;
+  font-size: var(--text-body) !important;
+  line-height: var(--leading-body) !important;
+  color: #555 !important;
+}
+
+.expandedStoryContained .expandedTags {
+  margin-bottom: 1.5rem !important;
+  gap: 0.45rem !important;
+}
+
+.expandedStoryContained .expandedTags span {
+  min-height: 0 !important;
+  padding: 0.3rem 0.75rem !important;
+  border: 1px solid #d8d8d8 !important;
+  background: transparent !important;
+  color: #3a3a3a !important;
+  font-size: 0.75rem !important;
+  font-weight: 500 !important;
+}
+
+.expandedStoryContained .expandedDetails {
+  margin-bottom: 1.75rem !important;
+  padding-top: 1.25rem !important;
+  border-top: 1px solid rgba(19, 9, 8, 0.1) !important;
+}
+
+.expandedStoryContained .expandedDetails h3 {
+  margin-bottom: 0.75rem !important;
+  font-family: var(--font-primary);
+  font-size: 1.05rem !important;
+  font-weight: 500 !important;
+  color: #111;
+}
+
+.expandedStoryContained .expandedDetails > p {
+  display: none;
+}
+
+.expandedStoryContained .expandedDetails ul {
+  gap: 0.55rem !important;
+  padding-left: 0 !important;
+  list-style: none;
+}
+
+.expandedStoryContained .expandedDetails li {
+  position: relative;
+  padding-left: 1.1rem !important;
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+  color: #555;
+}
+
+.expandedStoryContained .expandedDetails li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-accent-primary, #BA3232);
+}
+
+.expandedStoryContained .expandedReadMore {
+  min-height: 0 !important;
+  padding: 0.85rem 1.6rem !important;
+  background: var(--color-accent-primary, #BA3232);
+  color: #fff !important;
+  font-size: 0.8rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.expandedStoryContained .expandedReadMore:hover,
+.expandedStoryContained .expandedReadMore:focus-visible {
+  background: #9d2626;
+  border-color: #9d2626;
+}
+
+/* Home panel shows the essentials only, so it fits without scrolling */
+.expandedStoryContained .expandedDetails {
+  display: none !important;
+}
+.expandedStoryContained .expandedScroll {
+  padding: clamp(1.5rem, 2.5vw, 2.25rem) clamp(1.75rem, 3vw, 2.75rem) !important;
+}
+
+.expandedStoryContained .expandedCopy > p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+.expandedStoryContained .expandedMeta {
+  margin-bottom: 0.75rem !important;
+}
+.expandedStoryContained .expandedCopy h2 {
+  font-size: clamp(1.3rem, 1rem + 0.7vw, 1.65rem) !important;
+}
+
+/* Slightly taller home blog cards so the opened story always fits */
+@media (min-width: 769px) {
+  .editorialCardButton {
+    min-height: clamp(420px, 32vw, 480px) !important;
+  }
+}

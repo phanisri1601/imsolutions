@@ -204,10 +204,10 @@ export default function EditorialBlogGallery({ posts, contained = false }: Props
               className={`${styles.editorialCard} ${index === 1 ? styles.editorialCardRed : ""}`}
               animate={{
                 opacity: shouldExit ? 0 : 1,
-                x: shouldExit ? `${direction * 34}%` : "0%",
-                filter: shouldExit ? "blur(8px)" : "blur(0px)",
+                x: shouldExit ? `${direction * (contained ? 12 : 34)}%` : "0%",
+                filter: shouldExit ? `blur(${contained ? 4 : 8}px)` : "blur(0px)",
               }}
-              transition={{ duration: 0.9, ease }}
+              transition={{ duration: contained ? 0.55 : 0.9, ease }}
             >
               <button
                 className={styles.editorialCardButton}
@@ -279,10 +279,10 @@ export default function EditorialBlogGallery({ posts, contained = false }: Props
 
             <motion.aside
               className={styles.expandedPanel}
-              initial={{ x: "100%", clipPath: "inset(0 0 0 100%)" }}
-              animate={{ x: "0%", clipPath: "inset(0 0 0 0%)" }}
-              exit={{ x: "100%", clipPath: "inset(0 0 0 100%)" }}
-              transition={{ duration: 0.8, delay: 0.12, ease }}
+              initial={contained ? { opacity: 0, x: 32 } : { x: "100%", clipPath: "inset(0 0 0 100%)" }}
+              animate={contained ? { opacity: 1, x: 0 } : { x: "0%", clipPath: "inset(0 0 0 0%)" }}
+              exit={contained ? { opacity: 0, x: 24 } : { x: "100%", clipPath: "inset(0 0 0 100%)" }}
+              transition={{ duration: contained ? 0.55 : 0.8, delay: contained ? 0.18 : 0.12, ease }}
             >
               <button
                 type="button"
@@ -293,6 +293,7 @@ export default function EditorialBlogGallery({ posts, contained = false }: Props
                 <FiX aria-hidden="true" />
               </button>
 
+              {!contained && (
               <motion.span
                 className={styles.expandedLetter}
                 initial={{ opacity: 0, scale: 0.86 }}
@@ -303,15 +304,16 @@ export default function EditorialBlogGallery({ posts, contained = false }: Props
               >
                 {selectedPost.title.charAt(0)}
               </motion.span>
+              )}
 
               <div className={styles.expandedScroll} ref={scrollWrapperRef}>
                 <motion.div
                   className={styles.expandedCopy}
                   ref={scrollContentRef}
-                  initial={{ opacity: 0, y: 34 }}
+                  initial={{ opacity: 0, y: contained ? 14 : 34 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 22 }}
-                  transition={{ duration: 0.65, delay: 0.28, ease }}
+                  exit={{ opacity: 0, y: contained ? 8 : 22 }}
+                  transition={{ duration: contained ? 0.5 : 0.65, delay: contained ? 0.3 : 0.28, ease }}
                 >
                   <div className={styles.expandedMeta}>
                     <span>{selectedPost.date}</span>
@@ -353,7 +355,7 @@ export default function EditorialBlogGallery({ posts, contained = false }: Props
                     <FiArrowUpRight aria-hidden="true" />
                   </Link>
 
-                  {scrollContainerEl ? (
+                  {scrollContainerEl && !contained ? (
                     <motion.div className={styles.revealStack} variants={revealContainer} initial="hidden" animate="visible">
                       {supportingPosts.map((post, index) => {
                         const fallback = post.animatedImages?.[0]?.src ?? post.image;

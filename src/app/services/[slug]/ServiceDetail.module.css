@@ -1689,3 +1689,63 @@
 .footerCtaTitle .highlightRed {
   font-size: inherit !important;
 }
+
+/* Banner text: shared heading + paragraph style */
+.heroTitle {
+  font-family: var(--font-primary) !important;
+  font-size: var(--heading-hero-size) !important;
+  font-weight: 400 !important;
+  line-height: var(--heading-hero-leading) !important;
+  letter-spacing: -0.02em !important;
+}
+.heroSubtitle {
+  font-size: var(--text-lead) !important;
+  font-weight: 400 !important;
+  line-height: var(--leading-lead) !important;
+  color: #5a5550 !important;
+}
+.heroEyebrow {
+  display: block;
+  margin-bottom: 1rem;
+  font-size: var(--label-size);
+  font-weight: var(--label-weight);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--color-accent-primary, #BA3232);
+}
+
+/* Relevant Services: frame follows each image's own shape so nothing is cropped */
+.rsMedia {
+  aspect-ratio: auto !important;
+}
+
+.rsImage {
+  display: block;
+  height: auto !important;
+}
+
+/* ── Phones: content sits on the site margin ── */
+@media (max-width: 768px) {
+  .serviceContentSection,
+  .industriesSection,
+  .whyChooseSection,
+  .introSection,
+  .relatedBlogsSection {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  :global(.site-flow) > .footerCtaSection:not([data-bleed]) {
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: var(--site-gutter) !important;
+    padding-right: var(--site-gutter) !important;
+    box-sizing: border-box;
+  }
+
+  .heroContent {
+    padding-left: var(--site-gutter) !important;
+    padding-right: var(--site-gutter) !important;
+  }
+}

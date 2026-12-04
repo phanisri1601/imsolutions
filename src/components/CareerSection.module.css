@@ -303,3 +303,21 @@
     padding-right: var(--site-gutter) !important;
   }
 }
+
+/* Parallax photo: taller than the frame so it can drift without showing edges */
+.imageWrap {
+  overflow: hidden;
+}
+
+.imageParallax {
+  top: -9% !important;
+  height: 118% !important;
+  inset: auto 0 auto 0;
+  will-change: transform;
+}
+
+@media (max-width: 768px) {
+  .imageParallax {
+    position: absolute;
+  }
+}

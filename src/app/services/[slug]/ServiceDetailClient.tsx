@@ -1885,6 +1885,7 @@ export default function ServiceDetailClient({
           className={styles.heroBannerBg}
         />
         <div className={styles.heroContent}>
+          <span className={styles.heroEyebrow}>Our Services</span>
           <h1 className={styles.heroTitle}>{service.title}</h1>
           <p className={styles.heroSubtitle}>One Partner. Every Possibility.</p>
           <hr className={styles.heroDivider} />

@@ -1,123 +1,144 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { FiArrowLeft, FiArrowRight } from 'react-icons/fi';
-import GSAPScrollReveal from './GSAPScrollReveal';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import TextReveal from './TextReveal';
-import styles from './Services.module.css';
+import styles from './FeatureRail.module.css';
 import { serviceUrlMap } from '../data/services';
 import { serviceData } from '../data/servicesData';
 
+const SERVICES = [
+    {
+        name: 'Branding Re-Branding',
+        image: '/offline images/Branding Re-Branding.png',
+        description: serviceData['branding-rebranding'].description,
+    },
+    {
+        name: 'Event Management',
+        image: '/offline images/Event Management.png',
+        description: serviceData['event-management'].description,
+    },
+    {
+        name: 'Hoarding Services',
+        image: '/offline images/Hoarding Services.png',
+        description: serviceData['hoarding-services'].description,
+    },
+    {
+        name: 'Advertising in Airports',
+        image: '/offline images/Advertising in Airports.png',
+        description: serviceData['airport-advertising'].description,
+    },
+    {
+        name: 'Bus Branding',
+        image: '/offline images/Bus Branding.png',
+        description: serviceData['bus-branding'].description,
+    },
+    {
+        name: 'Advertisements In Tech Parks',
+        image: '/offline images/Advertisements In Tech Parks.png',
+        description: serviceData['tech-park-ads'].description,
+    },
+];
+
+const pad = (n: number) => String(n).padStart(2, '0');
+const getServiceUrl = (service: string) => serviceUrlMap[service] || '/services';
+
+// useLayoutEffect on the client, useEffect on the server (avoids the SSR warning)
+const useIsoLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
+
+/**
+ * Featured Services — pinned horizontal rail:
+ * while the section is pinned, scrolling down slides the row of cards to the left,
+ * and a thin line along the bottom fills with progress. Phones get a swipeable row.
+ */
 export default function FeatureServices() {
-    const [page, setPage] = useState(0);
+    const prefersReducedMotion = useReducedMotion();
+    const railRef = useRef<HTMLElement | null>(null);
+    const viewportRef = useRef<HTMLDivElement | null>(null);
+    const trackRef = useRef<HTMLUListElement | null>(null);
+    const [distance, setDistance] = useState(0);
+    const [isPinned, setIsPinned] = useState(true);
 
-    const serviceSets = [[
-        {
-            name: 'Branding Re-Branding',
-            image: '/offline images/Branding Re-Branding.png',
-            description: serviceData['branding-rebranding'].description
-        },
-        {
-            name: 'Event Management',
-            image: '/offline images/Event Management.png',
-            description: serviceData['event-management'].description
-        },
-        {
-            name: 'Hoarding Services',
-            image: '/offline images/Hoarding Services.png',
-            description: serviceData['hoarding-services'].description
-        }
-    ], [
-        {
-            name: 'Advertising in Airports',
-            image: '/offline images/Advertising in Airports.png',
-            description: serviceData['airport-advertising'].description
-        },
-        {
-            name: 'Bus Branding',
-            image: '/offline images/Bus Branding.png',
-            description: serviceData['bus-branding'].description
-        },
-        {
-            name: 'Advertisements In Tech Parks',
-            image: '/offline images/Advertisements In Tech Parks.png',
-            description: serviceData['tech-park-ads'].description
-        }
-    ]];
+    // How far the row needs to travel, and whether to use the pinned version at all
+    useIsoLayoutEffect(() => {
+        const measure = () => {
+            const pinned = window.innerWidth > 900 && !prefersReducedMotion;
+            setIsPinned(pinned);
+            if (trackRef.current && viewportRef.current) {
+                setDistance(Math.max(0, trackRef.current.scrollWidth - viewportRef.current.clientWidth));
+            }
+        };
+        measure();
+        window.addEventListener('resize', measure);
+        return () => window.removeEventListener('resize', measure);
+    }, [prefersReducedMotion]);
 
-    const featuredServices = serviceSets[page];
-    const goTo = (next: number) => setPage((next + serviceSets.length) % serviceSets.length);
-
-    const getServiceUrl = (service: string) => {
-        return serviceUrlMap[service] || '/services';
-    };
+    const { scrollYProgress } = useScroll({ target: railRef, offset: ['start start', 'end end'] });
+    const x = useTransform(scrollYProgress, [0, 1], [0, -distance]);
+    const progress = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
     return (
-        <GSAPScrollReveal className={`${styles.services} ${styles.featuredServices}`} id="featured-services">
-            <div className="container">
-                <div className={styles.featuredHeader}>
-                    <TextReveal as="h2" animateType="heading" className="section-title">
-                        FEATURED SERVICES
-                    </TextReveal>
-                    <TextReveal as="p" animateType="paragraph" className={styles.subtitle}>
-                        Specialized offline and experiential marketing solutions
-                    </TextReveal>
-                    <div className={styles.featuredNav}>
-                        <button
-                            type="button"
-                            className={styles.featuredNavBtn}
-                            onClick={() => goTo(page - 1)}
-                            aria-label="Previous featured services"
-                        >
-                            <FiArrowLeft />
-                        </button>
-                        <span className={styles.featuredNavCount} aria-live="polite">
-                            {page + 1} / {serviceSets.length}
-                        </span>
-                        <button
-                            type="button"
-                            className={styles.featuredNavBtn}
-                            onClick={() => goTo(page + 1)}
-                            aria-label="Next featured services"
-                        >
-                            <FiArrowRight />
-                        </button>
+        <section
+            ref={railRef}
+            data-bleed
+            id="featured-services"
+            className={`${styles.rail} ${isPinned ? styles.railPinned : ''}`}
+            style={{ ['--n' as string]: SERVICES.length }}
+        >
+            <div className={styles.stick}>
+                <div className={styles.head}>
+                    <div>
+                        <span className={styles.eyebrow}>What we do</span>
+                        <TextReveal as="h2" animateType="heading" className={styles.title}>
+                            Featured Services
+                        </TextReveal>
+                        <TextReveal as="p" animateType="paragraph" className={styles.subtitle}>
+                            Specialized offline and experiential marketing solutions
+                        </TextReveal>
                     </div>
+                    <Link href="/services/offline" className={styles.all}>
+                        All services <span className={styles.arrow} aria-hidden="true">→</span>
+                    </Link>
                 </div>
 
-                <AnimatePresence mode="wait" initial={false}>
-                <motion.div
-                    key={page}
-                    className={styles.servicesImageGrid}
-                    initial={{ opacity: 0, x: 60 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -60 }}
-                    transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                >
-                    {featuredServices.map((service, index) => (
-                        <Link
-                            key={service.name}
-                            href={getServiceUrl(service.name)}
-                            className={`${styles.serviceImageTile} ${index === 0 ? styles.serviceImageTileLead : ''}`}
-                            style={{ backgroundImage: `url("${service.image}")` }}
-                        >
-                            <span className={styles.serviceImageIndex} aria-hidden="true">
-                                0{index + 1}
-                            </span>
-                            <span className={styles.serviceImageContent}>
-                                <span className={styles.serviceImageLabel}>{service.name}</span>
-                                <span className={styles.serviceImageDescription}>{service.description}</span>
-                                <span className={styles.serviceImageAction} aria-hidden="true">
-                                    Explore service <span>↗</span>
-                                </span>
-                            </span>
-                        </Link>
-                    ))}
-                </motion.div>
-                </AnimatePresence>
+                <div className={styles.viewport} ref={viewportRef}>
+                    <motion.ul
+                        ref={trackRef}
+                        className={styles.track}
+                        style={isPinned ? { x } : undefined}
+                    >
+                        {SERVICES.map((service, index) => (
+                            <li key={service.name} className={styles.cell}>
+                                <Link href={getServiceUrl(service.name)} className={styles.card}>
+                                    <figure className={styles.fig}>
+                                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                                        <img
+                                            src={encodeURI(service.image)}
+                                            alt={service.name}
+                                            loading={index < 2 ? 'eager' : 'lazy'}
+                                            draggable={false}
+                                        />
+                                    </figure>
+                                    <div className={styles.cap}>
+                                        <span className={styles.idx}>
+                                            {pad(index + 1)} / {pad(SERVICES.length)}
+                                        </span>
+                                        <span className={styles.cardTitle}>{service.name}</span>
+                                        <span className={styles.cardDesc}>{service.description}</span>
+                                    </div>
+                                </Link>
+                            </li>
+                        ))}
+                    </motion.ul>
+                </div>
+
+                {isPinned && (
+                    <div className={styles.progress} aria-hidden="true">
+                        <motion.i style={{ scaleX: progress }} />
+                    </div>
+                )}
             </div>
-        </GSAPScrollReveal>
+        </section>
     );
 }

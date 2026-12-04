@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { FiArrowRight } from "react-icons/fi";
 import styles from "./CareerSection.module.css";
 
@@ -13,18 +14,28 @@ const stagger = {
 };
 
 const fadeUp = {
-    hidden: { opacity: 0, y: 24 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } },
+    hidden: { opacity: 0, y: 40 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.9, ease: EASE } },
 };
 
 export default function CareerSection() {
     const prefersReducedMotion = useReducedMotion();
     const viewport = { once: true, amount: 0.3 as const };
 
+    // Parallax: the photo is taller than its frame and drifts at ~0.8x the scroll speed
+    const sectionRef = useRef<HTMLElement | null>(null);
+    const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start end", "end start"] });
+    const imageY = useTransform(scrollYProgress, [0, 1], ["-7.5%", "7.5%"]);
+
     return (
-        <section data-bleed className={styles.section}>
+        <section ref={sectionRef} data-bleed className={styles.section}>
             <div className={styles.imageWrap}>
-                <img src="/career-Home.png" alt="Life at IM Solutions" className={styles.image} />
+                <motion.img
+                    src="/career-Home.png"
+                    alt="Life at IM Solutions"
+                    className={`${styles.image} ${styles.imageParallax}`}
+                    style={prefersReducedMotion ? undefined : { y: imageY }}
+                />
             </div>
 
             <motion.div
