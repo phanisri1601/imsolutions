@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import type React from "react";
 import styles from "./WhyIMSolutions.module.css";
 
 const FOCUS_ITEMS = [
@@ -26,19 +27,14 @@ export default function WhyIMSolutions() {
     return (
         <section className={styles.section}>
             <div className={styles.container}>
-                <motion.div
-                    className={styles.visual}
-                    initial={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.96 }}
-                    whileInView={prefersReducedMotion ? undefined : { opacity: 1, scale: 1 }}
-                    viewport={viewport}
-                    transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-                >
+                <div className={styles.visual} data-reveal="image">
                     <img
                         src="/image%20snew/11.jpeg"
                         alt="IM Solutions team reviewing brand growth strategy"
                         className={styles.image}
+                        data-parallax="0.08"
                     />
-                </motion.div>
+                </div>
 
                 <motion.div
                     className={styles.content}
@@ -47,11 +43,11 @@ export default function WhyIMSolutions() {
                     viewport={viewport}
                     variants={stagger}
                 >
-                    <motion.span variants={fadeUp} className={styles.label}>
+                    <motion.span variants={fadeUp} className="ims-eyebrow">
                         Why IM Solutions
                     </motion.span>
 
-                    <motion.h2 variants={fadeUp} className={styles.heading}>
+                    <motion.h2 variants={fadeUp} className={`ims-heading ${styles.heading}`}>
                         Designed For Businesses That Think Long Term.
                     </motion.h2>
 
@@ -65,9 +61,9 @@ export default function WhyIMSolutions() {
                         remains unchanged:
                     </motion.p>
 
-                    <motion.ul variants={fadeUp} className={styles.focusList}>
-                        {FOCUS_ITEMS.map((item) => (
-                            <li key={item} className={styles.focusItem}>
+                    <motion.ul variants={fadeUp} className={styles.focusList} data-reveal="stagger">
+                        {FOCUS_ITEMS.map((item, i) => (
+                            <li key={item} className={styles.focusItem} style={{ "--i": i + 2 } as React.CSSProperties}>
                                 {item}
                             </li>
                         ))}

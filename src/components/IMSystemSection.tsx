@@ -170,7 +170,8 @@ export default function IMSystemSection() {
                     viewport={viewport}
                     variants={headerStagger}
                 >
-                    <motion.h2 variants={fadeUp} className={styles.heading}>
+                    <motion.span variants={fadeUp} className="ims-eyebrow">Our Process</motion.span>
+                    <motion.h2 variants={fadeUp} className={`ims-heading ${styles.heading}`}>
                         {SYSTEM.heading.map((line) => (
                             <span key={line} className={styles.headingLine}>{line}</span>
                         ))}

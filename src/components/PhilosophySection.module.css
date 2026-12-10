@@ -1,12 +1,12 @@
 .staticSection {
-    padding: clamp(2.75rem, 5vw, 4rem) 0 3rem;
+    padding: var(--section-space) 0;
     background: #F8F4F0;
 }
 
 .container {
-    max-width: 1180px;
+    width: var(--container-w);
     margin: 0 auto;
-    padding: 0 var(--spacing-lg);
+    padding: 0;
     display: grid;
     grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
     gap: clamp(2.5rem, 6vw, 5rem);
@@ -29,11 +29,6 @@
 }
 
 .heading {
-    font-family: var(--font-primary);
-    font-size: clamp(1.9rem, 3.1vw, 2.65rem);
-    font-weight: 400;
-    line-height: 1.22;
-    color: var(--color-text-primary);
     margin: 0 0 1.75rem;
     max-width: 430px;
     text-wrap: balance;
@@ -97,14 +92,14 @@
 
 @media (max-width: 900px) {
     .container {
-        padding: 0 var(--spacing-md);
+        padding: 0;
         gap: 2rem;
     }
 }
 
 @media (max-width: 768px) {
     .staticSection {
-        padding: 2.75rem 0 1.5rem;
+        padding: var(--section-space) 0;
     }
 
     .container {
@@ -124,8 +119,6 @@
     }
 
     .heading {
-        font-size: clamp(1.55rem, 5.8vw, 2rem);
-        line-height: 1.3;
         max-width: 400px;
         margin: 0 auto 1.25rem;
     }
@@ -155,4 +148,39 @@
         text-justify: inter-word;
         hyphens: manual;
     }
+}
+
+/* each statement's divider draws left → right, one after another */
+.statement {
+    position: relative;
+}
+:global(.motion-ready) .statements {
+    border-top-color: transparent;
+}
+:global(.motion-ready) .statement {
+    border-bottom-color: transparent !important;
+}
+:global(.motion-ready) .statement::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 1px;
+    background: #d9cfc6;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+:global(.motion-ready) .statements:global(.in-view) .statement::after {
+    transform: scaleX(1);
+}
+:global(.motion-ready) .statements:global(.in-view) .statement:nth-child(2)::after { transition-delay: 0.15s; }
+:global(.motion-ready) .statements:global(.in-view) .statement:nth-child(3)::after { transition-delay: 0.3s; }
+.statement .number {
+    transition: color 0.3s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.statement:hover .number {
+    color: var(--color-accent-primary);
+    transform: translateX(4px);
 }

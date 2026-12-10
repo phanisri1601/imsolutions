@@ -159,7 +159,7 @@ export default function Hero() {
           animate="visible"
           variants={fadeUp(0.7)}
         >
-          <Link href="/contact" className={styles.heroCtaBtn} aria-label="Book a strategy call">
+          <Link href="/contact" className={styles.heroCtaBtn} aria-label="Book a strategy call" data-magnetic="">
             <span className={styles.heroCtaCircle}>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                 <line x1="5" y1="12" x2="19" y2="12" />

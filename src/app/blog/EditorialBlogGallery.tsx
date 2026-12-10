@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useScroll, useSpring, useTransform } from "framer-motion";
+import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import Lenis from "lenis";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -117,6 +117,10 @@ export default function EditorialBlogGallery({ posts, contained = false }: Props
   const scrollContentRef = useRef<HTMLDivElement | null>(null);
   const [isMobile, setIsMobile] = useState(false);
   const router = useRouter();
+  const cardsRef = useRef<HTMLDivElement | null>(null);
+  const cardsInView = useInView(cardsRef, { once: true, amount: 0.2 });
+  const reduceMotion = useReducedMotion();
+  const cardsVisible = cardsInView || !!reduceMotion;
 
   useEffect(() => {
     const mobileQuery = window.matchMedia("(max-width: 768px)");
@@ -193,11 +197,16 @@ export default function EditorialBlogGallery({ posts, contained = false }: Props
   return (
     <section className={styles.editorialGallery} aria-label="Featured blog stories">
       <div className={styles.editorialMasthead}>
-        <span>IM Solutions</span>
-        <strong>Blog</strong>
+        <div>
+          <span className="ims-eyebrow">Insights</span>
+          <h2 className="ims-heading">Ideas shaping marketing right now.</h2>
+        </div>
+        <Link href="/blog" className={styles.editorialAllLink}>
+          All articles <span aria-hidden="true">→</span>
+        </Link>
       </div>
 
-      <div className={styles.cardsWrapper}>
+      <div className={styles.cardsWrapper} ref={cardsRef}>
       <motion.div className={styles.editorialCards} layout>
         {posts.map((post, index) => {
           const isSelected = selectedPost?.slug === post.slug;
@@ -210,11 +219,13 @@ export default function EditorialBlogGallery({ posts, contained = false }: Props
               layout
               className={`${styles.editorialCard} ${index === 1 ? styles.editorialCardRed : ""}`}
               animate={{
-                opacity: shouldExit ? 0 : 1,
+                opacity: shouldExit || !cardsVisible ? 0 : 1,
+                y: cardsVisible ? 0 : 60,
                 x: shouldExit ? `${direction * 34}%` : "0%",
                 filter: shouldExit ? "blur(8px)" : "blur(0px)",
               }}
-              transition={{ duration: 0.9, ease }}
+              initial={reduceMotion ? false : { opacity: 0, y: 60 }}
+              transition={{ duration: 0.9, ease, delay: selectedPost || !cardsInView ? 0 : index * 0.12 }}
             >
               <button
                 className={styles.editorialCardButton}

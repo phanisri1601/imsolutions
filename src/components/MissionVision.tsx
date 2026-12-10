@@ -1,84 +1,53 @@
-"use client";
-
-import { motion } from "framer-motion";
-import ScrollReveal from "./ScrollReveal";
+import { Reveal, RevealGroup, RevealItem } from "./Reveal";
 import styles from "./MissionVision.module.css";
 
-const missionContent = {
-    title: "Our Mission",
-    description: "To awaken the extraordinary within every brand.",
-    additionalText: "Turning vision into influence, and ambition into enduring value."
-};
-
-const visionContent = {
-    title: "Our Vision",
-    description: "To create a world inspired by brands with purpose.",
-    additionalText: "To shape ideas that transcend time, industries, and generations."
-};
+const ITEMS = [
+    {
+        label: "Our Mission",
+        statement: "To awaken the extraordinary within every brand.",
+        detail: "Turning vision into influence, and ambition into enduring value.",
+        image: "/image%20snew/6.jpeg",
+        alt: "IM Solutions team walking through a sunlit office",
+    },
+    {
+        label: "Our Vision",
+        statement: "To create a world inspired by brands with purpose.",
+        detail: "To shape ideas that transcend time, industries, and generations.",
+        image: "/image%20snew/9.jpeg",
+        alt: "Architectural blueprint with a pen and notebook on a desk",
+    },
+];
 
 export default function MissionVision() {
     return (
-        <section className={styles.missionVisionSection}>
+        <section className={styles.missionVisionSection} aria-labelledby="mission-vision-heading">
             <div className={styles.container}>
-                {/* Mission Section - Text left, Image right */}
-                <div className={styles.section}>
-                    <div className={styles.contentWrapper}>
-                        <ScrollReveal direction="right" delay={0.2}>
-                            <div className={styles.textContent}>
-                                <h2 className={styles.title}>{missionContent.title}</h2>
-                                <p className={styles.description}>{missionContent.description}</p>
-                                <p className={styles.additionalText}>{missionContent.additionalText}</p>
+                <Reveal className={styles.header}>
+                    <span className="ims-eyebrow">Mission &amp; Vision</span>
+                    <h2 id="mission-vision-heading" className="ims-heading">
+                        What we exist to do.
+                    </h2>
+                </Reveal>
+
+                <RevealGroup as="ul" className={styles.grid} stagger={0.15}>
+                    {ITEMS.map((item, index) => (
+                        <RevealItem as="li" key={item.label} className={styles.card}>
+                            <div className={styles.imageWrapper} data-reveal="image">
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img src={item.image} alt={item.alt} className={styles.image} loading="lazy" />
                             </div>
-                        </ScrollReveal>
-
-                        <ScrollReveal direction="left" delay={0.3}>
-                            <motion.div
-                                className={styles.imageWrapper}
-                                initial={{ opacity: 0, scale: 0.95 }}
-                                whileInView={{ opacity: 1, scale: 1 }}
-                                viewport={{ once: false, amount: 0.3 }}
-                                transition={{ duration: 0.6 }}
-                            >
-                                <img
-                                    src="/image%20snew/6.jpeg"
-                                    alt="Mission"
-                                    className={styles.image}
-                                />
-                            </motion.div>
-                        </ScrollReveal>
-                    </div>
-                </div>
-
-                {/* Vision Section - Image left, Text right */}
-                <div className={styles.section}>
-                    <div className={styles.contentWrapper}>
-                        <ScrollReveal direction="right" delay={0.4}>
-                            <motion.div
-                                className={styles.imageWrapper}
-                                initial={{ opacity: 0, scale: 0.95 }}
-                                whileInView={{ opacity: 1, scale: 1 }}
-                                viewport={{ once: false, amount: 0.3 }}
-                                transition={{ duration: 0.6 }}
-                            >
-                                <img
-                                    src="/image%20snew/9.jpeg"
-                                    alt="Vision"
-                                    className={styles.image}
-                                />
-                            </motion.div>
-                        </ScrollReveal>
-
-                        <ScrollReveal direction="left" delay={0.5}>
-                            <div className={styles.textContent}>
-                                <h2 className={styles.title}>{visionContent.title}</h2>
-                                <p className={styles.description}>{visionContent.description}</p>
-                                <p className={styles.additionalText}>{visionContent.additionalText}</p>
+                            <div className={styles.body}>
+                                <span className={styles.label}>
+                                    <span className={styles.index} aria-hidden="true">0{index + 1}</span>
+                                    {item.label}
+                                </span>
+                                <h3 className={styles.statement}>{item.statement}</h3>
+                                <p className={styles.detail}>{item.detail}</p>
                             </div>
-                        </ScrollReveal>
-                    </div>
-                </div>
+                        </RevealItem>
+                    ))}
+                </RevealGroup>
             </div>
         </section>
     );
 }
-

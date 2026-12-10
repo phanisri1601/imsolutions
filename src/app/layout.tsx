@@ -8,6 +8,7 @@ import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
 import SmoothScroll from "@/components/SmoothScroll";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import MotionEffects from "@/components/MotionEffects";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -79,6 +80,7 @@ export default function RootLayout({
           <Footer />
         </SmoothScroll>
         <WhatsAppButton />
+        <MotionEffects />
       </body>
     </html>
   );

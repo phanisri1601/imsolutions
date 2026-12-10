@@ -19,6 +19,8 @@ type FAQProps = {
     /** Skip scroll-reveal stagger (faster on blog posts) */
     animated?: boolean;
     includeSchema?: boolean;
+    /** Small label above the title; switches the title to the shared section heading style */
+    eyebrow?: string;
 };
 
 export default function FAQ({
@@ -27,6 +29,7 @@ export default function FAQ({
     variant = 'default',
     animated = true,
     includeSchema = false,
+    eyebrow,
 }: FAQProps) {
     const [openIndex, setOpenIndex] = useState<number | null>(0);
     const idPrefix = useId();
@@ -142,7 +145,9 @@ export default function FAQ({
         setOpenIndex(openIndex === index ? null : index);
     };
 
-    const sectionClass = variant === 'plain' ? `${styles.faq} ${styles.faqPlain}` : styles.faq;
+    const sectionClass = [styles.faq, variant === 'plain' ? styles.faqPlain : '', eyebrow ? styles.faqSpaced : '']
+        .filter(Boolean)
+        .join(' ');
 
     const faqItem = (faq: FAQItem, index: number) => (
         <div
@@ -180,12 +185,25 @@ export default function FAQ({
         </div>
     );
 
-    const titleBlock = animated ? (
-        <ScrollReveal delay={0.1}>
-            <h2 className="section-title">{title}</h2>
-        </ScrollReveal>
+    const headingEl = eyebrow ? (
+        <div className={styles.faqHead}>
+            <span className="ims-eyebrow">{eyebrow}</span>
+            <h2 className="ims-heading">{title}</h2>
+            <p className={`ims-lead ${styles.faqHeadText}`}>
+                Can&apos;t find what you need? Talk to the team directly.
+            </p>
+            <a href="/contact" className={styles.faqHeadLink}>
+                Book a strategy call →
+            </a>
+        </div>
     ) : (
         <h2 className="section-title">{title}</h2>
+    );
+
+    const titleBlock = animated ? (
+        <ScrollReveal delay={0.1}>{headingEl}</ScrollReveal>
+    ) : (
+        headingEl
     );
 
     return (

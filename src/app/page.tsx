@@ -111,7 +111,12 @@ export default function Home() {
       <WhyIMSolutions />
       <EditorialBlogGallery posts={featuredPosts} contained />
       <CareerSection />
-      <FAQ variant="plain" includeSchema />
+      <FAQ
+        variant="plain"
+        includeSchema
+        eyebrow="Advertising FAQs"
+        title="Questions brands ask before they start."
+      />
     </main>
   );
 }

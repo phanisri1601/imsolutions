@@ -603,7 +603,7 @@ export default function Header() {
           </nav>
 
           <div className={styles.headerActions}>
-            <Link href="/contact" className={styles.headerCta} onClick={() => setIsMenuOpen(false)}>
+            <Link href="/contact" className={`${styles.headerCta} ims-shine`} data-magnetic="" onClick={() => setIsMenuOpen(false)}>
               Book a Strategy Call
             </Link>
             {/* Voice chat functionality hidden */}

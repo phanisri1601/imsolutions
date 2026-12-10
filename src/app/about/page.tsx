@@ -52,21 +52,21 @@ export default function AboutPage() {
     <main>
       <AboutHero />
       <AboutSection
-        eyebrow="ABOUT"
-        title="IM SOLUTIONS"
-        subtitle="Every extraordinary brand begins with a belief."
+        eyebrow="About IM Solutions"
+        title="Every extraordinary brand begins with a belief."
+        subtitle="Integrated marketing & advertising · Bengaluru · Since 2013"
         imageSrc={aboutImage("aboutt.jpeg")}
         description={[
           "Founded in 2013, IM Solutions is an integrated marketing and advertising agency based in Bangalore, India. The company provides digital marketing, SEO, paid advertising, branding, creative strategy, AI advertising, and offline advertising solutions.",
           "A belief that it can inspire, influence, and leave an enduring mark.",
-         "At IM Solutions, we bring that belief to life through the perfect harmony of strategy, creativity, technology, and innovation. As a full-service branding, advertising, digital marketing, and technology agency, we help ambitious businesses become brands that people recognise, remember, and trust. Every identity we design, every website we develop, every story we tell, and every campaign we launch is guided by one purposeto create meaningful growth with measurable impact. Markets evolve, technologies change, and consumer expectations shift, which is why we continuously adapt our approach to help brands stay relevant, competitive, and built for long-term success.",
+         "At IM Solutions, we bring that belief to life through the perfect harmony of strategy, creativity, technology, and innovation. As a full-service branding, advertising, digital marketing, and technology agency, we help ambitious businesses become brands that people recognise, remember, and trust. Every identity we design, every website we develop, every story we tell, and every campaign we launch is guided by one purpose: to create meaningful growth with measurable impact. Markets evolve, technologies change, and consumer expectations shift, which is why we continuously adapt our approach to help brands stay relevant, competitive, and built for long-term success.",
           "But brands built with purpose never lose their relevance.",
-          "That is the future we buildevery single day.",
+          "That is the future we build, every single day.",
         ]}
       />
       <FeaturesCards />
       <MissionVision />
-      <FAQ title="ABOUT IM SOLUTIONS — FAQ's" items={aboutFaqs} variant="plain" />
+      <FAQ eyebrow="About IM Solutions — FAQs" title="Questions people ask about us." items={aboutFaqs} variant="plain" />
     </main>
   );
 }

@@ -4,15 +4,14 @@
    typography), red accent, image + copy side by side.
    ================================================================ */
 .section {
-    padding: var(--section-padding-y) 0;
-    padding-bottom: clamp(3.5rem, 6vw, 5rem);
+    padding: var(--section-space) 0;
     background: #F8F4F0;
 }
 
 .container {
-    max-width: 1180px;
+    width: var(--container-w);
     margin: 0 auto;
-    padding: 0 var(--spacing-lg);
+    padding: 0;
     display: grid;
     grid-template-columns: 0.95fr 1.05fr;
     gap: clamp(2.5rem, 6vw, 5rem);
@@ -56,11 +55,6 @@
 }
 
 .heading {
-    font-family: var(--font-primary);
-    font-size: clamp(1.9rem, 3.2vw, 2.6rem);
-    font-weight: 400;
-    line-height: 1.24;
-    color: var(--color-text-primary);
     margin: 0 0 1.25rem;
 }
 
@@ -120,7 +114,6 @@
 
 @media (max-width: 560px) {
     .heading {
-        font-size: clamp(1.6rem, 6vw, 2rem);
     }
 
     .paragraph,

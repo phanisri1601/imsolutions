@@ -5,8 +5,10 @@ import styles from "./WhatsAppButton.module.css";
 const WHATSAPP_NUMBER = "918880564488";
 const PREFILL = "Hi IM Solutions, I'd like to discuss a project.";
 
+export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(PREFILL)}`;
+
 export default function WhatsAppButton() {
-  const href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(PREFILL)}`;
+  const href = WHATSAPP_URL;
 
   return (
     <a

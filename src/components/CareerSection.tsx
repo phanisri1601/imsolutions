@@ -23,8 +23,8 @@ export default function CareerSection() {
 
     return (
         <section className={styles.section}>
-            <div className={styles.imageWrap}>
-                <img src="/career-Home.png" alt="Life at IM Solutions" className={styles.image} />
+            <div className={styles.imageWrap} data-reveal="image">
+                <img src="/career-Home.png" alt="Life at IM Solutions" className={styles.image} data-parallax="0.06" />
             </div>
 
             <motion.div
@@ -34,15 +34,11 @@ export default function CareerSection() {
                 viewport={viewport}
                 variants={stagger}
             >
-                <motion.span variants={fadeUp} className={styles.brand}>
-                    IM SOLUTIONS
+                <motion.span variants={fadeUp} className="ims-eyebrow">
+                    Careers at IM Solutions
                 </motion.span>
 
-                <motion.span variants={fadeUp} className={styles.eyebrow}>
-                    CAREERS AT IM SOLUTIONS
-                </motion.span>
-
-                <motion.h2 variants={fadeUp} className={styles.title}>
+                <motion.h2 variants={fadeUp} className={`ims-heading ${styles.title}`}>
                     Build your story.<br />
                     Shape what&apos;s next.
                 </motion.h2>
@@ -54,7 +50,7 @@ export default function CareerSection() {
                 </motion.p>
 
                 <motion.div variants={fadeUp} className={styles.actions}>
-                    <Link href="/careers" className={styles.primaryButton}>
+                    <Link href="/careers" className={`${styles.primaryButton} ims-shine`} data-magnetic="">
                         EXPLORE OPPORTUNITIES
                         <FiArrowRight aria-hidden="true" />
                     </Link>

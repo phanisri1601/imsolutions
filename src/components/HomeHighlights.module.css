@@ -1,12 +1,12 @@
 /* ── Metrics strip ── */
 .metrics {
   background: #F8F4F0;
-  padding: clamp(2rem, 4vw, 3rem) clamp(1rem, 4vw, 3.5rem);
+  padding: var(--section-space-sm) 0;
   border-bottom: 1px solid rgba(0, 0, 0, 0.06);
 }
 
 .metricsGrid {
-  max-width: 1280px;
+  width: var(--container-w);
   margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -63,14 +63,18 @@
 
 /* ── AI spotlight ── */
 .ai {
-  background: #111;
+  background: var(--page-bg);
   color: #f5f1ec;
-  padding: clamp(3.5rem, 7vw, 6rem) clamp(1rem, 4vw, 3.5rem);
+  padding: var(--section-space) 0;
 }
 
+/* dark rounded card inside the shared container, like the CTA and Careers blocks */
 .aiInner {
-  max-width: 1280px;
+  width: var(--container-w);
   margin: 0 auto;
+  padding: clamp(2.25rem, 5vw, 4rem) clamp(1.75rem, 5vw, 4rem);
+  border-radius: 28px;
+  background: #151212;
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
   gap: clamp(2rem, 5vw, 5rem);
@@ -78,28 +82,15 @@
 }
 
 .eyebrow {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
   color: #e4a6a6;
-  margin-bottom: 1rem;
 }
 
 .aiHeading {
-  font-family: var(--font-primary), Georgia, serif;
-  font-size: clamp(1.9rem, 3.4vw, 2.8rem);
-  font-weight: 400;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
   margin: 0 0 1rem;
   color: #fff;
 }
 
 .aiText {
-  font-size: 1rem;
-  line-height: 1.7;
   color: rgba(245, 241, 236, 0.75);
   margin: 0 0 1.5rem;
   max-width: 42ch;
@@ -173,58 +164,214 @@
 /* ── Strategy call band ── */
 .cta {
   background: #F8F4F0;
-  padding: clamp(2.5rem, 5vw, 4rem) clamp(1rem, 4vw, 3.5rem);
+  padding: var(--section-space) 0;
 }
 
 .ctaInner {
-  max-width: 1280px;
+  position: relative;
+  overflow: hidden;
+  width: var(--container-w);
   margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 2rem;
-  padding: clamp(1.75rem, 4vw, 2.75rem);
-  border-radius: 20px;
-  background: #fff;
-  border: 1px solid rgba(0, 0, 0, 0.06);
+  gap: 2.5rem;
+  padding: clamp(2.25rem, 5vw, 4rem) clamp(1.75rem, 5vw, 4rem);
+  border-radius: 28px;
+  background: #151212;
+  color: #f5f1ec;
+  isolation: isolate;
+}
+
+/* slow-drifting red glow behind the copy */
+.ctaGlow {
+  position: absolute;
+  z-index: -1;
+  width: 60%;
+  aspect-ratio: 1;
+  right: -10%;
+  top: -60%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(186, 50, 50, 0.55), rgba(186, 50, 50, 0) 65%);
+  filter: blur(10px);
+  animation: ctaDrift 14s ease-in-out infinite alternate;
+}
+
+@keyframes ctaDrift {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(-18%, 22%) scale(1.15); }
+}
+
+.ctaCopy {
+  max-width: 40rem;
+}
+
+.ctaEyebrow {
+  color: #e4a6a6;
 }
 
 .ctaHeading {
-  font-family: var(--font-primary), Georgia, serif;
-  font-size: clamp(1.4rem, 2.6vw, 2rem);
-  font-weight: 400;
-  margin: 0 0 0.4rem;
-  color: #111;
+  color: #fff;
+  margin-bottom: 0.75rem;
 }
 
 .ctaText {
   margin: 0;
-  color: #555;
+  color: rgba(245, 241, 236, 0.72);
+}
+
+.ctaActions {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.ctaButton,
+.ctaGhost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 1rem 1.7rem;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
 }
 
 .ctaButton {
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.95rem 1.6rem;
-  border-radius: 999px;
   background: #BA3232;
   color: #fff;
-  font-weight: 600;
-  text-decoration: none;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ctaButton span {
+  transition: transform 0.25s ease;
 }
 
 .ctaButton:hover,
 .ctaButton:focus-visible {
   transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(186, 50, 50, 0.3);
+  box-shadow: 0 12px 28px rgba(186, 50, 50, 0.45);
 }
 
-@media (max-width: 768px) {
+.ctaButton:hover span,
+.ctaButton:focus-visible span {
+  transform: translateX(4px);
+}
+
+.ctaGhost {
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.ctaGhost:hover,
+.ctaGhost:focus-visible {
+  border-color: #25d366;
+  background: rgba(37, 211, 102, 0.12);
+}
+
+@media (max-width: 860px) {
   .ctaInner {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .ctaActions {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ctaGlow {
+    animation: none;
+  }
+}
+
+/* ── Motion extras ── */
+
+/* metric: red rule draws under each number */
+.metric {
+  position: relative;
+  padding-bottom: 1rem;
+}
+.metric::after {
+  content: "";
+  position: absolute;
+  left: clamp(0.5rem, 2vw, 1.5rem);
+  bottom: 0;
+  width: 40px;
+  height: 2px;
+  background: #BA3232;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1) 0.3s;
+}
+.metric:first-child::after {
+  left: 0;
+}
+.metric:global(.in-view)::after {
+  transform: scaleX(1);
+}
+:global(html:not(.motion-ready)) .metric::after {
+  transform: none;
+}
+
+/* AI card: slow drifting orbs behind the content */
+.aiInner {
+  position: relative;
+  overflow: hidden;
+}
+.aiInner::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  width: 520px;
+  height: 520px;
+  left: -180px;
+  bottom: -260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(186, 50, 50, 0.35), transparent 65%);
+  animation: aiOrb 16s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes aiOrb {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(260px, -120px) scale(1.2); }
+  100% { transform: translate(560px, 40px) scale(0.9); }
+}
+
+/* AI cards: gradient border that lights up on hover */
+.aiCard {
+  position: relative;
+}
+.aiCard::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(228, 166, 166, 0.8), transparent 45%, transparent 60%, rgba(186, 50, 50, 0.7));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+.aiCard:hover::before {
+  opacity: 1;
+}
+.aiIndex {
+  transition: letter-spacing 0.4s ease, color 0.4s ease;
+}
+.aiCard:hover .aiIndex {
+  letter-spacing: 0.3em;
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aiInner::before {
+    animation: none;
   }
 }

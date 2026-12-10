@@ -234,3 +234,68 @@
 .faqPlain .faqItem {
     animation: none;
 }
+/* Section-style FAQ (homepage, about): heading left, questions right */
+.faq.faqSpaced {
+    padding: var(--section-space) 0;
+}
+
+.faqSpaced > :global(.container) {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.6fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
+}
+
+/* the heading block (or its reveal wrapper) stays in view beside the questions */
+.faqSpaced > :global(.container) > :first-child {
+    position: sticky;
+    top: calc(var(--header-height) + 2rem);
+}
+
+.faqHead {
+    text-align: left;
+}
+
+.faqHeadText {
+    margin: 1rem 0 1.5rem;
+}
+
+.faqHeadLink {
+    color: var(--color-accent-primary);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 2px;
+}
+
+.faqSpaced .faqContainer {
+    margin: 0;
+    max-width: none;
+    border-top: 1px solid #e4dbd2;
+}
+
+.faqSpaced .faqItem {
+    border-radius: 0;
+    border: none;
+    border-bottom: 1px solid #e4dbd2;
+    margin: 0;
+}
+
+.faqSpaced .faqQuestion {
+    padding: 1.35rem 0;
+}
+
+.faqSpaced.faqPlain .faqItem.open .faqAnswerInner {
+    padding: 0 3rem 1.5rem 0;
+}
+
+@media (max-width: 900px) {
+    .faqSpaced > :global(.container) {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .faqSpaced > :global(.container) > :first-child {
+        position: static;
+    }
+}

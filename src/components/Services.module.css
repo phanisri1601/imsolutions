@@ -285,8 +285,8 @@
 }
 
 .featuredServices {
-  padding: clamp(3.75rem, 6vw, 5.5rem) 0;
-  background-color: #f5f2ec;
+  padding: var(--section-space) 0;
+  background-color: #F8F4F0;
 }
 
 .servicesImageGrid {
@@ -302,7 +302,7 @@
   align-items: end;
   justify-content: space-between;
   gap: 2rem;
-  margin-bottom: 2.25rem;
+  margin-bottom: var(--section-head-gap);
   text-align: left;
 }
 
@@ -324,7 +324,7 @@
 }
 
 .featuredHeader .subtitle {
-  max-width: 34ch;
+  max-width: 42ch;
   margin: 0 0 0.2rem;
   text-align: left;
   font-size: clamp(1rem, 1.3vw, 1.15rem);
@@ -340,6 +340,7 @@
   overflow: hidden;
   isolation: isolate;
   border: 1px solid rgba(57, 43, 35, 0.16);
+  border-radius: 18px;
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
@@ -487,7 +488,7 @@
 
 @media (max-width: 768px) {
   .featuredServices {
-    padding: 3.5rem 0;
+    padding: var(--section-space) 0;
   }
 
   .servicesImageGrid {
@@ -530,8 +531,7 @@
 
 @media (max-width: 480px) {
   .featuredServices {
-    padding: 3rem 0;
-    padding-top: calc(var(--header-height) + 1rem);
+    padding: var(--section-space) 0;
   }
 
   .serviceImageTile,
@@ -563,4 +563,38 @@
   .serviceImageTile:focus-visible .serviceImageAction span {
     transform: none;
   }
+}
+.featuredAllLink {
+  display: inline-block;
+  margin-top: 0.5rem;
+  color: var(--color-accent-primary);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+
+.featuredHeader .ims-heading,
+.featuredHeader h2 {
+  max-width: 16ch;
+}
+
+/* Featured tiles: white sheen follows the pointer, arrow slides on hover */
+.tileSheen {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.2), transparent 55%);
+  transition: opacity 0.4s ease;
+}
+.serviceImageTile:hover .tileSheen {
+  opacity: 1;
+}
+.serviceImageAction span {
+  display: inline-block;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.serviceImageTile:hover .serviceImageAction span {
+  transform: translate(4px, -4px);
 }

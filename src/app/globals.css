@@ -28,6 +28,15 @@
   --spacing-xl: 3rem;
   --section-padding-y: clamp(2.25rem, 3.5vw, 3rem);
   --section-header-gap: clamp(1.5rem, 2.5vw, 2rem);
+  /* Homepage rhythm: every section uses the same top/bottom space */
+  --section-space: clamp(3.5rem, 6vw, 5rem);
+  --section-space-sm: clamp(2.25rem, 4vw, 3rem);
+  --section-head-gap: clamp(2rem, 4vw, 3rem);
+  --page-bg: #F8F4F0;
+  /* One content width for every section: same left/right edge down the page */
+  --container-max: 1200px;
+  --container-pad: clamp(1.25rem, 4vw, 3rem);
+  --container-w: min(100% - 2 * var(--container-pad), var(--container-max));
 
   /* Typography */
   --font-size-xs: 0.875rem;
@@ -167,22 +176,12 @@ a:hover {
 
 /* Container */
 .container {
-  max-width: 1200px;
+  width: var(--container-w);
   margin: 0 auto;
-  padding: 0 var(--spacing-md);
-}
-
-@media (max-width: 1024px) {
-  .container {
-    max-width: 100%;
-    padding: 0 2rem;
-  }
+  padding: 0;
 }
 
 @media (max-width: 768px) {
-  .container {
-    padding: 0 1rem;
-  }
 }
 
 @media (max-width: 768px) {
@@ -192,9 +191,6 @@ a:hover {
 }
 
 @media (max-width: 480px) {
-  .container {
-    padding: 0 0.75rem;
-  }
 }
 
 @media (max-width: 480px) {
@@ -414,10 +410,6 @@ textarea {
     --spacing-xl: 2.5rem;
   }
 
-  .container {
-    padding: 0 1rem;
-  }
-
   .grid-2,
   .grid-3,
   .grid-4 {
@@ -460,9 +452,6 @@ textarea {
 }
 
 @media (max-width: 640px) {
-  .container {
-    padding: 0 1rem;
-  }
 
   .grid-2,
   .grid-3,
@@ -489,10 +478,6 @@ textarea {
     --font-size-lg: 1.1rem;
     --spacing-lg: 2rem;
     --spacing-xl: 2rem;
-  }
-
-  .container {
-    padding: 0 0.75rem;
   }
 
   h1 {
@@ -605,4 +590,248 @@ textarea {
 
 .mt-lg {
   margin-top: var(--spacing-lg);
+}
+
+/* ── Shared section heading system (matches Philosophy / Why IM sections) ── */
+.ims-eyebrow {
+  display: inline-block;
+  margin-bottom: 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-accent-primary);
+}
+
+.ims-heading {
+  margin: 0;
+  font-size: clamp(1.9rem, 3.2vw, 2.65rem);
+  font-weight: 400;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+  color: var(--color-text-primary);
+  text-wrap: balance;
+}
+
+.ims-lead {
+  font-size: clamp(0.95rem, 1.1vw, 1.05rem);
+  line-height: 1.75;
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 768px) {
+  .ims-heading {
+    font-size: clamp(1.55rem, 5.8vw, 2rem);
+    line-height: 1.3;
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════
+   Motion layer (driven by components/MotionEffects.tsx)
+   Hidden states only apply once JS has added .motion-ready.
+   ════════════════════════════════════════════════════════════════ */
+:root {
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Headings rise out of a mask */
+.motion-ready .ims-heading {
+  clip-path: inset(0 0 100% 0);
+  transform: translateY(0.6em);
+  transition: clip-path 1.1s var(--ease-out-expo), transform 1.1s var(--ease-out-expo);
+}
+.motion-ready .ims-heading.in-view {
+  clip-path: inset(-0.2em 0 -0.25em 0);
+  transform: none;
+}
+
+/* Eyebrow: a red rule draws in, then the label slides after it */
+.ims-eyebrow {
+  position: relative;
+}
+.motion-ready .ims-eyebrow {
+  padding-left: 0;
+  opacity: 0;
+  transform: translateX(-12px);
+  transition: opacity 0.7s ease, transform 0.9s var(--ease-out-expo), padding-left 0.9s var(--ease-out-expo);
+}
+.motion-ready .ims-eyebrow::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 26px;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.9s var(--ease-out-expo) 0.1s;
+}
+.motion-ready .ims-eyebrow.in-view {
+  opacity: 1;
+  transform: none;
+  padding-left: 38px;
+}
+.motion-ready .ims-eyebrow.in-view::before {
+  transform: scaleX(1);
+}
+
+/* Lead paragraphs fade up slightly after the heading */
+.motion-ready .ims-lead {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.9s ease 0.2s, transform 1s var(--ease-out-expo) 0.2s;
+}
+.motion-ready .ims-lead.in-view {
+  opacity: 1;
+  transform: none;
+}
+
+/* Image curtain: wipes up while the photo settles from a zoom */
+.motion-ready [data-reveal="image"] {
+  clip-path: inset(100% 0 0 0 round 20px);
+  transition: clip-path 1.4s var(--ease-out-expo);
+}
+.motion-ready [data-reveal="image"] img {
+  transform: scale(1.25);
+  transition: transform 1.8s var(--ease-out-expo);
+}
+.motion-ready [data-reveal="image"].in-view {
+  clip-path: inset(0 0 0 0 round 20px);
+}
+.motion-ready [data-reveal="image"].in-view img {
+  transform: scale(1);
+}
+
+/* Generic stagger: children of [data-reveal="stagger"] rise one by one */
+/* (keyframes on `translate`, so children keep their own transform/transition for hover) */
+.motion-ready [data-reveal="stagger"] > * {
+  opacity: 0;
+  translate: 0 40px;
+}
+.motion-ready [data-reveal="stagger"].in-view > * {
+  animation: imsRise 1s var(--ease-out-expo) both;
+  animation-delay: calc(var(--i, 0) * 120ms);
+}
+@keyframes imsRise {
+  from { opacity: 0; translate: 0 40px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+/* Pointer spotlight for dark cards */
+[data-spotlight] {
+  position: relative;
+  isolation: isolate;
+}
+[data-spotlight]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(186, 50, 50, 0.28), transparent 60%);
+  transition: opacity 0.4s ease;
+}
+[data-spotlight]:hover::after {
+  opacity: 1;
+}
+[data-spotlight] > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Magnetic buttons ease back when released */
+[data-magnetic] {
+  transition: translate 0.45s var(--ease-out-expo), transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+}
+
+/* Shine sweep across primary buttons */
+.ims-shine {
+  position: relative;
+  overflow: hidden;
+}
+.ims-shine::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-20deg);
+  pointer-events: none;
+}
+.ims-shine:hover::before {
+  animation: imsShine 0.9s ease;
+}
+@keyframes imsShine {
+  to { left: 130%; }
+}
+
+/* Parallax targets are moved with `translate`, keep it smooth */
+[data-parallax] {
+  will-change: translate;
+  scale: 1.12; /* slight overscan so the moving image never shows an edge */
+}
+
+/* Scroll progress bar */
+.ims-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 2000;
+  background: var(--color-accent-primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+
+/* Cursor ring (desktop only) */
+.ims-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2001;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.ims-cursor::before {
+  content: "";
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border-radius: 50%;
+  border: 1px solid rgba(186, 50, 50, 0.6);
+  transition: transform 0.35s var(--ease-out-expo), background 0.3s ease, border-color 0.3s ease;
+}
+.ims-cursor.is-visible {
+  opacity: 1;
+}
+.ims-cursor.is-active::before {
+  transform: scale(1.7);
+  background: rgba(186, 50, 50, 0.1);
+  border-color: rgba(186, 50, 50, 0.35);
+}
+@media (hover: none), (pointer: coarse) {
+  .ims-cursor {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ims-scroll-progress,
+  .ims-cursor {
+    display: none;
+  }
+  [data-parallax] {
+    translate: none !important;
+  }
 }
