@@ -7,6 +7,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
 import SmoothScroll from "@/components/SmoothScroll";
+import GsapEffects from "@/components/GsapEffects";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -34,8 +35,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={inter.variable}>
-      <body className={inter.className}>
+    <html lang="en" className={inter.variable} suppressHydrationWarning>
+      <body className={inter.className} suppressHydrationWarning>
         <Script
           src="https://aichatbot-b8883.el.r.appspot.com/static/chatbot-widget.js"
           strategy="afterInteractive"
@@ -74,6 +75,7 @@ export default function RootLayout({
         </Suspense>
         <SmoothScroll>
           <Header />
+          <GsapEffects />
           {children}
           <Footer />
         </SmoothScroll>

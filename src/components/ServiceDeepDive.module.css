@@ -1,0 +1,1061 @@
+/* ================================================================
+   DIGITAL MARKETING SERVICE · extra detail sections
+   Sits inside the service page's .site-flow, so width comes from
+   the shared site margin.
+   ================================================================ */
+.wrap {
+  background: #F8F4F0;
+}
+
+.intro,
+.block {
+  padding: clamp(3rem, 6vw, 5rem) 0;
+}
+
+.block {
+  border-top: 1px solid #e6ddd3;
+}
+
+/* ── Shared type ── */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  font-size: var(--label-size);
+  font-weight: var(--label-weight);
+  letter-spacing: var(--label-tracking, 0.16em);
+  text-transform: uppercase;
+  color: var(--color-accent-primary);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+}
+
+.eyebrowLight {
+  color: #e0645f;
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--font-primary);
+  font-size: var(--heading-section-size);
+  font-weight: 400;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  color: #141414;
+  text-wrap: balance;
+}
+
+.heading em {
+  font-style: italic;
+  color: var(--color-accent-primary);
+}
+
+.headingLight {
+  color: #fff;
+}
+
+.headingLight em {
+  color: #e0645f;
+}
+
+.lead {
+  margin: 1.25rem 0 0;
+  max-width: 34rem;
+  font-size: var(--text-lead);
+  line-height: var(--leading-lead);
+  color: #5c5550;
+}
+
+.blockHead {
+  max-width: 720px;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+/* ── Intro ── */
+.introGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
+}
+
+.introCopy p {
+  margin: 0 0 1rem;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: #5c5550;
+}
+
+.channels {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.channels li {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid #ddd2c8;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 0.85rem;
+  color: #2b2724;
+  transition: border-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.channels li:hover {
+  border-color: var(--color-accent-primary);
+  color: var(--color-accent-primary);
+  transform: translateY(-2px);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+  border-top: 1px solid #e6ddd3;
+  border-bottom: 1px solid #e6ddd3;
+}
+
+.stat {
+  padding: 1.75rem 1.25rem;
+  border-left: 1px solid #e6ddd3;
+}
+
+.stat:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+
+.statValue {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-primary);
+  font-size: clamp(1.6rem, 1.1rem + 1.6vw, 2.5rem);
+  line-height: 1.1;
+  color: var(--color-accent-primary);
+}
+
+.statLabel {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: #5c5550;
+}
+
+/* ── Capability cards ── */
+.cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.5rem, 2.5vw, 2rem);
+  border: 1px solid #ebe3da;
+  border-radius: 20px;
+  background: #fff;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease, border-color 0.4s ease;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--color-accent-primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: transparent;
+  box-shadow: 0 24px 50px rgba(40, 25, 15, 0.1);
+}
+
+.card:hover::before {
+  transform: scaleX(1);
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.cardIcon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: rgba(186, 50, 50, 0.08);
+  font-size: 1.35rem;
+  color: var(--color-accent-primary);
+  transition: background 0.4s ease, color 0.4s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card:hover .cardIcon {
+  background: var(--color-accent-primary);
+  color: #fff;
+  transform: rotate(-8deg) scale(1.05);
+}
+
+.cardNum {
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  color: #b3a89f;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.cardTitle {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-primary);
+  font-size: clamp(1.2rem, 1rem + 0.6vw, 1.45rem);
+  font-weight: 400;
+  line-height: 1.25;
+  color: #141414;
+}
+
+.cardText {
+  margin: 0;
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+  color: #5c5550;
+}
+
+/* ── Process ── */
+.process {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+  counter-reset: none;
+}
+
+.step {
+  position: relative;
+  padding-top: 1.5rem;
+}
+
+/* connecting line between the step numbers */
+.step::before {
+  content: "";
+  position: absolute;
+  top: calc(1.5rem + 22px);
+  left: 56px;
+  right: calc(-1 * clamp(1rem, 2vw, 1.5rem));
+  height: 1px;
+  background: repeating-linear-gradient(90deg, #d4c7bb 0 6px, transparent 6px 12px);
+}
+
+.step:last-child::before {
+  display: none;
+}
+
+.stepNum {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 1.25rem;
+  border-radius: 50%;
+  background: #141414;
+  font-size: 0.95rem;
+  color: #fff;
+  transition: background 0.4s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.step:hover .stepNum {
+  background: var(--color-accent-primary);
+  transform: scale(1.12);
+}
+
+.stepTitle {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-primary);
+  font-size: clamp(1.15rem, 1rem + 0.5vw, 1.35rem);
+  font-weight: 400;
+  color: #141414;
+}
+
+.stepText {
+  margin: 0;
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+  color: #5c5550;
+}
+
+/* ── Why us (dark panel) ── */
+.why {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  margin: clamp(1rem, 3vw, 2rem) 0;
+  padding: clamp(2.5rem, 5vw, 4.5rem);
+  border-radius: clamp(18px, 2.5vw, 28px);
+  background: linear-gradient(160deg, #1b1714 0%, #121010 60%, #0d0b0a 100%);
+}
+
+.whyGlow {
+  position: absolute;
+  z-index: -1;
+  top: -40%;
+  left: -10%;
+  width: 55%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(186, 50, 50, 0.32) 0%, rgba(186, 50, 50, 0) 65%);
+  filter: blur(20px);
+  animation: dmGlow 14s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes dmGlow {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(25%, 30%) scale(1.15); }
+}
+
+.whyGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+}
+
+.whyText {
+  margin: 1.25rem 0 0;
+  max-width: 34rem;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: rgba(244, 239, 233, 0.72);
+}
+
+.advantages {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.advantages li {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 1.02rem;
+  color: #f4efe9;
+  transition: padding-left 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s ease;
+}
+
+.advantages li:first-child {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.advantages li:hover {
+  padding-left: 0.5rem;
+  color: #fff;
+}
+
+.advCheck {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--color-accent-primary);
+  font-size: 0.85rem;
+  color: #fff;
+}
+
+/* ── Measuring success ── */
+.measureGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+}
+
+.measureCols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.measureCard {
+  padding: 1.75rem;
+  border: 1px solid #ebe3da;
+  border-radius: 20px;
+  background: #fff;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease;
+}
+
+.measureCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 44px rgba(40, 25, 15, 0.1);
+}
+
+.measureIcon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 1rem;
+  border-radius: 12px;
+  background: #141414;
+  font-size: 1.1rem;
+  color: #fff;
+}
+
+.measureCard h3 {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-primary);
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: #141414;
+}
+
+.measureCard ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.measureCard li {
+  position: relative;
+  padding: 0.45rem 0 0.45rem 1.1rem;
+  border-bottom: 1px dashed #e6ddd3;
+  font-size: var(--text-small);
+  color: #5c5550;
+}
+
+.measureCard li:last-child {
+  border-bottom: 0;
+}
+
+.measureCard li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-accent-primary);
+  transform: translateY(-50%);
+}
+
+/* ── Choosing an agency ── */
+.chooseGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: stretch;
+}
+
+.checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.checklist li {
+  display: flex;
+  gap: 1rem;
+  padding: 1.5rem;
+  border: 1px solid #ebe3da;
+  border-radius: 18px;
+  background: #fff;
+  transition: border-color 0.4s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.checklist li:hover {
+  border-color: rgba(186, 50, 50, 0.4);
+  transform: translateY(-4px);
+}
+
+.checkNum {
+  flex: 0 0 auto;
+  font-family: var(--font-primary);
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--color-accent-primary);
+}
+
+.checklist h3 {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-primary);
+  font-size: 1.15rem;
+  font-weight: 400;
+  color: #141414;
+}
+
+.checklist p {
+  margin: 0;
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+  color: #5c5550;
+}
+
+.startup {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.75rem, 3vw, 2.5rem);
+  border-radius: 20px;
+  background: var(--color-accent-primary);
+  color: #fff;
+}
+
+.startupTag {
+  align-self: flex-start;
+  margin-bottom: 1.25rem;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.startup h3 {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-primary);
+  font-size: clamp(1.5rem, 1.1rem + 1vw, 2rem);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.startup p {
+  margin: 0 0 1.75rem;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.startupCta {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding: 0.9rem 1.5rem;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 0.88rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #141414;
+  text-decoration: none;
+  transition: background 0.3s ease, color 0.3s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.startupCta:hover {
+  background: #141414;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* ── Tablet ── */
+@media (max-width: 960px) {
+  .introGrid,
+  .whyGrid,
+  .measureGrid,
+  .chooseGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .process {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 2rem;
+  }
+
+  .step::before {
+    display: none;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stat:nth-child(3) {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .stat:nth-child(n + 3) {
+    border-top: 1px solid #e6ddd3;
+  }
+}
+
+/* ── Phone ── */
+@media (max-width: 600px) {
+  .cards,
+  .process,
+  .checklist,
+  .measureCols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .why {
+    padding: 2rem 1.25rem;
+  }
+
+  .stat {
+    padding: 1.25rem 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whyGlow {
+    animation: none;
+  }
+
+  .card,
+  .card::before,
+  .cardIcon,
+  .stepNum,
+  .advantages li,
+  .measureCard,
+  .checklist li,
+  .channels li,
+  .startupCta {
+    transition: none;
+  }
+}
+
+/* ================================================================
+   Images
+   Most of the service artwork has a printed title on its left side,
+   so crops sit to the right to show the illustration.
+   ================================================================ */
+.coverImg {
+  object-fit: cover;
+  object-position: 75% center;
+  transition: transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.introMedia,
+.measureMedia,
+.whyMedia,
+.processMedia {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #efe7dd;
+}
+
+.introMedia {
+  aspect-ratio: 16 / 10;
+  margin-top: 2rem;
+  box-shadow: 0 30px 60px rgba(60, 40, 20, 0.12);
+}
+
+.introMedia:hover .coverImg,
+.measureMedia:hover .coverImg,
+.whyMedia:hover .coverImg,
+.processMedia:hover .coverImg {
+  transform: scale(1.05);
+}
+
+/* image at the top of each service card */
+.cardMedia {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  margin: calc(-1 * clamp(1.5rem, 2.5vw, 2rem)) calc(-1 * clamp(1.5rem, 2.5vw, 2rem)) 1.5rem;
+  overflow: hidden;
+  background: #efe7dd;
+}
+
+.cardImg {
+  object-fit: cover;
+  object-position: 80% center;
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card:hover .cardImg {
+  transform: scale(1.08);
+}
+
+/* icon overlaps the bottom edge of the card image */
+.card .cardTop {
+  margin-top: -3.25rem;
+  position: relative;
+}
+
+.card .cardIcon {
+  background: #fff;
+  box-shadow: 0 10px 24px rgba(40, 25, 15, 0.12);
+}
+
+.card .cardNum {
+  align-self: flex-end;
+}
+
+/* wide photo above the four steps */
+.processMedia {
+  aspect-ratio: 21 / 7;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.processMedia .coverImg {
+  object-position: 60% center;
+}
+
+.whySide {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.whyMedia {
+  aspect-ratio: 16 / 9;
+  background: #0d0b0a;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.whyMedia .coverImg {
+  object-position: center;
+}
+
+.measureMedia {
+  aspect-ratio: 16 / 9;
+  margin-top: 2rem;
+}
+
+.measureMedia .coverImg {
+  object-position: center;
+}
+
+.startupMedia {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  margin: calc(-1 * clamp(1.75rem, 3vw, 2.5rem)) calc(-1 * clamp(1.75rem, 3vw, 2.5rem)) 1.5rem;
+  overflow: hidden;
+  border-radius: 20px 20px 0 0;
+}
+
+.startup {
+  overflow: hidden;
+}
+
+@media (max-width: 960px) {
+  .processMedia {
+    aspect-ratio: 16 / 7;
+  }
+}
+
+@media (max-width: 600px) {
+  .processMedia {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coverImg,
+  .cardImg {
+    transition: none;
+  }
+}
+
+/* Card and start-up artwork: a frame 1.5x wider than the box, anchored
+   right, so the printed title on the left of the artwork is cropped away */
+.cropFrame {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 170%;
+}
+
+.cardImg,
+.startupMedia .coverImg {
+  object-position: right center;
+  transform-origin: right center;
+}
+
+.processMedia .coverImg {
+  object-position: center 40%;
+}
+
+/* ── Intro: "what you get" points + call to action ── */
+.introPoints {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  border-top: 1px solid #e6ddd3;
+}
+
+.introPoints li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 1.15rem 0;
+  border-bottom: 1px solid #e6ddd3;
+}
+
+/* red rule that draws across on hover */
+.introPoints li::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 1px;
+  background: var(--color-accent-primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.introPoints li:hover::after {
+  transform: scaleX(1);
+}
+
+.introPointNum {
+  padding-top: 0.2rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  color: var(--color-accent-primary);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.introPoints h3 {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-primary);
+  font-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem);
+  font-weight: 400;
+  color: #141414;
+  transition: color 0.3s ease;
+}
+
+.introPoints li:hover h3 {
+  color: var(--color-accent-primary);
+}
+
+.introPoints p {
+  margin: 0;
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+  color: #5c5550;
+}
+
+.introCta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin-top: 2rem;
+}
+
+.introCtaBtn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 0.95rem 1.6rem;
+  border-radius: 999px;
+  background: #141414;
+  font-size: 0.88rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+  text-decoration: none;
+}
+
+.introCtaBtn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-accent-primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.introCtaBtn:hover {
+  color: #fff;
+}
+
+.introCtaBtn:hover::before {
+  transform: scaleX(1);
+}
+
+.introCtaMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  font-size: 0.85rem;
+  color: #7a716a;
+}
+
+.introCtaMeta a {
+  font-size: 1rem;
+  color: #141414;
+  text-decoration: none;
+}
+
+.introCtaMeta a:hover {
+  color: var(--color-accent-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .introPoints li::after,
+  .introCtaBtn::before {
+    transition: none;
+  }
+}
+
+/* Heading + photo stay in view while the longer intro copy scrolls past */
+@media (min-width: 961px) {
+  .introGrid > :first-child {
+    position: sticky;
+    top: calc(var(--header-offset, 88px) + 1.5rem);
+  }
+}
+
+/* ── Why panel: highlight cards + button under the text ── */
+.whyFacts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 2rem 0 0;
+}
+
+.whyFact {
+  padding: 1.1rem 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  transition: border-color 0.4s ease, background 0.4s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.whyFact:hover {
+  border-color: rgba(224, 100, 95, 0.5);
+  background: rgba(255, 255, 255, 0.07);
+  transform: translateY(-4px);
+}
+
+.whyFact dt {
+  margin: 0 0 0.2rem;
+  font-family: var(--font-primary);
+  font-size: clamp(1.25rem, 1rem + 0.8vw, 1.6rem);
+  line-height: 1.15;
+  color: #e0645f;
+}
+
+.whyFact dd {
+  margin: 0;
+  font-size: 0.88rem;
+  color: rgba(244, 239, 233, 0.7);
+}
+
+.whyCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 2rem;
+  padding: 0.95rem 1.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  font-size: 0.88rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+  text-decoration: none;
+  transition: background 0.35s ease, border-color 0.35s ease, color 0.35s ease;
+}
+
+.whyCta:hover {
+  background: var(--color-accent-primary);
+  border-color: var(--color-accent-primary);
+  color: #fff;
+}
+
+@media (max-width: 380px) {
+  .whyFacts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whyFact,
+  .whyCta {
+    transition: none;
+  }
+}
+
+/* ── GSAP effect hooks (useDeepDiveEffects.ts) ── */
+.cardImg {
+  scale: var(--dd-zoom, 1);
+}
+
+.cardMedia {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* solid red line that fills the dashed connector between steps */
+.stepFill {
+  position: absolute;
+  z-index: 1;
+  top: calc(1.5rem + 22px);
+  left: 56px;
+  right: calc(-1 * clamp(1rem, 2vw, 1.5rem));
+  height: 2px;
+  margin-top: -0.5px;
+  background: var(--color-accent-primary);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.whyGlow {
+  translate: var(--dd-gx, 0) var(--dd-gy, 0);
+}
+
+.checkNum {
+  display: inline-block;
+}
+
+@media (max-width: 960px) {
+  .stepFill {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stepFill {
+    transform: scaleX(1);
+  }
+}

@@ -537,6 +537,9 @@
 .storyMedia {
   flex: 1 1 50%;
   min-width: 0;
+  /* start below the fixed header so the image is never covered */
+  padding-top: var(--header-offset, var(--header-height, 80px));
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: center;

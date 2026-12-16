@@ -2,10 +2,11 @@
 
  import { useId, useState } from 'react';
 import { FaPlus, FaMinus } from 'react-icons/fa';
+import Link from 'next/link';
 import ScrollReveal from './ScrollReveal';
 import styles from './FAQ.module.css';
 
-type FAQItem = {
+export type FAQItem = {
     question: string;
     answer: string;
     details?: string[];
@@ -26,22 +27,17 @@ type FAQProps = {
         eyebrow: string;
         heading: string;
         headingAccent?: string;
+        /** Short line under the heading */
+        intro?: string;
+        /** "Still have questions?" card under the heading */
+        help?: { title: string; text: string; cta: string; href: string };
     };
+    /** Numbered card style (service pages) */
+    modern?: boolean;
 };
 
-export default function FAQ({
-    title = "ADVERTISING FAQs",
-    items,
-    variant = 'default',
-    animated = true,
-    includeSchema = false,
-    twoColumn = false,
-    split,
-}: FAQProps) {
-    const [openIndex, setOpenIndex] = useState<number | null>(split ? null : 0);
-    const idPrefix = useId();
-
-    const allFaqs: FAQItem[] = items ?? [
+/** General agency FAQs, used when a page has none of its own. */
+export const DEFAULT_FAQS: FAQItem[] = [
         {
             question: 'What services does IM Solutions offer as a full-service marketing agency in Bangalore?',
             answer: 'IM Solutions is a full-service marketing and digital advertising agency in Bengaluru, offering brand strategy, performance marketing, SEO, AI advertising, and out-of-home media. Its online and offline capabilities can be brought together to support campaigns from planning through activation, depending on each business’s goals and requirements.',
@@ -132,6 +128,21 @@ export default function FAQ({
             ],
         },
     ];
+
+export default function FAQ({
+    title = "ADVERTISING FAQs",
+    items,
+    variant = 'default',
+    animated = true,
+    includeSchema = false,
+    twoColumn = false,
+    split,
+    modern = false,
+}: FAQProps) {
+    const [openIndex, setOpenIndex] = useState<number | null>(split ? null : 0);
+    const idPrefix = useId();
+
+    const allFaqs: FAQItem[] = items ?? DEFAULT_FAQS;
     const faqs = twoColumn ? allFaqs.slice(0, 8) : allFaqs;
     const half = Math.ceil(faqs.length / 2);
     const faqSchema = includeSchema
@@ -167,7 +178,10 @@ export default function FAQ({
                 aria-controls={`${idPrefix}-faq-answer-${index}`}
                 aria-expanded={openIndex === index}
             >
-                <span>{faq.question}</span>
+                {modern ? (
+                    <span className={styles.qNum}>{String(index + 1).padStart(2, '0')}</span>
+                ) : null}
+                <span className={modern ? styles.qText : undefined}>{faq.question}</span>
                 <span className={styles.icon}>
                     {openIndex === index ? <FaMinus /> : <FaPlus />}
                 </span>
@@ -202,7 +216,10 @@ export default function FAQ({
 
     if (split) {
         return (
-            <section data-bleed className={`${styles.faqSplitSection}`}>
+            <section
+                data-bleed
+                className={`${styles.faqSplitSection} ${modern ? styles.faqModern : ''}`}
+            >
                 {faqSchema ? (
                     <script
                         type="application/ld+json"
@@ -223,6 +240,18 @@ export default function FAQ({
                                 </>
                             ) : null}
                         </h2>
+                        {split.intro ? <p className={styles.faqSplitIntro}>{split.intro}</p> : null}
+                        {split.help ? (
+                            <div className={styles.faqHelp}>
+                                <span className={styles.faqHelpGlow} aria-hidden="true" />
+                                <h3>{split.help.title}</h3>
+                                <p>{split.help.text}</p>
+                                <Link href={split.help.href} className={styles.faqHelpCta}>
+                                    {split.help.cta}
+                                    <span aria-hidden="true">→</span>
+                                </Link>
+                            </div>
+                        ) : null}
                     </ScrollReveal>
                     <div className={styles.faqSplitList}>
                         {faqs.map((faq, index) =>

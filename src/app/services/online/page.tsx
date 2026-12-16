@@ -4,7 +4,7 @@ import Link from 'next/link';
 import FAQ from '@/components/FAQ';
 import styles from './OnlineServices.module.css';
 import { useEffect, useRef, useState } from 'react';
-import StackingCardsSection from '@/components/StackingCardsSection';
+import ServiceShowcase, { type ShowcaseService } from '@/components/ServiceShowcase';
 import ServicesVolumeGrid from '@/components/ServicesVolumeGrid';
 import ServicesHero from '@/components/ServicesHero';
 import ServicesFlightHero from '@/components/ServicesFlightHero';
@@ -33,143 +33,183 @@ const onlineServices = [
   {
     title: 'Digital Marketing Service',
     slug: 'digital-marketing-service',
-    image: encodeURI('/new-online-services/Digital Marketing Service.png'),
+    image: encodeURI('/online services/Digital Marketing Service.png'),
   },
   {
     title: 'Search Engine Optimization',
     slug: 'seo',
-    image: encodeURI('/new-online-services/Search Engine Optimization.jpeg'),
+    image: encodeURI('/online services/Search Engine Optimization.png'),
   },
   {
     title: 'Search Engine Marketing',
     slug: 'sem',
-    image: encodeURI('/new-online-services/Search Engine Marketing.png'),
+    image: encodeURI('/online services/Search Engine Marketing.png'),
   },
   {
     title: 'Online Reputation Management',
     slug: 'online-reputation-management',
-    image: encodeURI('/new-online-services/Online Reputation Management.png'),
+    image: encodeURI('/online services/Online Reputation Management.png'),
   },
   {
     title: 'Website Designing and Development',
     slug: 'website-design-development',
-    image: encodeURI('/new-online-services/Website Designing and Development.png'),
+    image: encodeURI('/online services/Web Designing And Development.png'),
   },
   {
     title: 'Social Media Optimization',
     slug: 'social-media-optimization',
-    image: encodeURI('/new-online-services/Social Media Optimization.png'),
+    image: encodeURI('/online services/Social Media Optimization.png'),
   },
   {
     title: 'Social Media Marketing',
     slug: 'social-media-marketing',
-    image: encodeURI('/new-online-services/Social Media Marketing.jpeg'),
+    image: encodeURI('/online services/Social Media Marketing.png'),
   },
   {
     title: 'Software Design & Development',
     slug: 'software-design-development',
-    image: encodeURI('/new-online-services/Software Design & Development.png'),
+    image: encodeURI('/online services/Software Design and Development.png'),
   },
   {
     title: 'Geolocation Analytical SMS',
     slug: 'geolocation-sms',
-    image: encodeURI('/new-online-services/Geolocation Analytical SMS.png'),
+    image: encodeURI('/online services/Geolocation Analytical SMS.png'),
   },
   {
     title: 'Creative Designing',
     slug: 'creative-designing',
-    image: encodeURI('/new-online-services/Creative Designing.png'),
+    image: encodeURI('/online services/Creative Designing.png'),
   },
   {
     title: 'API Integration',
     slug: 'api-integration',
-    image: encodeURI('/new-online-services/API Integration.png'),
+    image: encodeURI('/online services/API Integration.png'),
   },
   {
     title: 'Ecommerce Solutions',
     slug: 'ecommerce-solutions',
-    image: encodeURI('/new-online-services/Ecommerce Solutions.png'),
+    image: encodeURI('/online services/Ecommerce Solutions.png'),
   },
   {
     title: 'Email Marketing',
     slug: 'email-marketing',
-    image: encodeURI('/new-online-services/Email Marketing.png'),
+    image: encodeURI('/online services/Email Marketing.png'),
   },
   {
     title: 'Mobile Application Development',
     slug: 'mobile-app-development',
-    image: encodeURI('/new-online-services/Mobile Application Development.png'),
+    image: encodeURI('/online services/Mobile Application Development.png'),
   },
   {
     title: 'Real Estate Online Marketing Service',
     slug: 'real-estate-marketing',
-    image: encodeURI('/new-online-services/Real Estate Online Marketing Service.png'),
+    image: encodeURI('/online services/Real Estate Online Marketing Service.png'),
   },
   {
     title: 'Display Advertisement',
     slug: 'display-advertisement',
-    image: encodeURI('/new-online-services/Display Advertisement.png'),
+    image: encodeURI('/online services/Display Advertisement.png'),
   },
   {
     title: 'Blog Articles',
     slug: 'blog-articles',
-    image: encodeURI('/new-online-services/Blog Articles.png'),
+    image: encodeURI('/online services/Blog Articles.png'),
   },
   {
     title: 'Classified Portal Management',
     slug: 'classified-portal',
-    image: encodeURI('/new-online-services/Classified Portal Management.png'),
+    image: encodeURI('/online services/Classified Portal Management.png'),
   },
   {
     title: 'Press Releases Services',
     slug: 'press-releases',
-    image: encodeURI('/new-online-services/Press Releases Services.png'),
+    image: encodeURI('/online services/Press Releases Services.png'),
   },
 ];
 
 const popularImage = (filename: string) =>
   encodeURI(`/popular services/${filename}`);
 
-const onlineStackingCards = [
+const onlineShowcase: ShowcaseService[] = [
   {
-    title: 'Digital Marketing Service',
     slug: 'digital-marketing-service',
+    tag: 'Digital',
+    title: 'Digital Marketing Service',
     description:
       'Build full-funnel digital campaigns that drive awareness, engagement, and measurable growth across Bangalore and beyond.',
-    tag: 'Digital',
-    number: 1,
-    image: '/new-online-services/Digital Marketing Service.png',
-    highlights: ['Social media & content marketing', 'Lead generation campaigns', 'Analytics & conversion tracking'],
+    detail:
+      'We plan, launch and optimise campaigns across search, social, display and email, so every rupee works toward one goal: qualified leads and sales you can track.',
+    image: popularImage('digital services.png'),
+    imageAlt: 'Laptop showing a marketing performance dashboard with Google, Meta, Instagram and LinkedIn icons',
+    highlights: [
+      'Social media & content marketing',
+      'Lead generation campaigns',
+      'Google & Meta ads management',
+      'Email & WhatsApp marketing',
+      'Analytics & conversion tracking',
+      'Monthly performance reports',
+    ],
+    steps: ['Audit', 'Strategy', 'Launch', 'Optimise'],
   },
   {
-    title: 'Search Engine Optimization',
     slug: 'seo',
+    tag: 'SEO',
+    title: 'Search Engine Optimization',
     description:
       'Improve organic visibility with data-led SEO, technical fixes, content strategy, and rankings that bring qualified traffic.',
-    tag: 'SEO',
-    number: 2,
-    image: '/new-online-services/Search Engine Optimization.jpeg',
-    highlights: ['Technical & on-page SEO audits', 'Keyword & content strategy', 'Local SEO & Google Business Profile'],
+    detail:
+      'We fix what holds your site back, then build the content and authority that keep you ranking for the searches your customers actually make.',
+    image: popularImage('Search Engine Optimization.png'),
+    imageAlt: 'Magnifying glass over the word SEO beside a rising bar chart',
+    highlights: [
+      'Technical & on-page SEO audits',
+      'Keyword & content strategy',
+      'Local SEO & Google Business Profile',
+      'Link building & digital PR',
+      'Site speed & Core Web Vitals',
+      'Rankings & traffic reporting',
+    ],
+    steps: ['Audit', 'Fix', 'Content', 'Authority'],
   },
   {
-    title: 'Search Engine Marketing',
     slug: 'sem',
+    tag: 'Paid Search',
+    title: 'Search Engine Marketing',
     description:
       'Capture high-intent demand with targeted paid search campaigns optimized for leads, sales, and strong ROI.',
-    tag: 'Paid Search',
-    number: 3,
-    image: '/new-online-services/Search Engine Marketing.png',
-    highlights: ['Google Ads & search campaigns', 'Landing page optimisation', 'Bid management & ROI reporting'],
+    detail:
+      'Your ads appear when buyers are already searching. We tune keywords, bids and landing pages every week so your cost per lead keeps falling.',
+    image: popularImage('Search Engine Marketing.png'),
+    imageAlt: 'Laptop showing a search ad, with a megaphone and rising bar chart',
+    highlights: [
+      'Google Ads search & Performance Max',
+      'Landing page optimisation',
+      'Bid management & budget control',
+      'Conversion tracking setup',
+      'Remarketing campaigns',
+      'ROI reporting',
+    ],
+    steps: ['Research', 'Build', 'Launch', 'Scale'],
   },
   {
-    title: 'Online Reputation Management',
     slug: 'online-reputation-management',
+    tag: 'ORM',
+    title: 'Online Reputation Management',
     description:
       'Protect and strengthen your brand online with proactive monitoring, reviews management, and trust-building content.',
-    tag: 'ORM',
-    number: 4,
-    image: '/new-online-services/Online Reputation Management.png',
-    highlights: ['Review monitoring & response', 'Brand sentiment tracking', 'Crisis & reputation recovery'],
+    detail:
+      'We watch what people say about you across Google, social media and review sites, respond quickly, and build a steady stream of positive reviews.',
+    image: popularImage('Online Reputation Management.png'),
+    imageAlt: 'Laptop showing a 4.7-star reputation overview with review ratings',
+    highlights: [
+      'Review monitoring & response',
+      'Brand sentiment tracking',
+      'Review generation from happy customers',
+      'Negative content suppression',
+      'Crisis & reputation recovery',
+      'Monthly reputation reports',
+    ],
+    steps: ['Monitor', 'Respond', 'Improve', 'Protect'],
   },
 ];
 
@@ -351,7 +391,13 @@ export default function OnlineServicesPage() {
         />
       )}
 
-      <StackingCardsSection cards={onlineStackingCards} />
+      <ServiceShowcase
+        eyebrow="Services"
+        title="How we help you"
+        titleAccent="grow."
+        intro="Four core online services that work together to bring the right people to your brand and turn them into customers."
+        services={onlineShowcase}
+      />
 
       <section id="services-listing" className={styles.servicesListing}>
         <div className={styles.sectionTitleWrapper}>

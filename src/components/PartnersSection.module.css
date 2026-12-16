@@ -1,263 +1,320 @@
-.partnersSection {
-  background: #F8F4F0;
-  padding: clamp(4rem, 7vw, 6.5rem) 0 clamp(3.5rem, 6vw, 5rem);
-  border-top: 1px solid rgba(0, 0, 0, 0.05);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-  overflow: hidden;
+/* ================================================================
+   OUR CLIENTS
+   Header (title left, intro + CTA right), four sector photo tiles,
+   then two logo rows sliding in opposite directions.
+   Width comes from the shared site margin (.site-flow in globals.css).
+   ================================================================ */
+.section {
+    padding: clamp(3rem, 6vw, 5rem) 0;
+    background: #F8F4F0;
 }
 
-/* ── Intro: collage · statement · collage ── */
-.intro {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 0 clamp(1.5rem, 4vw, 3.5rem);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr) minmax(0, 1fr);
-  gap: clamp(1.5rem, 3vw, 3rem);
-  align-items: center;
-}
-
-.introCenter {
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+/* ── Header ── */
+.head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: clamp(1.5rem, 5vw, 5rem);
+    align-items: end;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
 }
 
 .eyebrow {
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: #BA3232;
-  margin-bottom: 1.25rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    font-size: var(--label-size);
+    font-weight: var(--label-weight);
+    letter-spacing: var(--label-tracking, 0.16em);
+    text-transform: uppercase;
+    color: var(--color-accent-primary);
 }
 
-.statement {
-  font-family: var(--font-primary), Georgia, serif;
-  font-size: clamp(1.3rem, 2.1vw, 1.9rem);
-  font-weight: 400;
-  line-height: 1.55;
-  letter-spacing: -0.01em;
-  color: #111;
-  margin: 0 0 2.25rem;
-  max-width: 34em;
+.eyebrow::before {
+    content: "";
+    width: 28px;
+    height: 1px;
+    background: currentColor;
 }
 
-.ctaBtn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1rem 2.25rem;
-  border: 1.5px solid #BA3232;
-  border-radius: 10px;
-  color: #BA3232;
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  text-decoration: none;
-  transition: background-color 0.25s ease, color 0.25s ease;
+.heading {
+    margin: 0;
+    max-width: 14ch;
+    font-family: var(--font-primary);
+    font-size: clamp(2rem, 1.2rem + 2.6vw, 3.4rem);
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    color: var(--color-text-primary);
+    text-wrap: balance;
 }
 
-.ctaBtn:hover,
-.ctaBtn:focus-visible {
-  background: #BA3232;
-  color: #fff;
+.heading em {
+    font-style: italic;
+    color: var(--color-accent-primary);
 }
 
-/* Collages */
-.collage {
-  position: relative;
-  height: 220px;
-  width: 100%;
-  max-width: 210px;
+.headSide {
+    justify-self: end;
+    max-width: 460px;
 }
 
-.collageLeft {
-  justify-self: end;
+.lead {
+    margin: 0 0 1.5rem;
+    font-size: var(--text-lead);
+    line-height: var(--leading-lead);
+    color: #5c5550;
 }
 
-.collageRight {
-  justify-self: start;
+.cta {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    overflow: hidden;
+    isolation: isolate;
+    padding: 0.95rem 1.6rem;
+    border-radius: 999px;
+    background: #141414;
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #fff;
+    text-decoration: none;
 }
 
-.collageBack,
-.collageFront {
-  position: absolute;
-  width: 62%;
-  aspect-ratio: 1;
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: 0 14px 30px rgba(40, 25, 18, 0.18);
+/* red fill that sweeps in from the left on hover */
+.cta::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-accent-primary);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.collageLeft .collageBack {
-  top: 0;
-  right: 0;
+.cta:hover {
+    color: #fff;
 }
 
-.collageLeft .collageFront {
-  bottom: 0;
-  left: 0;
+.cta:hover::before {
+    transform: scaleX(1);
 }
 
-.collageRight .collageBack {
-  top: 0;
-  left: 0;
+.ctaArrow {
+    display: inline-block;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.collageRight .collageFront {
-  bottom: 0;
-  right: 0;
+.cta:hover .ctaArrow {
+    transform: translateX(5px);
 }
 
-.collageFront {
-  z-index: 1;
+/* ── Sector tiles ── */
+.sectors {
+    list-style: none;
+    margin: 0 0 clamp(3rem, 6vw, 4.5rem);
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(0.75rem, 1.5vw, 1.25rem);
 }
 
-.collageImg {
-  object-fit: cover;
-  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+.sector {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border-radius: 18px;
+    background: #e9e1d6;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Hover: photo lifts, tilts slightly and zooms; it comes to the front */
-.collagePhoto {
-  cursor: pointer;
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease;
+/* stagger the tiles up and down for a more editorial rhythm */
+.sector:nth-child(even) {
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
 }
 
-.collagePhoto:hover {
-  z-index: 3;
-  transform: translateY(-10px) scale(1.06) rotate(-2deg);
-  box-shadow: 0 26px 50px rgba(40, 25, 18, 0.28);
+.sectorImg {
+    object-fit: cover;
+    transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.collageRight .collagePhoto:hover {
-  transform: translateY(-10px) scale(1.06) rotate(2deg);
+.sectorShade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.65) 100%);
+    transition: opacity 0.5s ease;
 }
 
-.collagePhoto:hover .collageImg {
-  transform: scale(1.1);
+.sectorNum {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(6px);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    color: #141414;
+    font-variant-numeric: lining-nums tabular-nums;
+}
+
+.sectorLabel {
+    position: absolute;
+    left: 1.1rem;
+    right: 1.1rem;
+    bottom: 1rem;
+    font-family: var(--font-primary);
+    font-size: clamp(1.1rem, 0.9rem + 0.7vw, 1.5rem);
+    color: #fff;
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sector:hover .sectorImg {
+    transform: scale(1.08);
+}
+
+.sector:hover .sectorLabel {
+    transform: translateY(-6px);
+}
+
+/* ── Logos ── */
+.trusted {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 0 0 1.75rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #7a716a;
+    white-space: nowrap;
+}
+
+.trustedLine {
+    flex: 1;
+    height: 1px;
+    background: #ddd2c8;
+}
+
+.marquee {
+    overflow: hidden;
+    padding: 0.5rem 0;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marquee + .marquee {
+    margin-top: 0.75rem;
+}
+
+.track {
+    display: flex;
+    width: max-content;
+    animation: logoSlide 45s linear infinite;
+}
+
+.trackReverse {
+    animation-direction: reverse;
+}
+
+.marquee:hover .track {
+    animation-play-state: paused;
+}
+
+@keyframes logoSlide {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+}
+
+.set {
+    display: flex;
+    gap: 1rem;
+    margin: 0;
+    padding: 0 1rem 0 0;
+    list-style: none;
+}
+
+.logoCard {
+    position: relative;
+    flex: 0 0 auto;
+    width: clamp(130px, 14vw, 180px);
+    height: clamp(72px, 7vw, 92px);
+    border: 1px solid #ebe3da;
+    border-radius: 14px;
+    background: #fff;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+.logoImg {
+    object-fit: contain;
+    padding: 14px 20px;
+    filter: grayscale(1);
+    opacity: 0.7;
+    transition: filter 0.4s ease, opacity 0.4s ease;
+}
+
+.logoCard:hover {
+    transform: translateY(-4px);
+    border-color: rgba(186, 50, 50, 0.35);
+    box-shadow: 0 14px 30px rgba(40, 25, 15, 0.1);
+}
+
+.logoCard:hover .logoImg {
+    filter: none;
+    opacity: 1;
+}
+
+/* ── Tablet ── */
+@media (max-width: 900px) {
+    .head {
+        grid-template-columns: minmax(0, 1fr);
+        align-items: start;
+    }
+
+    .heading {
+        max-width: none;
+    }
+
+    .headSide {
+        justify-self: start;
+        max-width: none;
+    }
+}
+
+/* ── Phone ── */
+@media (max-width: 700px) {
+    .sectors {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sector {
+        aspect-ratio: 4 / 5;
+        border-radius: 14px;
+    }
+
+    .trusted {
+        white-space: normal;
+        text-align: center;
+        font-size: 0.72rem;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .collagePhoto,
-  .collageImg {
-    transition: none;
-  }
-}
+    .track {
+        animation: none;
+    }
 
-/* ── Trusted by ── */
-.trustedTitle {
-  margin: clamp(3.5rem, 6vw, 5.5rem) 0 clamp(2rem, 3.5vw, 3rem);
-  padding: 0 1.5rem;
-  text-align: center;
-  font-size: clamp(0.95rem, 1.6vw, 1.35rem);
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #BA3232;
-}
-
-/* ── Full-width infinite marquee (logos in full colour) ── */
-.partnersMarquee {
-  width: 100%;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-}
-
-.partnersMarqueeContained {
-  max-width: 1180px;
-  margin: 0 auto;
-  width: calc(100% - 2.5rem);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-}
-
-.partnersTrack {
-  display: flex;
-  width: max-content;
-  animation: partnerMarquee 40s linear infinite;
-}
-
-.partnersMarquee:hover .partnersTrack {
-  animation-play-state: paused;
-}
-
-.partnersSet {
-  display: flex;
-  align-items: center;
-  flex: 0 0 auto;
-  gap: clamp(2.5rem, 5vw, 5rem);
-  padding-right: clamp(2.5rem, 5vw, 5rem);
-}
-
-.partnerLogo {
-  position: relative;
-  flex: 0 0 clamp(110px, 12vw, 160px);
-  height: 72px;
-}
-
-.partnerImg {
-  object-fit: contain;
-  filter: none;
-}
-
-@keyframes partnerMarquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@media (max-width: 1024px) {
-  .intro {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .collage {
-    display: none;
-  }
-}
-
-@media (max-width: 768px) {
-  .intro {
-    padding: 0 1.25rem;
-  }
-
-  .statement {
-    font-size: 1.2rem;
-  }
-
-  .partnerLogo {
-    flex-basis: 100px;
-    height: 56px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .partnersTrack {
-    animation-duration: 120s;
-  }
-}
-
-
-/* Shared section heading + label styles (see globals.css) */
-.eyebrow {
-  font-size: var(--label-size) !important;
-  font-weight: var(--label-weight) !important;
-  letter-spacing: var(--label-tracking) !important;
-  text-transform: uppercase !important;
-  background: none !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  padding: 0 !important;
-}
-
-/* Statement: smaller, between the paragraph and heading sizes */
-.statement {
-  font-size: clamp(1.2rem, 1rem + 0.7vw, 1.625rem) !important;
-  line-height: 1.5 !important;
-  max-width: 38em;
+    .sector,
+    .sectorImg,
+    .sectorLabel,
+    .logoCard,
+    .logoImg,
+    .cta::before,
+    .ctaArrow {
+        transition: none;
+    }
 }

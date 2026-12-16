@@ -42,6 +42,19 @@ export default function Header() {
   const router = useRouter();
   const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+
+  // Share the header's real height as --header-offset, so sections can start below it
+  useEffect(() => {
+    const el = headerRef.current;
+    if (!el) return;
+    const root = document.documentElement;
+    const update = () => root.style.setProperty('--header-offset', `${Math.ceil(el.getBoundingClientRect().height)}px`);
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   // Close the phone menu with the Escape key, and stop the page scrolling behind it
   useEffect(() => {
@@ -531,7 +544,7 @@ export default function Header() {
   }, []);
 
   return (
-    <header className={`${styles.header} ${isHome ? styles.isHome : ''} ${isCareers || isContact || isServicesHub ? styles.solidWhite : ''} ${isScrolled ? styles.scrolled : ''}`}>
+    <header ref={headerRef} className={`${styles.header} ${isHome ? styles.isHome : ''} ${isCareers || isContact || isServicesHub ? styles.solidWhite : ''} ${isScrolled ? styles.scrolled : ''}`}>
       <div className={styles.headerContent}>
         <Link href="/" className={styles.logo}>
           <img

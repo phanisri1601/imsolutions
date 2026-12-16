@@ -1,0 +1,282 @@
+.section {
+  padding: clamp(3rem, 6vw, 5rem) 0;
+}
+
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 5vw, 5rem);
+  align-items: end;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  font-size: var(--label-size);
+  font-weight: var(--label-weight);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--color-accent-primary);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--font-primary);
+  font-size: var(--heading-section-size);
+  font-weight: 400;
+  line-height: 1.15;
+  color: #141414;
+}
+
+.heading em {
+  color: var(--color-accent-primary);
+}
+
+.lead {
+  margin: 0;
+  font-size: var(--text-lead);
+  line-height: var(--leading-body);
+  color: #5c5550;
+}
+
+/* ── grid ── */
+.grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.4vw, 1.25rem);
+}
+
+.item {
+  min-width: 0;
+}
+
+.card {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border-radius: 22px;
+  background: #151110;
+  color: #fff;
+  text-decoration: none;
+  isolation: isolate;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.6s ease;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 30px 50px -32px rgba(30, 12, 8, 0.7);
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--color-accent-primary);
+  outline-offset: 3px;
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* The artwork has its printed title on the left; this frame is larger than
+   the card and pinned bottom-right so only the clean photo side shows. */
+.frame {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  height: 150%;
+  aspect-ratio: 1.6 / 1;
+}
+
+.img {
+  object-fit: cover;
+  object-position: right bottom;
+  transform-origin: right bottom;
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card:hover .img {
+  transform: scale(1.07);
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(180deg, rgba(15, 10, 8, 0.45) 0%, rgba(15, 10, 8, 0) 28%),
+    linear-gradient(0deg, rgba(15, 10, 8, 0.92) 0%, rgba(15, 10, 8, 0.55) 38%, rgba(15, 10, 8, 0) 65%);
+  transition: background 0.6s ease;
+}
+
+.card:hover .shade {
+  background:
+    linear-gradient(180deg, rgba(15, 10, 8, 0.45) 0%, rgba(15, 10, 8, 0) 28%),
+    linear-gradient(0deg, rgba(110, 22, 22, 0.94) 0%, rgba(90, 18, 18, 0.6) 45%, rgba(15, 10, 8, 0) 75%);
+}
+
+.top {
+  position: absolute;
+  z-index: 2;
+  top: 1.25rem;
+  left: 1.25rem;
+  right: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.num {
+  padding: 0.35rem 0.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  font-family: var(--font-primary);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #fff;
+  font-size: 1.1rem;
+  color: #141414;
+  transform: scale(0.6) rotate(-45deg);
+  opacity: 0;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease, background 0.3s ease, color 0.3s ease;
+}
+
+.card:hover .arrow,
+.card:focus-visible .arrow {
+  transform: none;
+  opacity: 1;
+}
+
+.bottom {
+  position: absolute;
+  z-index: 2;
+  left: clamp(1.25rem, 2vw, 1.75rem);
+  right: clamp(1.25rem, 2vw, 1.75rem);
+  bottom: clamp(1.25rem, 2vw, 1.75rem);
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
+  font-family: var(--font-primary);
+  font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.2rem);
+  line-height: 1.1;
+  color: #fff;
+}
+
+/* description slides open on hover (always shown on touch screens) */
+.text {
+  display: grid;
+  max-height: 0;
+  overflow: hidden;
+  margin-top: 0;
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+  color: rgba(255, 255, 255, 0.82);
+  opacity: 0;
+  transition: max-height 0.6s cubic-bezier(0.16, 1, 0.3, 1), margin-top 0.6s ease, opacity 0.5s ease;
+}
+
+.card:hover .text,
+.card:focus-visible .text {
+  max-height: 6rem;
+  margin-top: 0.6rem;
+  opacity: 1;
+}
+
+.rule {
+  display: block;
+  height: 1px;
+  margin-top: 1rem;
+  background: rgba(255, 255, 255, 0.3);
+  position: relative;
+}
+
+.rule::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card:hover .rule::after {
+  transform: scaleX(1);
+}
+
+@media (hover: none) {
+  .text {
+    max-height: none;
+    margin-top: 0.6rem;
+    opacity: 1;
+  }
+
+  .arrow {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@media (max-width: 860px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card {
+    aspect-ratio: 1 / 1;
+  }
+}
+
+@media (max-width: 760px) {
+  .head {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card {
+    aspect-ratio: 5 / 4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .img,
+  .shade,
+  .arrow,
+  .text,
+  .rule::after {
+    transition: none;
+  }
+}

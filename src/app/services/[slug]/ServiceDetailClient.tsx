@@ -6,8 +6,17 @@ import type { ServiceRecord } from '@/data/servicesData';
 import { blogPosts } from '@/data/blogPosts';
 import { serviceUrlMap } from '@/data/services';
 import ProcessTimeline from './ProcessTimeline';
-import { FaCar, FaShoppingCart, FaShoppingBag, FaBuilding, FaLandmark, FaHeartbeat } from 'react-icons/fa';
-import FAQ from '@/components/FAQ';
+import IndustriesShowcase from '@/components/IndustriesShowcase';
+import WhyBrandsChoose from '@/components/WhyBrandsChoose';
+import CapabilitiesGrid from '@/components/CapabilitiesGrid';
+import IntegratedStatement from '@/components/IntegratedStatement';
+import ImpactGallery from '@/components/ImpactGallery';
+import { DEFAULT_FAQS } from '@/components/FAQ';
+import ServiceFAQ from '@/components/ServiceFAQ';
+import RelatedServices from '@/components/RelatedServices';
+import ServiceDeepDive from '@/components/ServiceDeepDive';
+import { serviceDeepDive } from '@/data/serviceDeepDive';
+
 
 /* ---- image map for service tiles ---- */
 const onlineServiceImages: Record<string, string> = {
@@ -1839,23 +1848,9 @@ export default function ServiceDetailClient({
 
   const category = service.category || (onlineServiceImages[slug] ? 'online' : 'offline');
   const relatedServices = getRelatedServices(slug, category, 4);
-  const faqSplit = {
-    eyebrow: 'Frequently Asked Questions',
-    heading: 'Get Answers To Your Vision Or',
-    headingAccent: 'Our Services',
-  };
   const relevantBlogs = getRelevantBlogs(service.title || '', 3);
 
   const serviceContent = getServiceContent(slug);
-
-  const servicesGridData = [
-    { num: '01', title: 'Strategy', image: '/aervice/c075c89b-19d5-4dec-848a-889dfb74a554.png', color: '#1a3322' },
-    { num: '02', title: 'Creative', image: '/aervice/a981681e-929c-4d59-bc8b-96860c3d1c19.png', color: '#6e1919' },
-    { num: '03', title: 'Digital & Technology', image: '/aervice/16b2eb51-d473-41a3-a6f9-4e7f529e8a0f.png', color: '#1c2b42' },
-    { num: '04', title: 'Media', image: '/aervice/ef983301-dfb4-4710-977a-4fd1d36b8e53.png', color: '#1a2744' },
-    { num: '05', title: 'Outdoor', image: '/aervice/1a804cf6-7715-46f0-8249-05d6dbe2f75e.png', color: '#1c3d2e' },
-    { num: '06', title: 'Production & Experiences', image: '/aervice/47700efa-0d09-445c-940e-57d4e12a5432.png', color: '#4a3621' },
-  ];
 
   const serviceSchema = {
     "@context": "https://schema.org",
@@ -1931,130 +1926,28 @@ export default function ServiceDetailClient({
         </section>
       )}
 
+      {/* 1.6. Extra detail sections (only for services that have them) */}
+      {serviceDeepDive[slug?.toLowerCase()] && <ServiceDeepDive content={serviceDeepDive[slug.toLowerCase()]} />}
+
       {/* 2. Services Grid */}
-      <section className={styles.servicesGridSection}>
-        <div className={styles.servicesGrid}>
-          {servicesGridData.map((item, idx) => (
-            <div key={idx} className={styles.serviceCard}>
-              <div className={styles.serviceCardContent}>
-                <span className={styles.serviceNum} style={{ color: item.color, borderBottomColor: item.color }}>{item.num}</span>
-                <h3 className={styles.serviceCardTitle} style={{ color: item.color }}>{item.title}</h3>
-              </div>
-              <div className={styles.serviceCardImageWrapper}>
-                <img src={item.image} alt={item.title} className={styles.serviceCardImage} />
-                <div className={styles.serviceCardOverlay}></div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+      <CapabilitiesGrid />
 
       {/* 4. Process Timeline — alternating scroll reveal */}
       <ProcessTimeline />
 
       {/* 5. Industries Section */}
-      <section className={styles.industriesSection}>
-        <div className={styles.industryItem}>
-          <FaCar className={styles.industryIcon} />
-          <p>AUTOMOTIVE</p>
-        </div>
-        <div className={styles.industryItem}>
-          <FaShoppingBag className={styles.industryIcon} />
-          <p>CONSUMER<br />GOODS</p>
-        </div>
-        <div className={styles.industryItem}>
-          <FaShoppingCart className={styles.industryIcon} />
-          <p>RETAIL &<br />E-COMMERCE</p>
-        </div>
-        <div className={styles.industryItem}>
-          <FaBuilding className={styles.industryIcon} />
-          <p>REAL ESTATE &<br />INFRASTRUCTURE</p>
-        </div>
-        <div className={styles.industryItem}>
-          <FaLandmark className={styles.industryIcon} />
-          <p>BANKING &<br />FINANCIAL SERVICES</p>
-        </div>
-        <div className={styles.industryItem}>
-          <FaHeartbeat className={styles.industryIcon} />
-          <p>HEALTHCARE &<br />WELLNESS</p>
-        </div>
-      </section>
+      <IndustriesShowcase />
 
       {/* 7. Why Choose Us Section */}
-      <section className={styles.whyChooseSection}>
-        <div className={styles.whyChooseContent}>
-          <h2 className={styles.whyChooseTitle}>Why Brands Choose<br />IM Solutions</h2>
-          <div className={styles.whyChooseUnderline}></div>
-          <div className={styles.whyChooseLogoBackground}>IM</div>
-        </div>
-        <div className={styles.whyChooseImageWrapper}>
-          <img src="/aervice/abdefc39-7b76-4b3a-85f0-503540871f50.png" alt="Why Choose IM Solutions" className={styles.whyChooseImage} />
-        </div>
-      </section>
+      <WhyBrandsChoose />
 
       {/* 8. Intro & Collage + Impact Images — now above FAQs */}
-      <section className={styles.introSection}>
-        <div className={styles.introLayout}>
-          <div className={styles.introText}>
-            We bring strategy, creativity, technology, media, outdoor and production together to build meaningful connections between brands and people. Integrated by design. Impact by destination.
-          </div>
-          <div className={styles.introCollage}>
-            <div className={`${styles.collageImgWrap} ${styles.collageShort}`}>
-              <img src="/aervice/WhatsApp Image 2026-07-17 at 2.50.02 PM.jpeg" alt="Brand Strategy" className={styles.collageImg} />
-            </div>
-            <div className={`${styles.collageImgWrap} ${styles.collageTall}`}>
-              <img src="/aervice/WhatsApp Image 2026-07-17 at 2.50.14 PM.jpeg" alt="Ideas" className={styles.collageImg} />
-            </div>
-            <div className={`${styles.collageImgWrap} ${styles.collageTall}`}>
-              <img src="/aervice/WhatsApp Image 2026-07-17 at 2.50.35 PM.jpeg" alt="Move Forward" className={styles.collageImg} />
-            </div>
-            <div className={`${styles.collageImgWrap} ${styles.collageShort}`}>
-              <img src="/aervice/WhatsApp Image 2026-07-17 at 2.50.41 PM.jpeg" alt="Production" className={styles.collageImg} />
-            </div>
-          </div>
-        </div>
-      </section>
+      <IntegratedStatement />
 
-      <section className={styles.impactSection}>
-        <h2 className={styles.impactTitle}>Ideas That Became Impact.</h2>
-        <div className={styles.impactTitleUnderline}></div>
-        <div className={styles.impactCollage}>
-          <img src="/aervice/97a558b2-4527-4183-a2be-3097a73e415d.png" alt="Impact 1" className={styles.impactImg} />
-          <img src="/aervice/761dde1e-3339-4099-ad1b-b9dbefb40b3f.png" alt="Impact 2" className={styles.impactImg} />
-          <img src="/aervice/3957978b-1b40-4818-8063-1ba2b2ed9cb9.png" alt="Impact 3" className={`${styles.impactImg} ${styles.impactImgWide}`} />
-          <img src="/aervice/34843754-92c9-4981-a003-a0dc0918ac21.png" alt="Impact 4" className={styles.impactImg} />
-          <img src="/aervice/f89cad5e-dc84-4c26-826b-a548309c827c.png" alt="Impact 5" className={styles.impactImg} />
-        </div>
-      </section>
+      <ImpactGallery />
 
       {/* 10. Relevant Services */}
-      <section className={styles.rsSection}>
-        <div className={styles.rsHeader}>
-          <div>
-            <span className={styles.rsEyebrow}>Explore More</span>
-            <h2 className={styles.rsTitle}>Relevant Services</h2>
-          </div>
-          <Link href={category === 'online' ? '/services/online' : '/services/offline'} className={styles.rsViewAll}>
-            View all services <span aria-hidden="true">&rarr;</span>
-          </Link>
-        </div>
-        <div className={styles.rsGrid}>
-          {relatedServices.map((svc) => (
-            <Link key={svc.slug} href={`/services/${svc.slug}`} className={styles.rsCard}>
-              <div className={styles.rsMedia}>
-                <img src={svc.image} alt="" className={styles.rsImage} loading="lazy" />
-              </div>
-              <div className={styles.rsBody}>
-                <div>
-                  <span className={styles.rsKind}>{category === 'online' ? 'Online Service' : 'Offline Service'}</span>
-                  <h3 className={styles.rsName}>{svc.name}</h3>
-                </div>
-                <span className={styles.rsArrow} aria-hidden="true">&rarr;</span>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
+      <RelatedServices items={relatedServices} category={category} />
 
       {/* 11. Relevant Blogs */}
       <section className={styles.relatedBlogsSection}>
@@ -2078,11 +1971,14 @@ export default function ServiceDetailClient({
       </section>
 
       {/* 12. FAQs — above footer */}
-      {service.faqs && service.faqs.length > 0 ? (
-        <FAQ items={service.faqs.map((faq) => ({ question: faq.q, answer: faq.a }))} split={faqSplit} />
-      ) : (
-        <FAQ split={faqSplit} />
-      )}
+      <ServiceFAQ
+        serviceName={service.title || 'our services'}
+        items={
+          service.faqs && service.faqs.length > 0
+            ? service.faqs.map((faq) => ({ question: faq.q, answer: faq.a }))
+            : DEFAULT_FAQS
+        }
+      />
 
       {/* 13. Footer CTA Section */}
       <section className={styles.footerCtaSection}>

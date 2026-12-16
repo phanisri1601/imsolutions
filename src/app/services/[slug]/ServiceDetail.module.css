@@ -1749,3 +1749,20 @@
     padding-right: var(--site-gutter) !important;
   }
 }
+
+
+/* ── One vertical rhythm for every section on the service page ── */
+.serviceContentSection,
+.rsSection,
+.relatedBlogsSection {
+  padding-top: clamp(3rem, 6vw, 5rem) !important;
+  padding-bottom: clamp(3rem, 6vw, 5rem) !important;
+}
+
+.rsTitle,
+.relatedBlogsSection h2 {
+  font-size: var(--heading-section-size) !important;
+  font-weight: 400 !important;
+  line-height: 1.15 !important;
+  color: #141414 !important;
+}

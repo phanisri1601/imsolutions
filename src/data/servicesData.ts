@@ -132,7 +132,45 @@ export const serviceData: Record<string, ServiceRecord> = {
       'Real-Time Performance Tracking',
       'Scalable Solutions'
     ],
-    category: 'online'
+    category: 'online',
+    faqs: [
+      {
+        q: 'Why should my business work with a digital marketing agency?',
+        a: 'Your customers are online, so your business needs to be too. More than 70 million websites worldwide use digital analytics tools (BuiltWith). An agency helps you reach the right audience precisely and saves the time and resources it would take to build that expertise in-house.',
+      },
+      {
+        q: 'Which companies need digital marketing services?',
+        a: 'Every company that wants to grow, from start-ups to large enterprises. Global brands such as Amazon, Google, Tesco and Dell invest heavily in digital marketing, and the same tools help smaller businesses compete.',
+      },
+      {
+        q: 'Who works on my account at a digital marketing company?',
+        a: 'A typical team includes a content strategist, a project manager, a graphic designer, an SEO specialist, a marketing specialist and a front-end developer. Each handles one part of the campaign, coordinated by your account manager.',
+      },
+      {
+        q: 'How much should I spend on digital marketing?',
+        a: 'There is no fixed rule. The right budget depends on your type of business and your target market. We offer customisable pricing and never force a fixed package, so contact us for a free quote based on your goals.',
+      },
+      {
+        q: 'How do you measure the success of digital marketing?',
+        a: 'We measure return on investment through two things. Conversions: online sales, in-store sales, website leads, and phone and chat leads. Website behaviour: visits, page views, time on site and bounce rate. You receive reports on both every week.',
+      },
+      {
+        q: 'What process does a good digital marketing company follow?',
+        a: 'Four steps: define your buyer personas, identify your goals, decide on the marketing channels, and set timelines. Following a standard process raises your visibility and builds brand recognition.',
+      },
+      {
+        q: 'Why choose a digital marketing agency in Bangalore?',
+        a: 'Bangalore agencies such as IM Solutions bring broad experience, a portfolio across many industries, and trained specialists who keep up with changes in search, social and advertising platforms.',
+      },
+      {
+        q: 'Does IM Solutions help start-ups with digital marketing?',
+        a: 'Yes. We offer customised digital marketing packages for start-ups with limited budgets, focused on the channels most likely to bring early customers.',
+      },
+      {
+        q: 'How do I choose the right digital marketing agency?',
+        a: 'Check four things: how the budget compares with the quality of work; what results are promised, how they are measured and what happens if targets are missed; whether they have worked with businesses like yours; and whether you get a dedicated campaign manager who is easy to reach.',
+      },
+    ],
   },
   'seo': {
     title: 'Best SEO Service in Bangalore',
@@ -166,7 +204,41 @@ export const serviceData: Record<string, ServiceRecord> = {
       'Cost-Effective Marketing',
       'Competitive Advantage'
     ],
-    category: 'online'
+    category: 'online',
+    faqs: [
+      {
+        q: 'How can SEO benefit my business?',
+        a: 'SEO works for businesses of every size. It costs far less over time than paying for every click with search ads, and good rankings come from useful, high-quality content that keeps bringing in visitors long after it is published.',
+      },
+      {
+        q: 'Which industries need SEO the most?',
+        a: 'Every industry with a website. Whether you sell products, services or property, ranking for the searches your customers make brings steady enquiries and builds brand recognition.',
+      },
+      {
+        q: 'Why is search engine optimisation important?',
+        a: 'Top rankings drive sales and enquiries. SEO also improves the experience on your website, and following Google’s guidelines, such as responsive design and a secure (SSL) site, supports your rankings.',
+      },
+      {
+        q: 'What is the role of SEO in digital marketing?',
+        a: 'Most buying decisions start with a search, so most digital marketing plans are built around SEO. It supports your paid ads, social media and content by making your brand easy to find.',
+      },
+      {
+        q: 'Do you offer SEO services for small businesses?',
+        a: 'Yes. The core SEO work is the same for every business; the scale changes with the size of your website. We offer packages for local shops, growing SMEs and larger brands.',
+      },
+      {
+        q: 'Will I get SEO reports?',
+        a: 'Yes. Every month you receive a report covering the work done, ranking improvements and the plan for the next month.',
+      },
+      {
+        q: 'When can I expect SEO results?',
+        a: 'It depends on your website, industry and how competitive your keywords are. Most businesses see early visibility gains within the first month. Before we start, we analyse your site and give you a plan with timelines for each set of keywords.',
+      },
+      {
+        q: 'Can I stop SEO once I reach the top rankings?',
+        a: 'We don’t recommend it. Competitors keep optimising and Google’s guidelines keep changing, so rankings slip without ongoing work.',
+      },
+    ],
   },
   'sem': {
     title: 'Search Engine Marketing (SEM) Agency',
@@ -195,7 +267,41 @@ export const serviceData: Record<string, ServiceRecord> = {
       'Complete Control',
       'Scalable Campaigns'
     ],
-    category: 'online'
+    category: 'online',
+    faqs: [
+      {
+        q: 'What results can I expect from SEM?',
+        a: 'SEM has a direct effect on leads. Most businesses see a clear rise in website traffic, enquiries and calls to the phone number shown in their ads, often within days of launch.',
+      },
+      {
+        q: 'Which platform do you use for SEM?',
+        a: 'Mainly Google. Your ads can appear in Google search results, on Google search partner sites and across the Google Display Network of millions of websites.',
+      },
+      {
+        q: 'Can I choose who sees my ads?',
+        a: 'Yes. We can target by age, gender, location, interests and device, and schedule ads to run only on the days and hours that suit your business.',
+      },
+      {
+        q: 'How do you make sure SEM brings more leads and calls?',
+        a: 'We write eye-catching, informative ads, send visitors to landing pages with the right information and pricing, and add clear prompts to call or send an enquiry.',
+      },
+      {
+        q: 'How can I measure SEM performance?',
+        a: 'You get daily, weekly and monthly reports showing what you spent and the sales, leads, enquiries and calls it generated.',
+      },
+      {
+        q: 'How much budget do I need for Google Ads?',
+        a: 'There is no fixed minimum. We recommend a budget based on your industry, keyword costs and goals, start with what gives reliable data, then scale what performs.',
+      },
+      {
+        q: 'What is the difference between SEO and SEM?',
+        a: 'SEO earns free organic rankings over time; SEM uses paid ads to appear at the top straight away. We often run both, so paid ads bring leads now while organic visibility grows.',
+      },
+      {
+        q: 'Do I keep control of my Google Ads account?',
+        a: 'Yes. The account is set up in your business’s name and you have full access to it, along with all the data and reports.',
+      },
+    ],
   },
   'online-reputation-management': {
     title: 'Online Reputation Management (ORM) Services',

@@ -3,7 +3,7 @@ import VideoSection from "@/components/VideoSection";
 import PhilosophySection from "@/components/PhilosophySection";
 import IMSystemSection from "@/components/IMSystemSection";
 import WhyIMSolutions from "@/components/WhyIMSolutions";
-import EditorialBlogGallery from "./blog/EditorialBlogGallery";
+import HomeBlog from "@/components/HomeBlog";
 import CareerSection from "@/components/CareerSection";
 import PartnersSection from "@/components/PartnersSection";
 
@@ -55,7 +55,7 @@ export default function Home() {
       <IMSystemSection />
       <WhyIMSolutions />
       <FeatureServices />
-      <EditorialBlogGallery posts={featuredPosts} contained />
+      <HomeBlog posts={featuredPosts} />
       <CareerSection />
       <PartnersSection />
       <FAQ variant="plain" includeSchema twoColumn />
