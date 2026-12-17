@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import styles from "./PartnersSection.module.css";
 
 type Logo = { src: string; alt: string };
@@ -57,6 +58,34 @@ const tile = {
         transition: { duration: 1, ease },
     },
 };
+
+/**
+ * Photo tile with an inside-the-frame parallax (after the Montale merch cards):
+ * the photo is taller than the frame and slides upward, smoothed, as the tile scrolls past.
+ */
+function SectorTile({ sector, index, reduce }: { sector: (typeof SECTORS)[number]; index: number; reduce: boolean | null }) {
+    const ref = useRef<HTMLLIElement | null>(null);
+    const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+    const smooth = useSpring(scrollYProgress, { stiffness: 90, damping: 24, mass: 0.6 });
+    const y = useTransform(smooth, [0, 1], ["0%", "-16.67%"]); // the extra 20% of height, as a share of itself
+
+    return (
+        <motion.li ref={ref} variants={reduce ? undefined : tile} className={styles.sector}>
+            <motion.div className={styles.sectorParallax} style={reduce ? undefined : { y }}>
+                <Image
+                    src={sector.src}
+                    alt=""
+                    fill
+                    sizes="(max-width: 700px) 50vw, 25vw"
+                    className={styles.sectorImg}
+                />
+            </motion.div>
+            <span className={styles.sectorShade} aria-hidden="true" />
+            <span className={styles.sectorNum}>0{index + 1}</span>
+            <span className={styles.sectorLabel}>{sector.label}</span>
+        </motion.li>
+    );
+}
 
 function LogoRow({ logos, reverse, label }: { logos: Logo[]; reverse?: boolean; label: string }) {
     return (
@@ -118,18 +147,7 @@ export default function PartnersSection({ contained = false }: PartnersSectionPr
 
             <motion.ul className={styles.sectors} variants={group} {...inView}>
                 {SECTORS.map((sector, i) => (
-                    <motion.li key={sector.label} variants={reduce ? undefined : tile} className={styles.sector}>
-                        <Image
-                            src={sector.src}
-                            alt=""
-                            fill
-                            sizes="(max-width: 700px) 50vw, 25vw"
-                            className={styles.sectorImg}
-                        />
-                        <span className={styles.sectorShade} aria-hidden="true" />
-                        <span className={styles.sectorNum}>0{i + 1}</span>
-                        <span className={styles.sectorLabel}>{sector.label}</span>
-                    </motion.li>
+                    <SectorTile key={sector.label} sector={sector} index={i} reduce={reduce} />
                 ))}
             </motion.ul>
 

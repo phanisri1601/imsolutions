@@ -619,3 +619,39 @@
     transition: none;
   }
 }
+
+/* Supporting copy between the intro and the current stage */
+.storyMore {
+  max-width: 34rem;
+  margin-block: auto;
+  padding-block: clamp(1rem, 3vh, 2rem);
+}
+
+.storyMore p {
+  margin: 0 0 0.9rem;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: #555;
+}
+
+.storyLink {
+  display: inline-flex;
+  gap: 0.5rem;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(186, 50, 50, 0.35);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-accent-primary, #BA3232);
+}
+
+/* shorter screens: trim so the column never overflows */
+@media (max-height: 940px) {
+  .storyMore p:nth-of-type(2) { display: none; }
+}
+
+@media (max-height: 640px) {
+  .storyMore { display: none; }
+}

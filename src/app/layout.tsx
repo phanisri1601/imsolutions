@@ -5,6 +5,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import CtaBand from "@/components/CtaBand";
 import ScrollToTop from "@/components/ScrollToTop";
 import SmoothScroll from "@/components/SmoothScroll";
 import GsapEffects from "@/components/GsapEffects";
@@ -77,6 +78,7 @@ export default function RootLayout({
           <Header />
           <GsapEffects />
           {children}
+          <CtaBand />
           <Footer />
         </SmoothScroll>
       </body>

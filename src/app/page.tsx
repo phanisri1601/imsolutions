@@ -4,6 +4,7 @@ import PhilosophySection from "@/components/PhilosophySection";
 import IMSystemSection from "@/components/IMSystemSection";
 import WhyIMSolutions from "@/components/WhyIMSolutions";
 import HomeBlog from "@/components/HomeBlog";
+import HomeBlogStack from "@/components/HomeBlogStack";
 import CareerSection from "@/components/CareerSection";
 import PartnersSection from "@/components/PartnersSection";
 
@@ -18,6 +19,9 @@ const gridLeadSlug = "top-seo-trends-2026-what-businesses-need-to-prepare-for";
 const featuredPosts = blogPosts
   .filter((p) => (p.page ?? 1) === 1 && p.slug !== gridLeadSlug)
   .slice(0, 3);
+
+// true: three rotating cards. false: the previous three-story layout.
+const USE_BLOG_STACK = true;
 
 export const metadata: Metadata = {
   title: "Integrated Marketing & Advertising Agency in Bangalore",
@@ -55,7 +59,7 @@ export default function Home() {
       <IMSystemSection />
       <WhyIMSolutions />
       <FeatureServices />
-      <HomeBlog posts={featuredPosts} />
+      {USE_BLOG_STACK ? <HomeBlogStack posts={featuredPosts} /> : <HomeBlog posts={featuredPosts} />}
       <CareerSection />
       <PartnersSection />
       <FAQ variant="plain" includeSchema twoColumn />

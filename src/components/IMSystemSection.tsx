@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValueEvent, useReducedMotion, useScroll } from "framer-motion";
 import styles from "./IMSystemSection.module.css";
@@ -262,6 +263,18 @@ export default function IMSystemSection() {
                             </p>
                         )}
                     </motion.div>
+
+                    <div className={styles.storyMore}>
+                        <p>
+                            Too often, research, branding, advertising and digital are handled in pieces, each pulling in its own direction. The IM System™ brings them into one connected journey, so every decision builds on the one before it.
+                        </p>
+                        <p>
+                            We begin by understanding your market, turn that insight into a clear strategy, and carry it through creative work, campaigns and continuous improvement, with one team accountable from the first conversation onwards.
+                        </p>
+                        <Link href="/contact" className={styles.storyLink}>
+                            Start the journey <span aria-hidden="true">→</span>
+                        </Link>
+                    </div>
 
                     <div className={styles.storyFooter} aria-live="polite">
                         <motion.div
